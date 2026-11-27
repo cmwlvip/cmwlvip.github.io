@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="850" viewBox="0 0 1280 850" role="img" aria-labelledby="title desc">
+<title id="title">F50：文件服务、私有远程与按需代理</title><desc id="desc">先看清三种职责，再判断每一条连接经过哪里。</desc>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563b0"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087f79"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9d650e"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b84f40"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#52677e"/></marker></defs>
+<rect width="1280" height="850" rx="24" fill="#f4f7fb"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="48" y="61" font-size="31" font-weight="700" fill="#172b45" text-anchor="start">F50：文件服务、私有远程与按需代理</text>
+<text x="48" y="101" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">先看清三种职责，再判断每一条连接经过哪里。</text>
+<rect x="414" y="158" width="452" height="519" rx="22" fill="#e9f2ff" stroke="#91b0d7" stroke-width="2"/>
+<text x="440" y="201" font-size="27" font-weight="700" fill="#2563b0" text-anchor="start">中兴 F50 · Android 13</text>
+<text x="440" y="235" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">UFI-TOOLS 提供管理与插件入口</text>
+<rect x="442" y="264" width="396" height="112" rx="15" fill="#ffffff" stroke="#087f79" stroke-width="2"/>
+<text x="464" y="301" font-size="22" font-weight="700" fill="#087f79" text-anchor="start">OpenList + 本地存储</text>
+<text x="464" y="335" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">目录组织、文件读写、云盘驱动</text>
+<rect x="442" y="401" width="396" height="112" rx="15" fill="#ffffff" stroke="#2563b0" stroke-width="2"/>
+<text x="464" y="438" font-size="22" font-weight="700" fill="#2563b0" text-anchor="start">Tailscale + Serve</text>
+<text x="464" y="472" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">私有互联、HTTPS → 本机 HTTP</text>
+<rect x="442" y="538" width="396" height="112" rx="15" fill="#ffffff" stroke="#9d650e" stroke-width="2"/>
+<text x="464" y="575" font-size="22" font-weight="700" fill="#9d650e" text-anchor="start">Mihomo + TProxy</text>
+<text x="464" y="609" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">接管选定流量，按规则选择出口</text>
+<rect x="48" y="185" width="290" height="135" rx="15" fill="#ffffff" stroke="#087f79" stroke-width="2"/>
+<text x="70" y="222" font-size="22" font-weight="700" fill="#087f79" text-anchor="start">本地电脑 / 手机</text>
+<text x="70" y="256" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">USB 网络或 F50 Wi-Fi</text>
+<text x="70" y="287" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">SMB / HTTP / WebDAV</text>
+<path d="M 338 277 L 390 277 L 390 320 L 442 320" fill="none" stroke="#087f79" stroke-width="3" stroke-linejoin="round" marker-end="url(#a1)"/>
+<text x="48" y="357" font-size="19" font-weight="700" fill="#087f79" text-anchor="start">USB RNDIS 是网络接入</text>
+<text x="48" y="388" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">SMB 不是 USB 磁盘模式</text>
+<rect x="942" y="185" width="290" height="135" rx="15" fill="#ffffff" stroke="#2563b0" stroke-width="2"/>
+<text x="964" y="222" font-size="22" font-weight="700" fill="#2563b0" text-anchor="start">远程电脑 / 手机</text>
+<text x="964" y="256" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">独立宽带或移动网络</text>
+<text x="964" y="287" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">加入同一 tailnet</text>
+<path d="M 942 280 L 901 280 L 901 457 L 838 457" fill="none" stroke="#2563b0" stroke-width="3" stroke-linejoin="round" marker-end="url(#a0)" stroke-dasharray="8 6"/>
+<text x="951" y="358" font-size="20" font-weight="700" fill="#2563b0" text-anchor="start">HTTPS 私有入口</text>
+<text x="951" y="389" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">不必发布整个局域网</text>
+<rect x="48" y="514" width="290" height="135" rx="15" fill="#ffffff" stroke="#087f79" stroke-width="2"/>
+<text x="70" y="551" font-size="22" font-weight="700" fill="#087f79" text-anchor="start">云盘 / CDN</text>
+<text x="70" y="585" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">OpenList 获取文件链接</text>
+<text x="70" y="616" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">302 时客户端可直接取数据</text>
+<path d="M 442 343 L 367 343 L 367 467 L 194 467 L 194 514" fill="none" stroke="#087f79" stroke-width="3" stroke-linejoin="round" marker-end="url(#a1)" stroke-dasharray="8 6"/>
+<rect x="942" y="514" width="290" height="135" rx="15" fill="#ffffff" stroke="#9d650e" stroke-width="2"/>
+<text x="964" y="551" font-size="22" font-weight="700" fill="#9d650e" text-anchor="start">互联网出口</text>
+<text x="964" y="585" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">普通连接 → DIRECT</text>
+<text x="964" y="616" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">指定域名 → 代理节点</text>
+<path d="M 838 595 L 942 595" fill="none" stroke="#9d650e" stroke-width="3" stroke-linejoin="round" marker-end="url(#a2)"/>
+<rect x="48" y="710" width="1184" height="94" rx="15" fill="#e9eff6" stroke="#d6e0eb" stroke-width="2"/>
+<text x="68" y="741" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">Tailscale 解决“如何访问自己的设备”；Mihomo 解决“被接管的连接从哪里出去”。</text>
+<text x="68" y="771" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">302 能否节省 F50 流量，还取决于播放端实际使用的上网链路。</text>
+<text x="48" y="826" font-size="15" font-weight="400" fill="#52677e" text-anchor="start">F50 网络搭建记录 · 原理示意 / 地址与路径以本机为准</text>
+</g>
+</svg>

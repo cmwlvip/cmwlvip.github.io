@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="905" viewBox="0 0 1280 905" role="img" aria-labelledby="title desc">
+<title id="title">Mihomo：接管、识别、匹配、出站</title><desc id="desc">16 条规则 = 9 条本地与特殊地址直连 + 6 条域名代理 + 1 条兜底直连。</desc>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563b0"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087f79"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9d650e"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b84f40"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#52677e"/></marker></defs>
+<rect width="1280" height="905" rx="24" fill="#f4f7fb"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="48" y="61" font-size="31" font-weight="700" fill="#172b45" text-anchor="start">Mihomo：接管、识别、匹配、出站</text>
+<text x="48" y="101" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">16 条规则 = 9 条本地与特殊地址直连 + 6 条域名代理 + 1 条兜底直连。</text>
+<rect x="48" y="171" width="310" height="125" rx="15" fill="#ffffff" stroke="#2563b0" stroke-width="2"/>
+<text x="70" y="208" font-size="22" font-weight="700" fill="#2563b0" text-anchor="start">连接 F50 的客户端</text>
+<text x="70" y="242" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">USB 网络 / F50 Wi-Fi</text>
+<text x="70" y="273" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">分别验证接管范围</text>
+<rect x="488" y="171" width="310" height="125" rx="15" fill="#ffffff" stroke="#2563b0" stroke-width="2"/>
+<text x="510" y="208" font-size="22" font-weight="700" fill="#2563b0" text-anchor="start">猫猫 TProxy</text>
+<text x="510" y="242" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">内核规则、mark、策略路由</text>
+<text x="510" y="273" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">将选定连接送入 Mihomo</text>
+<rect x="928" y="171" width="304" height="125" rx="15" fill="#ffffff" stroke="#2563b0" stroke-width="2"/>
+<text x="950" y="208" font-size="22" font-weight="700" fill="#2563b0" text-anchor="start">目标信息</text>
+<text x="950" y="242" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">IP / DNS 映射 / 嗅探</text>
+<text x="950" y="273" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">域名规则需要识别到域名</text>
+<path d="M 358 232 L 488 232" fill="none" stroke="#2563b0" stroke-width="3" stroke-linejoin="round" marker-end="url(#a0)"/>
+<path d="M 798 232 L 928 232" fill="none" stroke="#2563b0" stroke-width="3" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="48" y="363" font-size="24" font-weight="700" fill="#172b45" text-anchor="start">进入 Mihomo 后，按规则从上往下检查</text>
+<rect x="48" y="404" width="730" height="87" rx="15" fill="#ffffff" stroke="#087f79" stroke-width="2"/>
+<text x="70" y="441" font-size="22" font-weight="700" fill="#087f79" text-anchor="start">① 本地与特殊地址：9 条</text>
+<rect x="48" y="523" width="730" height="87" rx="15" fill="#ffffff" stroke="#9d650e" stroke-width="2"/>
+<text x="70" y="560" font-size="22" font-weight="700" fill="#9d650e" text-anchor="start">② ChatGPT 相关域名：6 条</text>
+<rect x="48" y="642" width="730" height="87" rx="15" fill="#ffffff" stroke="#087f79" stroke-width="2"/>
+<text x="70" y="679" font-size="22" font-weight="700" fill="#087f79" text-anchor="start">③ MATCH：剩余连接</text>
+<rect x="937" y="404" width="295" height="87" rx="15" fill="#ffffff" stroke="#087f79" stroke-width="2"/>
+<text x="959" y="441" font-size="22" font-weight="700" fill="#087f79" text-anchor="start">DIRECT</text>
+<rect x="937" y="523" width="295" height="87" rx="15" fill="#ffffff" stroke="#9d650e" stroke-width="2"/>
+<text x="959" y="560" font-size="21" font-weight="700" fill="#9d650e" text-anchor="start">AI Services → 节点</text>
+<rect x="937" y="642" width="295" height="87" rx="15" fill="#ffffff" stroke="#087f79" stroke-width="2"/>
+<text x="959" y="679" font-size="22" font-weight="700" fill="#087f79" text-anchor="start">DIRECT</text>
+<path d="M 778 447 L 937 447" fill="none" stroke="#087f79" stroke-width="3" stroke-linejoin="round" marker-end="url(#a1)"/>
+<path d="M 778 566 L 937 566" fill="none" stroke="#9d650e" stroke-width="3" stroke-linejoin="round" marker-end="url(#a2)"/>
+<path d="M 778 685 L 937 685" fill="none" stroke="#087f79" stroke-width="3" stroke-linejoin="round" marker-end="url(#a1)"/>
+<path d="M 405 491 L 405 523" fill="none" stroke="#52677e" stroke-width="3" stroke-linejoin="round" marker-end="url(#a4)"/>
+<path d="M 405 610 L 405 642" fill="none" stroke="#52677e" stroke-width="3" stroke-linejoin="round" marker-end="url(#a4)"/>
+<text x="426" y="515" font-size="16" font-weight="400" fill="#52677e" text-anchor="start">未命中</text>
+<text x="426" y="634" font-size="16" font-weight="400" fill="#52677e" text-anchor="start">未命中</text>
+<rect x="48" y="759" width="1184" height="94" rx="15" fill="#e9eff6" stroke="#d6e0eb" stroke-width="2"/>
+<text x="68" y="790" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">DIRECT 是进入 Mihomo 后的出站选择，不等于系统防火墙已跳过这条连接。</text>
+<text x="68" y="820" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">规则页面加载成功之后，还要在“连接”页验证真实的新请求和最终策略链。</text>
+<text x="48" y="881" font-size="15" font-weight="400" fill="#52677e" text-anchor="start">F50 网络搭建记录 · 原理示意 / 地址与路径以本机为准</text>
+</g>
+</svg>

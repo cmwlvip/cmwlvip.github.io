@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="935" viewBox="0 0 1280 935" role="img" aria-labelledby="title desc">
+<title id="title">视频流量：本机代理与 302 直连</title><desc id="desc">细虚线：目录、鉴权、获取链接；粗实线：视频数据。</desc>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563b0"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087f79"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9d650e"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b84f40"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#52677e"/></marker></defs>
+<rect width="1280" height="935" rx="24" fill="#f4f7fb"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="48" y="61" font-size="31" font-weight="700" fill="#172b45" text-anchor="start">视频流量：本机代理与 302 直连</text>
+<text x="48" y="101" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">细虚线：目录、鉴权、获取链接；粗实线：视频数据。</text>
+<text x="48" y="157" font-size="25" font-weight="700" fill="#b84f40" text-anchor="start">A. F50 本机网页代理</text>
+<rect x="48" y="191" width="280" height="120" rx="15" fill="#ffffff" stroke="#b84f40" stroke-width="2"/>
+<text x="70" y="228" font-size="22" font-weight="700" fill="#b84f40" text-anchor="start">百度网盘 / CDN</text>
+<text x="70" y="262" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">返回视频主体</text>
+<rect x="500" y="191" width="280" height="120" rx="15" fill="#ffffff" stroke="#b84f40" stroke-width="2"/>
+<text x="522" y="228" font-size="22" font-weight="700" fill="#b84f40" text-anchor="start">F50 / OpenList</text>
+<text x="522" y="262" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">下载后再上传</text>
+<text x="522" y="293" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">可控制上游 UA</text>
+<rect x="952" y="191" width="280" height="120" rx="15" fill="#ffffff" stroke="#b84f40" stroke-width="2"/>
+<text x="974" y="228" font-size="22" font-weight="700" fill="#b84f40" text-anchor="start">手机 / 电脑</text>
+<text x="974" y="262" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">通过 Tailscale 接收</text>
+<path d="M 328 251 L 500 251" fill="none" stroke="#b84f40" stroke-width="7" stroke-linejoin="round" marker-end="url(#a3)"/>
+<text x="355" y="223" font-size="19" font-weight="700" fill="#b84f40" text-anchor="start">下载约 1 GB</text>
+<path d="M 780 251 L 952 251" fill="none" stroke="#b84f40" stroke-width="7" stroke-linejoin="round" marker-end="url(#a3)"/>
+<text x="807" y="223" font-size="19" font-weight="700" fill="#b84f40" text-anchor="start">上传约 1 GB</text>
+<text x="48" y="355" font-size="21" font-weight="700" fill="#b84f40" text-anchor="start">上下行都计费时：F50 可能消耗约 2 GB，另计协议、重传与重复缓冲。</text>
+<text x="48" y="431" font-size="25" font-weight="700" fill="#087f79" text-anchor="start">B. 302 + 播放端独立网络</text>
+<rect x="48" y="473" width="280" height="120" rx="15" fill="#ffffff" stroke="#2563b0" stroke-width="2"/>
+<text x="70" y="510" font-size="22" font-weight="700" fill="#2563b0" text-anchor="start">F50 / OpenList</text>
+<text x="70" y="544" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">目录、鉴权与获取链接</text>
+<text x="70" y="575" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">返回下载目标地址</text>
+<rect x="500" y="473" width="280" height="120" rx="15" fill="#ffffff" stroke="#087f79" stroke-width="2"/>
+<text x="522" y="510" font-size="22" font-weight="700" fill="#087f79" text-anchor="start">手机 / 电脑</text>
+<text x="522" y="544" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">向 CDN 发送请求</text>
+<text x="522" y="575" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">自身设置下载 UA</text>
+<rect x="952" y="473" width="280" height="120" rx="15" fill="#ffffff" stroke="#087f79" stroke-width="2"/>
+<text x="974" y="510" font-size="22" font-weight="700" fill="#087f79" text-anchor="start">百度网盘 / CDN</text>
+<text x="974" y="544" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">直接返回视频主体</text>
+<path d="M 328 534 L 500 534" fill="none" stroke="#2563b0" stroke-width="3" stroke-linejoin="round" marker-end="url(#a0)" stroke-dasharray="8 6"/>
+<text x="359" y="505" font-size="18" font-weight="700" fill="#2563b0" text-anchor="start">302 / 链接</text>
+<path d="M 780 565 L 952 565" fill="none" stroke="#087f79" stroke-width="3" stroke-linejoin="round" marker-end="url(#a1)"/>
+<text x="802" y="595" font-size="18" font-weight="700" fill="#087f79" text-anchor="start">请求 / UA</text>
+<path d="M 952 510 L 780 510" fill="none" stroke="#087f79" stroke-width="7" stroke-linejoin="round" marker-end="url(#a1)"/>
+<text x="801" y="478" font-size="18" font-weight="700" fill="#087f79" text-anchor="start">视频数据</text>
+<rect x="48" y="693" width="1184" height="124" rx="15" fill="#e9eff6" stroke="#d6e0eb" stroke-width="2"/>
+<text x="68" y="724" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">302 无法强制修改浏览器随后向另一个站点发送的 User-Agent。</text>
+<text x="68" y="754" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">如果播放端仍通过 F50 的 Wi-Fi / USB 上网，或选用 F50 出口节点，视频依然消耗 F50 套餐。</text>
+<text x="68" y="784" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">是否稳定播放，还要看实际 UA、CDN 吞吐量、视频码率和终端解码能力。</text>
+<text x="48" y="911" font-size="15" font-weight="400" fill="#52677e" text-anchor="start">F50 网络搭建记录 · 原理示意 / 地址与路径以本机为准</text>
+</g>
+</svg>

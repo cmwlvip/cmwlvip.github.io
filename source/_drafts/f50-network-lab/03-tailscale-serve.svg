@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="885" viewBox="0 0 1280 885" role="img" aria-labelledby="title desc">
+<title id="title">Tailscale Serve：把本机服务放进私有网络</title><desc id="desc">F50 实测使用用户态网络，Serve 后端指向 127.0.0.1:5244。</desc>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563b0"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087f79"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9d650e"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b84f40"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#52677e"/></marker></defs>
+<rect width="1280" height="885" rx="24" fill="#f4f7fb"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="48" y="61" font-size="31" font-weight="700" fill="#172b45" text-anchor="start">Tailscale Serve：把本机服务放进私有网络</text>
+<text x="48" y="101" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">F50 实测使用用户态网络，Serve 后端指向 127.0.0.1:5244。</text>
+<rect x="48" y="169" width="314" height="133" rx="15" fill="#ffffff" stroke="#2563b0" stroke-width="2"/>
+<text x="70" y="206" font-size="22" font-weight="700" fill="#2563b0" text-anchor="start">远程客户端</text>
+<text x="70" y="240" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">Tailscale 已连接</text>
+<text x="70" y="271" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">浏览器访问 HTTPS</text>
+<rect x="488" y="169" width="359" height="133" rx="15" fill="#ffffff" stroke="#2563b0" stroke-width="2"/>
+<text x="510" y="206" font-size="22" font-weight="700" fill="#2563b0" text-anchor="start">tailscaled / Serve</text>
+<text x="510" y="240" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">设备身份、加密连接</text>
+<text x="510" y="271" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">接收 tailnet 中的请求</text>
+<rect x="945" y="169" width="287" height="133" rx="15" fill="#ffffff" stroke="#087f79" stroke-width="2"/>
+<text x="967" y="206" font-size="22" font-weight="700" fill="#087f79" text-anchor="start">OpenList</text>
+<text x="967" y="240" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">HTTP 本机后端</text>
+<text x="967" y="271" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">127.0.0.1:5244</text>
+<path d="M 362 235 L 488 235" fill="none" stroke="#2563b0" stroke-width="4" stroke-linejoin="round" marker-end="url(#a0)"/>
+<text x="383" y="207" font-size="18" font-weight="700" fill="#2563b0" text-anchor="start">HTTPS</text>
+<path d="M 847 235 L 945 235" fill="none" stroke="#087f79" stroke-width="4" stroke-linejoin="round" marker-end="url(#a1)"/>
+<text x="858" y="207" font-size="18" font-weight="700" fill="#087f79" text-anchor="start">HTTP</text>
+<text x="48" y="808" font-size="20" font-weight="400" fill="#52677e" text-anchor="start">远程访问路径：可直连，也可能经 DERP / peer relay；隧道仍保持端到端加密。</text>
+<rect x="48" y="422" width="314" height="133" rx="15" fill="#ffffff" stroke="#9d650e" stroke-width="2"/>
+<text x="70" y="459" font-size="22" font-weight="700" fill="#9d650e" text-anchor="start">tailscale 命令行</text>
+<text x="70" y="493" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">up / status / serve</text>
+<text x="70" y="524" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">每次指定同一 socket</text>
+<rect x="488" y="422" width="359" height="133" rx="15" fill="#ffffff" stroke="#9d650e" stroke-width="2"/>
+<text x="510" y="459" font-size="22" font-weight="700" fill="#9d650e" text-anchor="start">本地 Unix socket</text>
+<text x="510" y="493" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">tailscaled.sock</text>
+<text x="510" y="524" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">只用于本机控制通信</text>
+<path d="M 362 489 L 488 489" fill="none" stroke="#9d650e" stroke-width="3" stroke-linejoin="round" marker-end="url(#a2)"/>
+<path d="M 667 422 L 667 302" fill="none" stroke="#9d650e" stroke-width="3" stroke-linejoin="round" marker-end="url(#a2)"/>
+<text x="694" y="374" font-size="18" font-weight="700" fill="#9d650e" text-anchor="start">管理通道</text>
+<rect x="945" y="422" width="287" height="133" rx="15" fill="#ffffff" stroke="#087f79" stroke-width="2"/>
+<text x="967" y="459" font-size="22" font-weight="700" fill="#087f79" text-anchor="start">持久化 state</text>
+<text x="967" y="493" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">节点身份与配置</text>
+<text x="967" y="524" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">私有保存，限制权限</text>
+<path d="M 847 280 L 895 280 L 895 489 L 945 489" fill="none" stroke="#087f79" stroke-width="3" stroke-linejoin="round" marker-end="url(#a1)"/>
+<rect x="48" y="610" width="1184" height="124" rx="15" fill="#e9eff6" stroke="#d6e0eb" stroke-width="2"/>
+<text x="68" y="641" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">Serve 只把本机服务提供给允许访问的 tailnet 成员；Funnel 才用于公开互联网入口。</text>
+<text x="68" y="671" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">--bg 保存 Serve 的后台配置，但不会替 Android 创建 tailscaled 的开机启动服务。</text>
+<text x="68" y="701" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">普通节点、子网路由、出口节点和热点转发是不同能力；首次只做本机服务访问。</text>
+<text x="48" y="861" font-size="15" font-weight="400" fill="#52677e" text-anchor="start">F50 网络搭建记录 · 原理示意 / 地址与路径以本机为准</text>
+</g>
+</svg>

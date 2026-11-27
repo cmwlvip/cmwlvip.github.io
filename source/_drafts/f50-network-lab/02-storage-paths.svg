@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860" role="img" aria-labelledby="title desc">
+<title id="title">同一份文件，三种路径</title><desc id="desc">物理目录、OpenList 虚拟挂载、Windows UNC 地址，不能互相代填。</desc>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563b0"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087f79"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9d650e"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b84f40"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#52677e"/></marker></defs>
+<rect width="1280" height="860" rx="24" fill="#f4f7fb"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="48" y="61" font-size="31" font-weight="700" fill="#172b45" text-anchor="start">同一份文件，三种路径</text>
+<text x="48" y="101" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">物理目录、OpenList 虚拟挂载、Windows UNC 地址，不能互相代填。</text>
+<text x="48" y="158" font-size="21" font-weight="700" fill="#172b45" text-anchor="start">F50 源目录（来自当前公开源码，部署时仍需实查）</text>
+<rect x="48" y="184" width="382" height="77" rx="15" fill="#ffffff" stroke="#087f79" stroke-width="2"/>
+<text x="70" y="221" font-size="22" font-weight="700" fill="#087f79" text-anchor="start">/sdcard/DCIM</text>
+<path d="M 430 223 L 546 223" fill="none" stroke="#087f79" stroke-width="3" stroke-linejoin="round" marker-end="url(#a1)"/>
+<text x="452" y="204" font-size="17" font-weight="400" fill="#52677e" text-anchor="start">bind mount</text>
+<rect x="546" y="184" width="686" height="77" rx="15" fill="#ffffff" stroke="#087f79" stroke-width="2"/>
+<text x="568" y="221" font-size="22" font-weight="700" fill="#087f79" text-anchor="start">/data/SAMBA_SHARE/机内存储</text>
+<rect x="48" y="284" width="382" height="77" rx="15" fill="#ffffff" stroke="#087f79" stroke-width="2"/>
+<text x="70" y="321" font-size="22" font-weight="700" fill="#087f79" text-anchor="start">/mnt/media_rw</text>
+<path d="M 430 323 L 546 323" fill="none" stroke="#087f79" stroke-width="3" stroke-linejoin="round" marker-end="url(#a1)"/>
+<text x="452" y="304" font-size="17" font-weight="400" fill="#52677e" text-anchor="start">bind mount</text>
+<rect x="546" y="284" width="686" height="77" rx="15" fill="#ffffff" stroke="#087f79" stroke-width="2"/>
+<text x="568" y="321" font-size="22" font-weight="700" fill="#087f79" text-anchor="start">/data/SAMBA_SHARE/外部存储</text>
+<rect x="48" y="384" width="382" height="77" rx="15" fill="#ffffff" stroke="#087f79" stroke-width="2"/>
+<text x="70" y="421" font-size="22" font-weight="700" fill="#087f79" text-anchor="start">/storage/sdcard0</text>
+<path d="M 430 423 L 546 423" fill="none" stroke="#087f79" stroke-width="3" stroke-linejoin="round" marker-end="url(#a1)"/>
+<text x="452" y="404" font-size="17" font-weight="400" fill="#52677e" text-anchor="start">bind mount</text>
+<rect x="546" y="384" width="686" height="77" rx="15" fill="#ffffff" stroke="#087f79" stroke-width="2"/>
+<text x="568" y="421" font-size="22" font-weight="700" fill="#087f79" text-anchor="start">/data/SAMBA_SHARE/SD卡</text>
+<rect x="48" y="512" width="565" height="154" rx="15" fill="#ffffff" stroke="#2563b0" stroke-width="2"/>
+<text x="70" y="551" font-size="25" font-weight="700" fill="#2563b0" text-anchor="start">SMB 服务</text>
+<text x="70" y="588" font-size="20" font-weight="400" fill="#172b45" text-anchor="start">共享名：F50</text>
+<text x="70" y="626" font-size="23" font-weight="700" fill="#2563b0" text-anchor="start">Windows：\\192.168.0.1\F50</text>
+<rect x="650" y="512" width="582" height="154" rx="15" fill="#ffffff" stroke="#9d650e" stroke-width="2"/>
+<text x="672" y="551" font-size="25" font-weight="700" fill="#9d650e" text-anchor="start">OpenList 本机存储</text>
+<text x="672" y="588" font-size="20" font-weight="400" fill="#172b45" text-anchor="start">根路径：/data/SAMBA_SHARE</text>
+<text x="672" y="626" font-size="22" font-weight="700" fill="#9d650e" text-anchor="start">网页挂载名：/F50-SMB</text>
+<path d="M 889 461 L 889 484 L 332 484 L 332 512" fill="none" stroke="#2563b0" stroke-width="3" stroke-linejoin="round" marker-end="url(#a0)"/>
+<path d="M 889 484 L 939 484 L 939 512" fill="none" stroke="#9d650e" stroke-width="3" stroke-linejoin="round" marker-end="url(#a2)"/>
+<rect x="48" y="704" width="1184" height="94" rx="15" fill="#e9eff6" stroke="#d6e0eb" stroke-width="2"/>
+<text x="68" y="735" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">bind mount 不复制数据；“机内存储”等名称不代表一定映射了整块存储。</text>
+<text x="68" y="765" font-size="18" font-weight="400" fill="#52677e" text-anchor="start">两台电脑看到的目录不同：先比对接口、会话与挂载，不能直接下结论是缓存。</text>
+<text x="48" y="836" font-size="15" font-weight="400" fill="#52677e" text-anchor="start">F50 网络搭建记录 · 原理示意 / 地址与路径以本机为准</text>
+</g>
+</svg>
