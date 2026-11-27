@@ -1,0 +1,570 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>WSL 2 下 Ubuntu 26.04 安装 Docker Engine 与权限配置 | Ofra Serendipity</title><meta name="author" content="Shiqing Huang"><meta name="copyright" content="Shiqing Huang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="在 WSL 2 的 Ubuntu 26.04 中通过官方 APT 仓库安装 Docker Engine。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="WSL 2 下 Ubuntu 26.04 安装 Docker Engine 与权限配置">
+<meta property="og:url" content="https://www.huangshiqing.website/2026/11/16/wsl-ubuntu-26-04-docker/index.html">
+<meta property="og:site_name" content="Ofra Serendipity">
+<meta property="og:description" content="在 WSL 2 的 Ubuntu 26.04 中通过官方 APT 仓库安装 Docker Engine。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.huangshiqing.website/img/cover002.jpg">
+<meta property="article:published_time" content="2026-11-16T23:06:23.000Z">
+<meta property="article:modified_time" content="2026-11-21T14:26:57.000Z">
+<meta property="article:author" content="Shiqing Huang">
+<meta property="article:tag" content="docker">
+<meta property="article:tag" content="WSL">
+<meta property="article:tag" content="Ubuntu">
+<meta property="article:tag" content="Linux">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.huangshiqing.website/img/cover002.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "WSL 2 下 Ubuntu 26.04 安装 Docker Engine 与权限配置",
+  "url": "https://www.huangshiqing.website/2026/11/16/wsl-ubuntu-26-04-docker/",
+  "image": "https://www.huangshiqing.website/img/cover002.jpg",
+  "datePublished": "2026-11-16T23:06:23.000Z",
+  "dateModified": "2026-11-21T14:26:57.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Shiqing Huang",
+      "url": "https://www.huangshiqing.website"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon01.png"><link rel="canonical" href="https://www.huangshiqing.website/2026/11/16/wsl-ubuntu-26-04-docker/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const hour = new Date().getHours()
+          const isNight = hour <= 8 || hour >= 20
+          if (theme === undefined) isNight ? activateDarkMode() : activateLightMode()
+          else theme === 'light' ? activateLightMode() : activateDarkMode()
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":-1,"unescape":false,"pagination":{"enable":true,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":100,"languages":{"author":"作者: Shiqing Huang","link":"链接: ","source":"来源: Ofra Serendipity","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: true,
+  islazyloadPlugin: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'WSL 2 下 Ubuntu 26.04 安装 Docker Engine 与权限配置',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 6.3.0"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">加载中...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div class="bg-animation" id="web_bg"></div><script>(() => {
+  const arr = ["background-image: url(/img/bg01.png);","background-image: url(/img/bg02.png);"]
+  const webBgDiv = document.getElementById('web_bg')
+
+  const setRandomBg = () => {
+    webBgDiv.style = arr[Math.floor(Math.random() * arr.length)]
+    requestAnimationFrame(() => webBgDiv.classList.add('bg-animation'))
+  }
+
+  document.addEventListener('pjax:send', () => {
+    webBgDiv.style = ''
+    webBgDiv.classList.remove('bg-animation')
+  })
+
+  document.addEventListener('pjax:complete', setRandomBg)
+  document.addEventListener('DOMContentLoaded', setRandomBg)
+})()
+</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/loading.gif" data-lazy-src="/img/avatar002.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">60</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">37</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">22</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-heart-pulse"></i><span> Fun</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/books/"><i class="fa-fw fas fa-book-open"></i><span> Book</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li><li><a class="site-page child" href="/games/"><i class="fa-fw fab fa-steam"></i><span> Game</span></a></li><li><a class="site-page child" href="/songs/"><i class="fa-fw fas fa-music"></i><span> Song</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> Music</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-wrench"></i><span> Tools</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/translation/"><i class="fa-fw fas fa-language"></i><span> Translation</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-star"></i><span> Reference</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/2023/02/26/acwing/"><i class="fa-fw fas fa-arrow-right"></i><span> Acwing</span></a></li><li><a class="site-page child" href="/2022/11/03/KeyboardShutcut/"><i class="fa-fw fas fa-arrow-right"></i><span> 实用快捷键</span></a></li><li><a class="site-page child" href="/2022/10/27/TheCharmOfMarkdown/"><i class="fa-fw fas fa-arrow-right"></i><span> 了不起的 Markdown</span></a></li><li><a class="site-page child" href="/2022/11/03/HexoTagPlugins/"><i class="fa-fw fas fa-arrow-right"></i><span> Hexo Built-in Tag Plugins</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/top_img003.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Ofra Serendipity</span></a><a class="nav-page-title" href="/"><span class="site-name">WSL 2 下 Ubuntu 26.04 安装 Docker Engine 与权限配置</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-heart-pulse"></i><span> Fun</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/books/"><i class="fa-fw fas fa-book-open"></i><span> Book</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li><li><a class="site-page child" href="/games/"><i class="fa-fw fab fa-steam"></i><span> Game</span></a></li><li><a class="site-page child" href="/songs/"><i class="fa-fw fas fa-music"></i><span> Song</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> Music</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-wrench"></i><span> Tools</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/translation/"><i class="fa-fw fas fa-language"></i><span> Translation</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-star"></i><span> Reference</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/2023/02/26/acwing/"><i class="fa-fw fas fa-arrow-right"></i><span> Acwing</span></a></li><li><a class="site-page child" href="/2022/11/03/KeyboardShutcut/"><i class="fa-fw fas fa-arrow-right"></i><span> 实用快捷键</span></a></li><li><a class="site-page child" href="/2022/10/27/TheCharmOfMarkdown/"><i class="fa-fw fas fa-arrow-right"></i><span> 了不起的 Markdown</span></a></li><li><a class="site-page child" href="/2022/11/03/HexoTagPlugins/"><i class="fa-fw fas fa-arrow-right"></i><span> Hexo Built-in Tag Plugins</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">WSL 2 下 Ubuntu 26.04 安装 Docker Engine 与权限配置</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-11-16T23:06:23.000Z" title="发表于 2026-11-16 23:06:23">2026-11-16</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-11-21T14:26:57.000Z" title="更新于 2026-11-21 14:26:57">2026-11-21</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/docker/">docker</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">4.1k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>14分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>Ubuntu 的 WSL 环境准备好以后，接下来安装 Docker。这次采用的方式是在 Ubuntu 内直接安装 Docker Engine，通过 Linux 命令行管理容器，不依赖 Docker Desktop。</p>
+<span id="more"></span>
+<h2 id="安装环境与方案"><a href="#安装环境与方案" class="headerlink" title="安装环境与方案"></a>安装环境与方案</h2><div class="table-container">
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>本次环境或截图结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux 运行环境</td>
+<td>WSL 2</td>
+</tr>
+<tr>
+<td>WSL 发行版名称</td>
+<td><code>Ubuntu-26.04</code></td>
+</tr>
+<tr>
+<td>Ubuntu</td>
+<td><code>26.04.1 LTS</code>，代号 <code>resolute</code>，沿用此前的安装环境</td>
+</tr>
+<tr>
+<td>服务管理器</td>
+<td>systemd</td>
+</tr>
+<tr>
+<td>Docker CLI 与 Engine</td>
+<td>均为 <code>29.10.0</code></td>
+</tr>
+<tr>
+<td>Docker Compose</td>
+<td><code>v5.7.1</code></td>
+</tr>
+<tr>
+<td>Docker 客户端与服务端架构</td>
+<td><code>linux/amd64</code></td>
+</tr>
+<tr>
+<td>当前 Linux 用户</td>
+<td><code>vai</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>文中的 <code>powershell</code> 代码块在 Windows PowerShell 中执行，<code>bash</code> 代码块在 Ubuntu 中执行。安装命令面向已经可用的 Ubuntu WSL 2 环境，不包括首次安装 WSL 的过程。</p>
+<h3 id="Docker-Engine-与-Docker-Desktop-的关系"><a href="#Docker-Engine-与-Docker-Desktop-的关系" class="headerlink" title="Docker Engine 与 Docker Desktop 的关系"></a>Docker Engine 与 Docker Desktop 的关系</h3><p>Docker 使用客户端与服务端分离的架构。终端里的 <code>docker</code> 是客户端，负责发送请求；后台的 <code>dockerd</code> 是守护进程，负责管理镜像、容器、网络和数据卷。能运行 <code>docker --version</code>，只说明客户端存在，还不能证明后台服务可用。架构说明见 <a target="_blank" rel="noopener" href="https://docs.docker.com/get-started/docker-overview/">Docker 概览</a>。</p>
+<p>Docker Desktop 把引擎、客户端和桌面管理功能等整合在一起，也能向 WSL 发行版提供 Docker 访问能力。本次则由 Ubuntu 自己安装并运行引擎，服务启停、升级和故障排查都在 Ubuntu 内完成。</p>
+<p>如果该发行版已经启用了 Docker Desktop 的 WSL 集成，应先明确要使用哪套环境。直接安装的 Engine 与 Desktop 提供的环境可能发生冲突，不宜把两套安装步骤混用；相关说明见 <a target="_blank" rel="noopener" href="https://docs.docker.com/desktop/features/wsl/">Docker Desktop 的 WSL 2 后端文档</a>。</p>
+<p>本文后续针对 Ubuntu 内的本地引擎，其默认通信路径可以表示为：</p>
+<div class="mermaid-wrap"><pre class="mermaid-src" data-config="{}" hidden>
+    flowchart TD
+    A[Ubuntu 终端中的 docker 客户端] --&gt;|发送 API 请求| B[Unix Socket：&#x2F;var&#x2F;run&#x2F;docker.sock]
+    B --&gt; C[dockerd 守护进程]
+    C --&gt; D[通过容器运行时创建和运行容器]
+    E[systemd] --&gt;|管理服务启停| C
+  </pre></div>
+<p>这条路径也给出了后面排查的方向：客户端是否存在、服务是否运行、用户是否有权访问 Socket，是三个不同的问题。</p>
+<h2 id="检查-WSL-2-与-systemd"><a href="#检查-WSL-2-与-systemd" class="headerlink" title="检查 WSL 2 与 systemd"></a>检查 WSL 2 与 systemd</h2><p>在 Windows PowerShell 中查看发行版：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">wsl <span class="literal">--list</span> <span class="literal">--verbose</span></span><br><span class="line">wsl <span class="literal">-d</span> Ubuntu<span class="literal">-26</span>.<span class="number">04</span> <span class="literal">--cd</span> ~</span><br></pre></td></tr></table></figure>
+<p>确认目标发行版的 <code>VERSION</code> 列为 <code>2</code>。这里的 <code>Ubuntu-26.04</code> 是本机注册名称，其他环境应替换成列表中的实际名称。</p>
+<p>进入 Ubuntu 后查看系统信息和 PID 1：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cat</span> /etc/os-release</span><br><span class="line">ps -p 1 -o <span class="built_in">comm</span>=</span><br></pre></td></tr></table></figure>
+<p>后续使用 <code>systemctl</code> 管理 Docker，因此应确认第二条命令返回 <code>systemd</code>。本次环境已在此前安装 Ubuntu 时确认启用，无须重复配置。</p>
+<p>如果没有启用，在支持 systemd 的 WSL 版本中编辑 Ubuntu 内的 <code>/etc/wsl.conf</code>，将下面的配置合并到文件中；已有 <code>[boot]</code> 段时直接修改对应字段，不要覆盖其他配置：</p>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[boot]</span></span><br><span class="line"><span class="attr">systemd</span>=<span class="literal">true</span></span><br></pre></td></tr></table></figure>
+<p>保存后，先结束 WSL 中正在运行的任务，再在 PowerShell 中执行：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">wsl <span class="literal">--shutdown</span></span><br><span class="line">wsl <span class="literal">-d</span> Ubuntu<span class="literal">-26</span>.<span class="number">04</span> <span class="literal">--cd</span> ~</span><br></pre></td></tr></table></figure>
+<p><code>wsl --shutdown</code> 会停止所有正在运行的 WSL 发行版及 WSL 2 虚拟机。重新进入 Ubuntu 后，再检查 PID 1。WSL 版本与依赖要求见 <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/wsl/systemd">Microsoft：在 WSL 中使用 systemd</a>。</p>
+<h2 id="配置-Docker-官方-APT-仓库"><a href="#配置-Docker-官方-APT-仓库" class="headerlink" title="配置 Docker 官方 APT 仓库"></a>配置 Docker 官方 APT 仓库</h2><h3 id="检查已有的-Docker-相关组件"><a href="#检查已有的-Docker-相关组件" class="headerlink" title="检查已有的 Docker 相关组件"></a>检查已有的 Docker 相关组件</h3><p>正式安装前，先查看 Ubuntu 中是否已经安装 Docker 或相关容器组件，避免重复安装，或混用不同来源的软件包。</p>
+<p>本次实际执行的命令是：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dpkg -l | grep -E <span class="string">&#x27;docker|containerd|runc|podman&#x27;</span> || <span class="literal">true</span></span><br></pre></td></tr></table></figure>
+<p><code>dpkg -l</code> 列出软件包数据库中的记录，<code>|</code> 将输出交给 <code>grep</code>，再由 <code>grep -E</code> 筛选包含 <code>docker</code>、<code>containerd</code>、<code>runc</code> 或 <code>podman</code> 关键词的行。整条命令只查询，不会安装或卸载软件。</p>
+<p><code>grep</code> 没有找到匹配行时会返回非零退出状态，末尾的 <code>|| true</code> 让整条命令仍以成功状态结束。因此，是否存在相关组件要看实际输出，不能只看命令是否执行结束。</p>
+<p>本次安装前执行后没有任何匹配输出，终端直接回到了命令提示符，说明当时没有查到这些关键词对应的软件包记录，因此继续配置官方软件源并安装。</p>
+<p>如果查询有输出，需要结合包名和行首状态判断：<code>ii</code> 表示已经安装，<code>rc</code> 表示软件包已经卸载但仍有配置文件残留。有匹配记录不等于一定存在冲突；例如安装本文的官方版本后，再执行同一条命令，就应能看到 <code>docker-ce</code>、<code>docker-ce-cli</code>、<code>containerd.io</code> 及相关插件的记录，这是正常结果。</p>
+<p>如果安装前已查到 <code>docker.io</code>、单独安装的 <code>containerd</code>、<code>runc</code> 等组件，应先确认它们是否正在使用，再按照 <a target="_blank" rel="noopener" href="https://docs.docker.com/engine/install/ubuntu/#uninstall-old-versions">Docker 官方文档</a>处理冲突；如果已经使用官方 Docker，则先确认现有安装状态，不必重新执行整套安装流程。</p>
+<h3 id="准备密钥与仓库配置"><a href="#准备密钥与仓库配置" class="headerlink" title="准备密钥与仓库配置"></a>准备密钥与仓库配置</h3><p>下面补齐官方 APT 仓库的配置步骤。适用于尚未添加该仓库的环境；已有配置时先检查 <code>/etc/apt/sources.list.d/</code>，避免同时保留指向同一仓库的重复条目。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">sudo apt update</span><br><span class="line">sudo apt install ca-certificates curl</span><br><span class="line">sudo install -m 0755 -d /etc/apt/keyrings</span><br><span class="line">sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg \</span><br><span class="line">  -o /etc/apt/keyrings/docker.asc</span><br><span class="line">sudo <span class="built_in">chmod</span> a+r /etc/apt/keyrings/docker.asc</span><br></pre></td></tr></table></figure>
+<p>接着创建 Deb822 格式的软件源文件：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">sudo <span class="built_in">tee</span> /etc/apt/sources.list.d/docker.sources &gt; /dev/null &lt;&lt;<span class="string">EOF</span></span><br><span class="line"><span class="string">Types: deb</span></span><br><span class="line"><span class="string">URIs: https://download.docker.com/linux/ubuntu</span></span><br><span class="line"><span class="string">Suites: $(. /etc/os-release &amp;&amp; echo &quot;$&#123;UBUNTU_CODENAME:-$VERSION_CODENAME&#125;&quot;)</span></span><br><span class="line"><span class="string">Components: stable</span></span><br><span class="line"><span class="string">Architectures: $(dpkg --print-architecture)</span></span><br><span class="line"><span class="string">Signed-By: /etc/apt/keyrings/docker.asc</span></span><br><span class="line"><span class="string">EOF</span></span><br><span class="line"></span><br><span class="line">sudo apt update</span><br></pre></td></tr></table></figure>
+<p><code>Suites</code> 从系统信息中读取发行版代号，本次对应 <code>resolute</code>；<code>Architectures</code> 自动读取 Debian 软件包架构，本次为 <code>amd64</code>。<code>Signed-By</code> 将该源的签名校验限定到指定密钥文件。密钥用于验证软件源元数据的可信性，并不是登录 Docker Hub 的凭据。</p>
+<p>截至本次整理，官方安装文档已列出 Ubuntu 26.04 LTS。换用其他版本时，应重新确认支持范围，不要为绕过仓库错误而随意填写其他 Ubuntu 版本的代号。</p>
+<h3 id="确认候选版本与来源"><a href="#确认候选版本与来源" class="headerlink" title="确认候选版本与来源"></a>确认候选版本与来源</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">apt-cache policy docker-ce</span><br></pre></td></tr></table></figure>
+<p>本次安装前的输出中包含：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Installed: (none)</span><br><span class="line">Candidate: 5:29.10.0-1~ubuntu.26.04~resolute</span><br></pre></td></tr></table></figure>
+<p><img src="/img/loading.gif" data-lazy-src="/2026/11/16/wsl-ubuntu-26-04-docker/2026-11-16-22-10-50.png" alt="安装前查询 docker-ce：候选版本为 29.10.0，软件来源为 Docker 官方的 resolute 仓库"></p>
+<p><code>Installed: (none)</code> 表示尚未安装这个包；<code>Candidate</code> 表示 APT 当前选出的候选版本。截图下方列出了 <code>download.docker.com</code>、<code>resolute/stable</code> 和 <code>amd64</code>，可以同时确认仓库、发行版与架构是否符合预期。</p>
+<p>候选版本出现，只证明 APT 已经找到了可安装的软件包，服务是否可用仍要在安装后验证。如果显示 <code>Candidate: (none)</code>，应先检查前一次 <code>apt update</code> 的错误、仓库地址和发行版代号。</p>
+<h2 id="安装-Engine、Buildx-与-Compose"><a href="#安装-Engine、Buildx-与-Compose" class="headerlink" title="安装 Engine、Buildx 与 Compose"></a>安装 Engine、Buildx 与 Compose</h2><p>在 Ubuntu 中执行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin</span><br></pre></td></tr></table></figure>
+<p>这条命令安装的组件各有职责：</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>软件包</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker-ce</code></td>
+<td>Docker Engine 的服务端组件</td>
+</tr>
+<tr>
+<td><code>docker-ce-cli</code></td>
+<td><code>docker</code> 命令行客户端</td>
+</tr>
+<tr>
+<td><code>containerd.io</code></td>
+<td>提供 containerd、runc 等容器运行时组件</td>
+</tr>
+<tr>
+<td><code>docker-buildx-plugin</code></td>
+<td>提供 <code>docker buildx</code> 镜像构建能力</td>
+</tr>
+<tr>
+<td><code>docker-compose-plugin</code></td>
+<td>提供 <code>docker compose</code> 多容器应用管理能力</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>APT 下载时会显示百分比、包名和下载大小，终端也可能用颜色突出显示进度。判断安装是否成功应看实际错误与最终结果，不能仅凭黄色文字，或“已经回到命令提示符”就作结论。安装结束后还要继续检查服务和容器运行情况。</p>
+<p>本文不固定安装版本，实际版本由当时的仓库索引决定。需要严格复现版本时，应另行列出可用版本并明确选择，而不是把截图里的版本号当成永久有效的安装目标。</p>
+<h2 id="启动-Docker-并运行-hello-world"><a href="#启动-Docker-并运行-hello-world" class="headerlink" title="启动 Docker 并运行 hello-world"></a>启动 Docker 并运行 hello-world</h2><h3 id="启动服务"><a href="#启动服务" class="headerlink" title="启动服务"></a>启动服务</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">sudo systemctl <span class="built_in">enable</span> --now docker</span><br><span class="line">systemctl is-active docker</span><br></pre></td></tr></table></figure>
+<p><code>enable</code> 设置服务随 Ubuntu 内的 systemd 启动，<code>--now</code> 同时立即启动服务。本次第二条命令返回：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">active</span><br></pre></td></tr></table></figure>
+<p>这里的自动启动以 WSL 发行版启动为前提，不等于 Windows 开机后会自动启动这个发行版。systemd 服务也不能作为让 WSL 永久运行的保证，生命周期说明见 <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/wsl/systemd">Microsoft 的 systemd 文档</a>。</p>
+<h3 id="先使用-sudo-验证基础功能"><a href="#先使用-sudo-验证基础功能" class="headerlink" title="先使用 sudo 验证基础功能"></a>先使用 sudo 验证基础功能</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo docker run hello-world</span><br></pre></td></tr></table></figure>
+<p>本次首次运行时，本地还没有测试镜像，终端先提示：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Unable to find image &#x27;hello-world:latest&#x27; locally</span><br></pre></td></tr></table></figure>
+<p>接着下载镜像，并输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Hello from Docker!</span><br></pre></td></tr></table></figure>
+<p><img src="/img/loading.gif" data-lazy-src="/2026/11/16/wsl-ubuntu-26-04-docker/2026-11-16-22-54-24.png" alt="Docker 服务为 active，使用 sudo 成功下载并运行 hello-world"></p>
+<p>“本地找不到镜像”是后续自动拉取的原因，结合这里的完整输出看，并不是运行失败。这个命令完成了一条基本链路：客户端联系守护进程，守护进程从 Docker Hub 拉取缺失的镜像，创建容器、执行其中的程序，再把输出送回终端。</p>
+<p>镜像是创建容器的模板，容器是基于镜像创建的运行实例。<code>hello-world</code> 的程序只负责输出说明，完成后就退出，不会持续运行在后台。它验证了当次镜像下载和基本容器运行能力，并未覆盖端口映射、数据持久化或实际业务服务的可用性。</p>
+<p>先使用 <code>sudo</code> 验证，是为了把引擎与运行时问题和普通用户的 Socket 访问权限问题分开。如果这一步已经成功，下一步去掉 <code>sudo</code> 后报权限错误，就应优先检查用户组，而不是重装引擎。</p>
+<h2 id="配置免-sudo-使用-Docker"><a href="#配置免-sudo-使用-Docker" class="headerlink" title="配置免 sudo 使用 Docker"></a>配置免 sudo 使用 Docker</h2><h3 id="将用户加入-docker-组"><a href="#将用户加入-docker-组" class="headerlink" title="将用户加入 docker 组"></a>将用户加入 docker 组</h3><p>本文安装的 Docker Engine 默认以 <code>root</code> 身份运行，通过 Unix Socket 接收本地请求。Socket 通常由 <code>root</code> 拥有，并允许 <code>docker</code> 组访问。</p>
+<p>先查看用户组是否存在：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">getent group docker</span><br></pre></td></tr></table></figure>
+<p>本次输出为：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker:x:986:</span><br></pre></td></tr></table></figure>
+<p>这说明组已经存在，末尾尚未列出附加成员。<code>986</code> 是本机的组 ID，其他机器不需要与它一致。如果查询没有结果，再创建：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo groupadd docker</span><br></pre></td></tr></table></figure>
+<p>在自己的普通用户会话中执行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo usermod -aG docker <span class="string">&quot;<span class="variable">$USER</span>&quot;</span></span><br></pre></td></tr></table></figure>
+<p><code>-G docker</code> 指定附加组，<code>-a</code> 表示追加，避免替换用户原有的附加组。<code>$USER</code> 在本次会话中为 <code>vai</code>；如果当前以 <code>root</code> 登录，应明确填写需要授权的普通用户名。</p>
+<p>加入 <code>docker</code> 组会授予控制 rootful 守护进程的能力，具有 root 级别权限，因此只应授权可信账户。这只是让客户端免写 <code>sudo</code>，并没有把守护进程切换为普通用户运行的 Rootless 模式。权限含义见 <a target="_blank" rel="noopener" href="https://docs.docker.com/engine/install/linux-postinstall/">Docker：Linux 安装后配置</a>。</p>
+<h3 id="重启前：当前终端的权限尚未更新"><a href="#重启前：当前终端的权限尚未更新" class="headerlink" title="重启前：当前终端的权限尚未更新"></a>重启前：当前终端的权限尚未更新</h3><p>执行 <code>usermod</code> 加入 <code>docker</code> 组后，需要重新登录，让新的用户组权限生效。本次通过重启 WSL 完成这一步；也可以使用下面的命令，启动一个具有 <code>docker</code> 组权限的新 Shell：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">newgrp docker</span><br></pre></td></tr></table></figure>
+<p>但这次环境返回：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Command &#x27;newgrp&#x27; not found, but can be installed with:</span><br><span class="line">sudo apt install util-linux-extra</span><br></pre></td></tr></table></figure>
+<p>此时还没有重启 WSL，<code>newgrp</code> 也没有执行成功，当前终端仍在使用加入用户组之前的权限。在这个终端里再次执行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker run hello-world</span><br></pre></td></tr></table></figure>
+<p>因此仍然报错：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">permission denied while trying to connect to the docker API at unix:///var/run/docker.sock</span><br></pre></td></tr></table></figure>
+<p><img src="/img/loading.gif" data-lazy-src="/2026/11/16/wsl-ubuntu-26-04-docker/2026-11-16-22-59-51.png" alt="usermod 执行后，newgrp 不存在，原会话仍无法访问 Docker Socket"></p>
+<p>原因是 <code>usermod</code> 修改了用户组配置，却不会让已经打开的终端自动获得新权限。前面带 <code>sudo</code> 的测试已经成功，这里需要做的是重启 WSL、重新进入 Ubuntu，让当前用户获得 <code>docker</code> 组权限。</p>
+<h3 id="本次处理：重新启动-WSL-会话"><a href="#本次处理：重新启动-WSL-会话" class="headerlink" title="本次处理：重新启动 WSL 会话"></a>本次处理：重新启动 WSL 会话</h3><p>这次没有为了 <code>newgrp</code> 额外安装软件，而是结束 WSL 后重新进入 Ubuntu，让用户组信息在新会话中加载。</p>
+<p>先保存 WSL 中正在进行的工作，再回到 Windows PowerShell：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">wsl <span class="literal">--shutdown</span></span><br><span class="line">wsl <span class="literal">-d</span> Ubuntu<span class="literal">-26</span>.<span class="number">04</span> <span class="literal">--cd</span> ~</span><br></pre></td></tr></table></figure>
+<p>如果只需要停止目标发行版，也可以用 <code>wsl --terminate Ubuntu-26.04</code> 替代 <code>wsl --shutdown</code>，减少对其他发行版的影响。这两种停止操作都会中断目标环境内正在运行的任务。</p>
+<p>重新进入 Ubuntu 后执行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">id</span> -nG</span><br><span class="line">docker run hello-world</span><br></pre></td></tr></table></figure>
+<p>本次组列表已经包含 <code>docker</code>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vai adm cdrom sudo dip plugdev users docker</span><br></pre></td></tr></table></figure>
+<p>随后不加 <code>sudo</code> 的 <code>hello-world</code> 也正常输出。</p>
+<p><img src="/img/loading.gif" data-lazy-src="/2026/11/16/wsl-ubuntu-26-04-docker/2026-11-16-22-59-03.png" alt="重新进入 Ubuntu 后，当前会话已包含 docker 组，并能免 sudo 运行 hello-world"></p>
+<p>这一步同时确认了新会话的组权限和 Docker 的可用性。如果用户组仍未出现，检查 <code>whoami</code> 是否为刚才加入组的用户，以及是否真正结束并重新建立了该用户会话。</p>
+<h2 id="检查版本与容器状态"><a href="#检查版本与容器状态" class="headerlink" title="检查版本与容器状态"></a>检查版本与容器状态</h2><p>完成权限配置后，在 Ubuntu 中运行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">docker version</span><br><span class="line">docker compose version</span><br><span class="line">docker ps -a</span><br></pre></td></tr></table></figure>
+<p><img src="/img/loading.gif" data-lazy-src="/2026/11/16/wsl-ubuntu-26-04-docker/2026-11-16-23-01-18.png" alt="最终验证：Docker 客户端和服务端均为 29.10.0，Compose 为 v5.7.1，两个测试容器正常退出"></p>
+<p><code>docker version</code> 同时列出 <code>Client</code> 和 <code>Server</code>。本次两者均为 <code>29.10.0</code>，架构均为 <code>linux/amd64</code>，Context 为 <code>default</code>。相比只查看客户端版本的 <code>docker --version</code>，这能进一步确认客户端可以取得服务端信息。命令区别见 <a target="_blank" rel="noopener" href="https://docs.docker.com/reference/cli/docker/version/">docker version 文档</a>。</p>
+<p>本次 <code>docker compose version</code> 返回 <code>Docker Compose version v5.7.1</code>。这里使用的是带空格的 <code>docker compose</code> 插件命令；软件包名称与调用方式不应被误当成固定的大版本号，实际版本以输出为准。它确认插件已可调用，但不等于已经验证过一个多服务 Compose 项目。</p>
+<p><code>docker ps</code> 默认只显示正在运行的容器，<code>docker ps -a</code> 则包括已经退出的容器。本次最后一张截图里有两个 <code>hello-world</code> 容器，状态均为 <code>Exited (0)</code>：程序已正常执行结束，退出码为 <code>0</code>。这是前面两次成功运行各自创建的容器，并不是两个后台服务。选项说明见 <a target="_blank" rel="noopener" href="https://docs.docker.com/reference/cli/docker/container/ls/">docker container ls 文档</a>。</p>
+<p>安装命令也包含 Buildx 插件，但保留的最终截图没有展示它的版本输出。如需补充检查，可以执行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker buildx version</span><br></pre></td></tr></table></figure>
+<h2 id="Docker-启动与访问权限排查"><a href="#Docker-启动与访问权限排查" class="headerlink" title="Docker 启动与访问权限排查"></a>Docker 启动与访问权限排查</h2><p>本次的权限问题在重启 WSL 后已经解决。如果按前面的步骤操作后仍然失败，可以根据报错继续检查。下面的命令均在 Ubuntu 内执行，针对本文安装的本地 Docker Engine，属于补充排查方法。</p>
+<h3 id="仍然提示访问-docker-sock-的权限不足"><a href="#仍然提示访问-docker-sock-的权限不足" class="headerlink" title="仍然提示访问 docker.sock 的权限不足"></a>仍然提示访问 docker.sock 的权限不足</h3><p>如果错误仍然是访问 <code>/var/run/docker.sock</code> 时的 <code>permission denied</code>，先检查当前登录的用户及其组权限：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">whoami</span></span><br><span class="line"><span class="built_in">id</span> -nG</span><br></pre></td></tr></table></figure>
+<p><code>whoami</code> 应返回前面加入 <code>docker</code> 组的用户名，本次为 <code>vai</code>；<code>id -nG</code> 的输出应包含 <code>docker</code>。如果用户名不对，需要切回被授权的账户；如果组列表没有 <code>docker</code>，则应检查是否给这个账户执行了 <code>usermod</code>，以及是否已真正结束旧会话并重新进入 Ubuntu。</p>
+<p>如果组列表已经包含 <code>docker</code>，再查看 Socket 权限：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">ls</span> -l /var/run/docker.sock</span><br></pre></td></tr></table></figure>
+<p>在本文的默认配置下，通常应看到属主为 <code>root</code>、属组为 <code>docker</code>，权限为 <code>srw-rw----</code>。其中组权限的 <code>rw</code> 允许 <code>docker</code> 组成员访问这个通信入口。如果属组或权限与此不同，需要检查是否修改过 Docker 的服务或 Socket 配置。不要通过 <code>chmod 666</code> 直接向所有本地用户开放 Docker Socket。组权限的配置依据见 <a target="_blank" rel="noopener" href="https://docs.docker.com/engine/install/linux-postinstall/">Docker：Linux 安装后配置</a>。</p>
+<h3 id="提示无法连接-Docker-守护进程"><a href="#提示无法连接-Docker-守护进程" class="headerlink" title="提示无法连接 Docker 守护进程"></a>提示无法连接 Docker 守护进程</h3><p>如果报错是 <code>Cannot connect to the Docker daemon</code>，先查看本地服务是否运行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">systemctl status docker --no-pager</span><br></pre></td></tr></table></figure>
+<p>输出中的 <code>Active: active (running)</code> 表示服务正在运行；如果是 <code>inactive</code>，可以启动服务后重新尝试：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">sudo systemctl start docker</span><br><span class="line">docker version</span><br></pre></td></tr></table></figure>
+<p><code>docker version</code> 能正常列出 <code>Server</code> 部分，才说明客户端已经取得服务端信息。如果服务显示 <code>failed</code>，或者启动命令执行失败，应查看 Docker 服务日志：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo journalctl -u docker.service -b -n 100 --no-pager</span><br></pre></td></tr></table></figure>
+<p>这里的 <code>-u</code> 指定 Docker 服务，<code>-b</code> 限定为本次 Ubuntu 启动后的日志，<code>-n 100</code> 显示最近 100 条记录。结合启动失败时间附近的错误信息查找原因，比反复重启更有帮助。日志查看方法见 <a target="_blank" rel="noopener" href="https://docs.docker.com/engine/daemon/logs/">Docker：查看守护进程日志</a>。如果服务已经运行，仍然无法连接，则还需要核对客户端连接的服务地址，不能仅凭这条报错认定服务没有启动。</p>
+<div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;It has been&quot;,&quot;messageNext&quot;:&quot;days since the last update, the content of the article may be outdated.&quot;,&quot;postUpdate&quot;:&quot;2026-11-21 14:26:57&quot;}" hidden></div></article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.huangshiqing.website">Shiqing Huang</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.huangshiqing.website/2026/11/16/wsl-ubuntu-26-04-docker/">https://www.huangshiqing.website/2026/11/16/wsl-ubuntu-26-04-docker/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.huangshiqing.website" target="_blank">Ofra Serendipity</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/docker/">docker</a><a class="post-meta__tags" href="/tags/WSL/">WSL</a><a class="post-meta__tags" href="/tags/Ubuntu/">Ubuntu</a><a class="post-meta__tags" href="/tags/Linux/">Linux</a></div><div class="post-share"><div class="social-share" data-image="/img/cover002.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>赞助</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="/img/wechat.png" target="_blank"><img class="post-qr-code-img" src="/img/loading.gif" data-lazy-src="/img/wechat.png" alt="wechat"/></a><div class="post-qr-code-desc">wechat</div></li><li class="reward-item"><a href="/img/alipay.jpg" target="_blank"><img class="post-qr-code-img" src="/img/loading.gif" data-lazy-src="/img/alipay.jpg" alt="alipay"/></a><div class="post-qr-code-desc">alipay</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/11/14/wsl-ubuntu-26-04/" title="Windows 下安装 WSL 与 Ubuntu 26.04"><img class="cover" src="/img/loading.gif" data-lazy-src="/img/cover001.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Windows 下安装 WSL 与 Ubuntu 26.04</div></div><div class="info-2"><div class="info-item-1">在 Windows 下通过 wsl 使用 Linux 子系统（Ubuntu 26.04）</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/11/14/wsl-ubuntu-26-04/" title="Windows 下安装 WSL 与 Ubuntu 26.04"><img class="cover" src="/img/loading.gif" data-lazy-src="/img/cover001.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-14</div><div class="info-item-2">Windows 下安装 WSL 与 Ubuntu 26.04</div></div><div class="info-2"><div class="info-item-1">在 Windows 下通过 wsl 使用 Linux 子系统（Ubuntu 26.04）</div></div></div></a><a class="pagination-related" href="/2026/07/21/docker-install/" title="windows docket安装"><img class="cover" src="/img/loading.gif" data-lazy-src="/img/cover001.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-21</div><div class="info-item-2">windows docket安装</div></div><div class="info-2"><div class="info-item-1">windows设置功能-&gt; 启用或关闭Windows功能   适用于Linux 的 Windows 子系统 虚拟机平台  重启电脑，在命令提示符窗口输入以下指令： 12wsl --set-default-version 2wsl --update --web-download  安装dockerdocker 安装包下载好以后安装即可 如果想指定安装目录，管理员身份用命令提示符窗口进入下载的包的目录 1start /w &quot;&quot; &quot;Docker Desktop Installer.exe&quot; install --installation-dir=D:\dev\Docker  close and log out 会重新登录Windows  dock run hello-world 出现以下界面表示docker安装成功  docker的使用qdrant安装123docker pull qdrant/qdrant:latestdocker run -d --name qdrant -p 6333:6333 -p 6334:6334 -v D:\\d...</div></div></div></a><a class="pagination-related" href="/2023/06/10/virtualBox/" title="VirtualBox虚拟机磁盘扩容"><img class="cover" src="/img/loading.gif" data-lazy-src="https://pic.imgdb.cn/item/648456981ddac507cc049e1e.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2023-06-10</div><div class="info-item-2">VirtualBox虚拟机磁盘扩容</div></div><div class="info-2"><div class="info-item-1">扩容只能增加，不能减少。  修改VirtualBox配置打开VirtualBox，虚机应处于关闭状态，左上角点管理 → 虚拟介质管理。  修改虚拟机配置查看磁盘分区1fdisk -l fdisk -l是一个用于列出系统磁盘分区信息的命令。其中，fdisk是Linux/Unix下的一个用于磁盘分区管理的工具，-l选项表示列出分区信息。执行该命令可以查看系统中所有硬盘和分区的详细信息，包括硬盘的设备文件名、分区大小、分区类型等等。该信息对于管理磁盘、安装操作系统或者调整分区大小等操作非常有用。   可以看到磁盘已经扩容到指定内存(32G),但是/dev/mapper/cl-root依然只有之前分配的那么多(13.4G) 使用fdisk分区管理工具1fdisk /dev/sda 执行该命令会进入fdisk分区管理工具的交互式界面，可以在该界面下进行分区、删除分区、编辑分区和写入分区表等操作。但是需要注意，该工具操作比较复杂，需要特别小心，以避免误操作导致数据丢失或系统无法启动的风险。  输入的指令依次为n→p → 3 → 回车 → 回车 → t → 3 → 8e → w 在Linux/...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/loading.gif" data-lazy-src="/img/avatar002.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Shiqing Huang</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">60</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">37</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">22</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/cmwlvip"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/cmwlvip" target="_blank" title="Github"><i class="fab fa-github"></i></a><a class="social-icon" href="https://gitee.com/cmwlvip" target="_blank" title="Gitee"><i class="fab fa-git"></i></a><a class="social-icon" href="mailto:2689050828@qq.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%96%B9%E6%A1%88"><span class="toc-number">1.</span> <span class="toc-text">安装环境与方案</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Docker-Engine-%E4%B8%8E-Docker-Desktop-%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="toc-number">1.1.</span> <span class="toc-text">Docker Engine 与 Docker Desktop 的关系</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A3%80%E6%9F%A5-WSL-2-%E4%B8%8E-systemd"><span class="toc-number">2.</span> <span class="toc-text">检查 WSL 2 与 systemd</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE-Docker-%E5%AE%98%E6%96%B9-APT-%E4%BB%93%E5%BA%93"><span class="toc-number">3.</span> <span class="toc-text">配置 Docker 官方 APT 仓库</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A3%80%E6%9F%A5%E5%B7%B2%E6%9C%89%E7%9A%84-Docker-%E7%9B%B8%E5%85%B3%E7%BB%84%E4%BB%B6"><span class="toc-number">3.1.</span> <span class="toc-text">检查已有的 Docker 相关组件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%87%86%E5%A4%87%E5%AF%86%E9%92%A5%E4%B8%8E%E4%BB%93%E5%BA%93%E9%85%8D%E7%BD%AE"><span class="toc-number">3.2.</span> <span class="toc-text">准备密钥与仓库配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%A1%AE%E8%AE%A4%E5%80%99%E9%80%89%E7%89%88%E6%9C%AC%E4%B8%8E%E6%9D%A5%E6%BA%90"><span class="toc-number">3.3.</span> <span class="toc-text">确认候选版本与来源</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85-Engine%E3%80%81Buildx-%E4%B8%8E-Compose"><span class="toc-number">4.</span> <span class="toc-text">安装 Engine、Buildx 与 Compose</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%AF%E5%8A%A8-Docker-%E5%B9%B6%E8%BF%90%E8%A1%8C-hello-world"><span class="toc-number">5.</span> <span class="toc-text">启动 Docker 并运行 hello-world</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%AF%E5%8A%A8%E6%9C%8D%E5%8A%A1"><span class="toc-number">5.1.</span> <span class="toc-text">启动服务</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%88%E4%BD%BF%E7%94%A8-sudo-%E9%AA%8C%E8%AF%81%E5%9F%BA%E7%A1%80%E5%8A%9F%E8%83%BD"><span class="toc-number">5.2.</span> <span class="toc-text">先使用 sudo 验证基础功能</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE%E5%85%8D-sudo-%E4%BD%BF%E7%94%A8-Docker"><span class="toc-number">6.</span> <span class="toc-text">配置免 sudo 使用 Docker</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B0%86%E7%94%A8%E6%88%B7%E5%8A%A0%E5%85%A5-docker-%E7%BB%84"><span class="toc-number">6.1.</span> <span class="toc-text">将用户加入 docker 组</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%87%8D%E5%90%AF%E5%89%8D%EF%BC%9A%E5%BD%93%E5%89%8D%E7%BB%88%E7%AB%AF%E7%9A%84%E6%9D%83%E9%99%90%E5%B0%9A%E6%9C%AA%E6%9B%B4%E6%96%B0"><span class="toc-number">6.2.</span> <span class="toc-text">重启前：当前终端的权限尚未更新</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9C%AC%E6%AC%A1%E5%A4%84%E7%90%86%EF%BC%9A%E9%87%8D%E6%96%B0%E5%90%AF%E5%8A%A8-WSL-%E4%BC%9A%E8%AF%9D"><span class="toc-number">6.3.</span> <span class="toc-text">本次处理：重新启动 WSL 会话</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A3%80%E6%9F%A5%E7%89%88%E6%9C%AC%E4%B8%8E%E5%AE%B9%E5%99%A8%E7%8A%B6%E6%80%81"><span class="toc-number">7.</span> <span class="toc-text">检查版本与容器状态</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Docker-%E5%90%AF%E5%8A%A8%E4%B8%8E%E8%AE%BF%E9%97%AE%E6%9D%83%E9%99%90%E6%8E%92%E6%9F%A5"><span class="toc-number">8.</span> <span class="toc-text">Docker 启动与访问权限排查</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%8D%E7%84%B6%E6%8F%90%E7%A4%BA%E8%AE%BF%E9%97%AE-docker-sock-%E7%9A%84%E6%9D%83%E9%99%90%E4%B8%8D%E8%B6%B3"><span class="toc-number">8.1.</span> <span class="toc-text">仍然提示访问 docker.sock 的权限不足</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8F%90%E7%A4%BA%E6%97%A0%E6%B3%95%E8%BF%9E%E6%8E%A5-Docker-%E5%AE%88%E6%8A%A4%E8%BF%9B%E7%A8%8B"><span class="toc-number">8.2.</span> <span class="toc-text">提示无法连接 Docker 守护进程</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/11/16/wsl-ubuntu-26-04-docker/" title="WSL 2 下 Ubuntu 26.04 安装 Docker Engine 与权限配置"><img src="/img/loading.gif" data-lazy-src="/img/cover002.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="WSL 2 下 Ubuntu 26.04 安装 Docker Engine 与权限配置"/></a><div class="content"><a class="title" href="/2026/11/16/wsl-ubuntu-26-04-docker/" title="WSL 2 下 Ubuntu 26.04 安装 Docker Engine 与权限配置">WSL 2 下 Ubuntu 26.04 安装 Docker Engine 与权限配置</a><time datetime="2026-11-16T23:06:23.000Z" title="发表于 2026-11-16 23:06:23">2026-11-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/14/wsl-ubuntu-26-04/" title="Windows 下安装 WSL 与 Ubuntu 26.04"><img src="/img/loading.gif" data-lazy-src="/img/cover001.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Windows 下安装 WSL 与 Ubuntu 26.04"/></a><div class="content"><a class="title" href="/2026/11/14/wsl-ubuntu-26-04/" title="Windows 下安装 WSL 与 Ubuntu 26.04">Windows 下安装 WSL 与 Ubuntu 26.04</a><time datetime="2026-11-14T14:07:22.000Z" title="发表于 2026-11-14 14:07:22">2026-11-14</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/31/mise/" title="Windows 下 mise 安装与使用：自定义路径安装与项目版本切换"><img src="/img/loading.gif" data-lazy-src="/img/cover002.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Windows 下 mise 安装与使用：自定义路径安装与项目版本切换"/></a><div class="content"><a class="title" href="/2026/10/31/mise/" title="Windows 下 mise 安装与使用：自定义路径安装与项目版本切换">Windows 下 mise 安装与使用：自定义路径安装与项目版本切换</a><time datetime="2026-10-31T00:20:16.000Z" title="发表于 2026-10-31 00:20:16">2026-10-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/07/21/docker-install/" title="windows docket安装"><img src="/img/loading.gif" data-lazy-src="/img/cover001.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="windows docket安装"/></a><div class="content"><a class="title" href="/2026/07/21/docker-install/" title="windows docket安装">windows docket安装</a><time datetime="2026-07-21T18:40:21.000Z" title="发表于 2026-07-21 18:40:21">2026-07-21</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/07/20/MySQL/" title="MySQL 安装"><img src="/img/loading.gif" data-lazy-src="/img/cover002.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MySQL 安装"/></a><div class="content"><a class="title" href="/2026/07/20/MySQL/" title="MySQL 安装">MySQL 安装</a><time datetime="2026-07-20T08:42:21.000Z" title="发表于 2026-07-20 08:42:21">2026-07-20</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/img/top_img003.jpg);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2022 - 2026 By Shiqing Huang</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 6.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.3</a></span></div><div class="footer_custom_text">Hi, welcome to my <a href="">blog</a>!</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="chat-btn" type="button" title="聊天" style="display:none"><i class="fas fa-message"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      const config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+      }
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (false) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script id="canvas_nest" defer="defer" color="0,0,255" opacity="0.7" zIndex="-1" count="99" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-nest.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><script id="click-heart" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/click-heart.min.js" async="async" mobile="false"></script><script>(() => {
+  window.ChatraID = 'pyiEKDCMK4hBnRffY'
+  window.Chatra = window.Chatra || function() {
+    (window.Chatra.q = window.Chatra.q || []).push(arguments)
+  }
+
+  btf.getScript('https://call.chatra.io/chatra.js').then(() => {
+    const isChatBtn = true
+    const isChatHideShow = false
+
+    if (isChatBtn) {
+      const close = () => {
+        Chatra('minimizeWidget')
+        Chatra('hide')
+      }
+
+      const open = () => {
+        Chatra('openChat', true)
+        Chatra('show')
+      }
+
+      window.ChatraSetup = { startHidden: true }
+    
+      window.chatBtnFn = () => document.getElementById('chatra').classList.contains('chatra--expanded') ? close() : open()
+
+      document.getElementById('chat-btn').style.display = 'block'
+    } else if (isChatHideShow) {
+      window.chatBtn = {
+        hide: () => Chatra('hide'),
+        show: () => Chatra('show')
+      }
+    }
+  })
+})()</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.jsdelivr.net/npm/pjax/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([href="/movies/"]):not([href="/books/"]):not([href="/games/"]):not([href="/songs/"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜寻文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>

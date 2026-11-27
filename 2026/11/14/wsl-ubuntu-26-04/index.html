@@ -1,0 +1,617 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Windows 下安装 WSL 与 Ubuntu 26.04 | Ofra Serendipity</title><meta name="author" content="Shiqing Huang"><meta name="copyright" content="Shiqing Huang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="在 Windows 下通过 wsl 使用 Linux 子系统（Ubuntu 26.04）">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Windows 下安装 WSL 与 Ubuntu 26.04">
+<meta property="og:url" content="https://www.huangshiqing.website/2026/11/14/wsl-ubuntu-26-04/index.html">
+<meta property="og:site_name" content="Ofra Serendipity">
+<meta property="og:description" content="在 Windows 下通过 wsl 使用 Linux 子系统（Ubuntu 26.04）">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.huangshiqing.website/img/cover001.jpg">
+<meta property="article:published_time" content="2026-11-14T14:07:22.000Z">
+<meta property="article:modified_time" content="2026-11-14T14:07:22.000Z">
+<meta property="article:author" content="Shiqing Huang">
+<meta property="article:tag" content="PowerShell">
+<meta property="article:tag" content="WSL">
+<meta property="article:tag" content="Ubuntu">
+<meta property="article:tag" content="Linux">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.huangshiqing.website/img/cover001.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Windows 下安装 WSL 与 Ubuntu 26.04",
+  "url": "https://www.huangshiqing.website/2026/11/14/wsl-ubuntu-26-04/",
+  "image": "https://www.huangshiqing.website/img/cover001.jpg",
+  "datePublished": "2026-11-14T14:07:22.000Z",
+  "dateModified": "2026-11-14T14:07:22.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Shiqing Huang",
+      "url": "https://www.huangshiqing.website"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon01.png"><link rel="canonical" href="https://www.huangshiqing.website/2026/11/14/wsl-ubuntu-26-04/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const hour = new Date().getHours()
+          const isNight = hour <= 8 || hour >= 20
+          if (theme === undefined) isNight ? activateDarkMode() : activateLightMode()
+          else theme === 'light' ? activateLightMode() : activateDarkMode()
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":-1,"unescape":false,"pagination":{"enable":true,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":100,"languages":{"author":"作者: Shiqing Huang","link":"链接: ","source":"来源: Ofra Serendipity","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: true,
+  islazyloadPlugin: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Windows 下安装 WSL 与 Ubuntu 26.04',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 6.3.0"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">加载中...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div class="bg-animation" id="web_bg"></div><script>(() => {
+  const arr = ["background-image: url(/img/bg01.png);","background-image: url(/img/bg02.png);"]
+  const webBgDiv = document.getElementById('web_bg')
+
+  const setRandomBg = () => {
+    webBgDiv.style = arr[Math.floor(Math.random() * arr.length)]
+    requestAnimationFrame(() => webBgDiv.classList.add('bg-animation'))
+  }
+
+  document.addEventListener('pjax:send', () => {
+    webBgDiv.style = ''
+    webBgDiv.classList.remove('bg-animation')
+  })
+
+  document.addEventListener('pjax:complete', setRandomBg)
+  document.addEventListener('DOMContentLoaded', setRandomBg)
+})()
+</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/loading.gif" data-lazy-src="/img/avatar002.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">60</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">37</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">22</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-heart-pulse"></i><span> Fun</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/books/"><i class="fa-fw fas fa-book-open"></i><span> Book</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li><li><a class="site-page child" href="/games/"><i class="fa-fw fab fa-steam"></i><span> Game</span></a></li><li><a class="site-page child" href="/songs/"><i class="fa-fw fas fa-music"></i><span> Song</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> Music</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-wrench"></i><span> Tools</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/translation/"><i class="fa-fw fas fa-language"></i><span> Translation</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-star"></i><span> Reference</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/2023/02/26/acwing/"><i class="fa-fw fas fa-arrow-right"></i><span> Acwing</span></a></li><li><a class="site-page child" href="/2022/11/03/KeyboardShutcut/"><i class="fa-fw fas fa-arrow-right"></i><span> 实用快捷键</span></a></li><li><a class="site-page child" href="/2022/10/27/TheCharmOfMarkdown/"><i class="fa-fw fas fa-arrow-right"></i><span> 了不起的 Markdown</span></a></li><li><a class="site-page child" href="/2022/11/03/HexoTagPlugins/"><i class="fa-fw fas fa-arrow-right"></i><span> Hexo Built-in Tag Plugins</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/top_img004.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Ofra Serendipity</span></a><a class="nav-page-title" href="/"><span class="site-name">Windows 下安装 WSL 与 Ubuntu 26.04</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-heart-pulse"></i><span> Fun</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/books/"><i class="fa-fw fas fa-book-open"></i><span> Book</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li><li><a class="site-page child" href="/games/"><i class="fa-fw fab fa-steam"></i><span> Game</span></a></li><li><a class="site-page child" href="/songs/"><i class="fa-fw fas fa-music"></i><span> Song</span></a></li><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-headphones"></i><span> Music</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-wrench"></i><span> Tools</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/translation/"><i class="fa-fw fas fa-language"></i><span> Translation</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-star"></i><span> Reference</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/2023/02/26/acwing/"><i class="fa-fw fas fa-arrow-right"></i><span> Acwing</span></a></li><li><a class="site-page child" href="/2022/11/03/KeyboardShutcut/"><i class="fa-fw fas fa-arrow-right"></i><span> 实用快捷键</span></a></li><li><a class="site-page child" href="/2022/10/27/TheCharmOfMarkdown/"><i class="fa-fw fas fa-arrow-right"></i><span> 了不起的 Markdown</span></a></li><li><a class="site-page child" href="/2022/11/03/HexoTagPlugins/"><i class="fa-fw fas fa-arrow-right"></i><span> Hexo Built-in Tag Plugins</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Windows 下安装 WSL 与 Ubuntu 26.04</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-11-14T14:07:22.000Z" title="发表于 2026-11-14 14:07:22">2026-11-14</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-11-14T14:07:22.000Z" title="更新于 2026-11-14 14:07:22">2026-11-14</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Linux/">Linux</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">3.8k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>13分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>本次安装的目标，是在 Windows 中准备一个可用的 Ubuntu 环境。</p>
+<p>安装本身并不复杂，过程中更容易混淆的是几个问题：已经有了 WSL，为什么还提示没有发行版？Ubuntu 能不能一开始就装到 D 盘？迁移完成后，为什么 <code>pwd</code> 仍然指向 Windows 的桌面？</p>
+<p>本文按照这次记录，整理从检查 WSL、安装 Ubuntu、创建用户，到迁移发行版和验证结果的过程。新安装时直接指定 D 盘的方法也一并补充，便于以后重新配置环境时参考。</p>
+<span id="more"></span>
+<h2 id="安装环境与命令约定"><a href="#安装环境与命令约定" class="headerlink" title="安装环境与命令约定"></a>安装环境与命令约定</h2><p>以下版本来自本次安装截图，并不表示读者需要安装完全相同的版本。</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>本次记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WSL 程序版本</td>
+<td><code>3.0.5.0</code></td>
+</tr>
+<tr>
+<td>WSL Linux 内核</td>
+<td><code>6.18.58.1-1</code></td>
+</tr>
+<tr>
+<td>发行版注册名称</td>
+<td><code>Ubuntu-26.04</code></td>
+</tr>
+<tr>
+<td>Ubuntu 系统版本</td>
+<td><code>26.04.1 LTS</code>，代号 <code>resolute</code></td>
+</tr>
+<tr>
+<td>发行版运行架构</td>
+<td>WSL 2</td>
+</tr>
+<tr>
+<td>Linux 用户</td>
+<td><code>vai</code></td>
+</tr>
+<tr>
+<td>最终存储目录</td>
+<td><code>D:\WSL\Ubuntu-26.04</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>文中 <code>powershell</code> 代码块在 Windows PowerShell 或 PowerShell 7 中执行，<code>bash</code> 代码块在 Ubuntu 中执行。原始安装截图中的部分命令是在 CMD 中执行的；本文将 Windows 侧命令统一整理为 PowerShell 写法。</p>
+<h2 id="WSL-环境检查与准备"><a href="#WSL-环境检查与准备" class="headerlink" title="WSL 环境检查与准备"></a>WSL 环境检查与准备</h2><p>WSL 是 Windows 提供的 Linux 运行环境，Ubuntu 是运行在这个环境中的 Linux 发行版。两者分开安装、分开管理：WSL 负责内核和运行支持，Ubuntu 提供自己的用户空间，包括 Shell、软件包管理器、用户及系统配置。</p>
+<p>WSL 2 使用真实的 Linux 内核，运行在由 WSL 管理的轻量虚拟机中，因此也依赖硬件虚拟化支持。它不需要像普通虚拟机那样由用户手动创建和管理整套虚拟硬件。架构说明见 <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/wsl/compare-versions">Microsoft：比较 WSL 版本</a>。</p>
+<p>安装前，在 Windows 终端检查当前状态：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">wsl <span class="literal">--status</span></span><br><span class="line">wsl <span class="literal">--version</span></span><br><span class="line">wsl <span class="literal">--list</span> <span class="literal">--verbose</span></span><br></pre></td></tr></table></figure>
+<p>这三个命令关注的内容不同：</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>主要查看内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wsl --status</code></td>
+<td>默认运行架构、默认发行版等配置概况</td>
+</tr>
+<tr>
+<td><code>wsl --version</code></td>
+<td>WSL 程序及内核等组件的版本</td>
+</tr>
+<tr>
+<td><code>wsl --list --verbose</code></td>
+<td>已安装发行版、运行状态，以及各自使用 WSL 1 还是 WSL 2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>本次检查时，WSL 已经可用，默认运行架构为 <code>2</code>，但还没有安装发行版。</p>
+<p><img src="/img/loading.gif" data-lazy-src="/2026/11/14/wsl-ubuntu-26-04/2026-11-14-13-10-07.png" alt="安装前检查：WSL 程序已经安装，但尚无 Linux 发行版"></p>
+<p>这里的 <code>WSL 版本：3.0.5.0</code> 是程序版本，默认值 <code>2</code> 指的是 WSL 2 运行架构，两者不是同一套版本编号。后面 <code>wsl -l -v</code> 输出中的 <code>VERSION</code> 列，也表示运行架构。</p>
+<p>如果电脑尚未安装 WSL，可以在管理员 PowerShell 中先安装运行环境：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wsl <span class="literal">--install</span> <span class="literal">--no-distribution</span></span><br></pre></td></tr></table></figure>
+<p><code>--no-distribution</code> 表示这一步暂不安装 Linux 发行版，方便下一步明确选择版本和存储位置。按提示完成必要的重启；硬件虚拟化也需要处于启用状态。本文后续从“WSL 已可用”继续，初次安装条件可参考 <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/wsl/install">Microsoft：安装 WSL</a> 和 <a target="_blank" rel="noopener" href="https://ubuntu.com/wsl/docs/stable/howto/install-ubuntu-wsl2/">Ubuntu：在 WSL 2 上安装 Ubuntu</a>。</p>
+<h2 id="Ubuntu-26-04-安装"><a href="#Ubuntu-26-04-安装" class="headerlink" title="Ubuntu 26.04 安装"></a>Ubuntu 26.04 安装</h2><h3 id="版本选择依据"><a href="#版本选择依据" class="headerlink" title="版本选择依据"></a>版本选择依据</h3><p>本次是在 2026 年 11 月新建 WSL 开发环境，选择 Ubuntu 26.04 LTS，主要考虑维护周期和安装便利性：</p>
+<ul>
+<li><strong>最新的 LTS 版本</strong>：截至本次安装，26.04 是 Ubuntu 最新的长期支持版本。对于准备持续使用的开发环境，选择 LTS 可以减少为跟随短期版本而频繁升级系统的需求。</li>
+<li><strong>已经发布首个维护版本</strong>：26.04.1 于 2026 年 8 月发布，整合了此前的安全更新和重要缺陷修复，更新后的安装介质也减少了安装后需要补充下载的更新。具体内容见 <a target="_blank" rel="noopener" href="https://lists.ubuntu.com/archives/ubuntu-announce/2026-August/000326.html">Ubuntu 26.04.1 发布公告</a>。本次安装后检查到的系统版本正是 <code>26.04.1 LTS</code>。</li>
+<li><strong>标准维护周期较长</strong>：按照 Ubuntu 官方的<a target="_blank" rel="noopener" href="https://ubuntu.com/about/release-cycle">版本生命周期</a>，26.04 LTS 的标准安全维护期至 2031 年 5 月，适合长期保留和维护的开发环境。</li>
+<li><strong>提供官方 WSL 镜像</strong>：<a target="_blank" rel="noopener" href="https://ubuntu.com/download/wsl">Ubuntu 的 WSL 下载页</a>提供 26.04.1 LTS 的专用镜像，本次在线发行版列表也包含 <code>Ubuntu-26.04</code>，可以直接通过 WSL 命令安装，无须使用桌面版 ISO 搭建完整虚拟机。</li>
+</ul>
+<p>这个选择针对全新环境。如果需要复现已有项目，仍应优先匹配项目要求的发行版和依赖版本。</p>
+<h3 id="发行版列表查询"><a href="#发行版列表查询" class="headerlink" title="发行版列表查询"></a>发行版列表查询</h3><p>在 PowerShell 中执行：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wsl <span class="literal">--list</span> <span class="literal">--online</span></span><br></pre></td></tr></table></figure>
+<p><img src="/img/loading.gif" data-lazy-src="/2026/11/14/wsl-ubuntu-26-04/2026-11-14-13-10-30.png" alt="在线发行版列表：Ubuntu-26.04 对应 Ubuntu 26.04 LTS"></p>
+<p>安装时使用 <code>NAME</code> 列中的名称。本次选择的是 <code>Ubuntu-26.04</code>：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wsl <span class="literal">--install</span> <span class="literal">-d</span> Ubuntu<span class="literal">-26</span>.<span class="number">04</span></span><br></pre></td></tr></table></figure>
+<p>该命令会下载、安装并启动发行版，随后进入用户初始化。在线列表会变化，实际安装时应以本机查询结果为准。<code>Ubuntu-26.04</code> 是 WSL 中用于选择该发行版的名称，系统内部具体的小版本可以在安装后检查。</p>
+<p>安装过程中还出现了 WSL 欢迎页，集中介绍跨系统文件访问、GUI 应用、GPU 加速，以及与 Docker Desktop、VS Code 等工具的集成功能。可以从这里了解 WSL 的能力，Ubuntu 的用户初始化仍在终端中继续完成。</p>
+<p><img src="/img/loading.gif" data-lazy-src="/2026/11/14/wsl-ubuntu-26-04/2026-11-14-13-21-47.png" alt="WSL 欢迎页：介绍跨系统文件访问、GUI 应用及开发工具集成等功能"></p>
+<h3 id="安装位置指定"><a href="#安装位置指定" class="headerlink" title="安装位置指定"></a>安装位置指定</h3><p>本次实际操作是先按默认位置安装，再迁移到 D 盘。如果重新安装一个全新环境，可以在确认 <code>wsl --help</code> 包含 <code>--location</code> 后，直接执行下面的替代命令：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">New-Item</span> <span class="literal">-ItemType</span> Directory <span class="literal">-Force</span> <span class="literal">-Path</span> <span class="string">&#x27;D:\WSL&#x27;</span></span><br><span class="line">wsl <span class="literal">--install</span> <span class="literal">-d</span> Ubuntu<span class="literal">-26</span>.<span class="number">04</span> <span class="literal">--location</span> <span class="string">&#x27;D:\WSL\Ubuntu-26.04&#x27;</span></span><br></pre></td></tr></table></figure>
+<p>这里指定的是 Ubuntu 发行版的安装目录。<code>--location</code> 的含义见 <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands">Microsoft：WSL 基本命令</a>。</p>
+<p>上面的命令用于首次安装；如果同名发行版已经安装，应使用后文的迁移方法。指定发行版目录也不意味着 WSL 的 Windows 组件、临时文件和所有相关数据都改为存放在 D 盘。</p>
+<h2 id="用户初始化与系统验证"><a href="#用户初始化与系统验证" class="headerlink" title="用户初始化与系统验证"></a>用户初始化与系统验证</h2><p>首次启动时，Ubuntu 会要求创建默认 Linux 用户。本次使用的用户名是 <code>vai</code>。它和 Windows 用户名恰好相同，但仍是两套独立的用户账户。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Create a default Unix user account: vai</span><br><span class="line">New password:</span><br><span class="line">Retype new password:</span><br></pre></td></tr></table></figure>
+<p>输入 Linux 密码时，终端不会显示字符或星号，这是正常行为。创建的普通用户可以通过 <code>sudo</code> 执行管理命令，日常操作继续使用普通用户即可。用户与密码的机制见 <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/wsl/setup/environment">Microsoft：设置 WSL 开发环境</a>。</p>
+<h3 id="密码不一致的处理"><a href="#密码不一致的处理" class="headerlink" title="密码不一致的处理"></a>密码不一致的处理</h3><p>本次第一次设置密码时，两次输入不一致，终端提示：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Sorry, passwords do not match.</span><br><span class="line">passwd: Authentication token manipulation error</span><br><span class="line">passwd: password unchanged</span><br></pre></td></tr></table></figure>
+<p>随后安装程序给出了 <code>Try again? [y/N]</code>。输入 <code>y</code> 并重新输入两次相同密码后，出现了 <code>passwd: password updated successfully</code>，初始化得以继续。</p>
+<p><img src="/img/loading.gif" data-lazy-src="/2026/11/14/wsl-ubuntu-26-04/2026-11-14-13-21-31.png" alt="首次初始化：密码输入不一致后重试，最终设置成功"></p>
+<p>在这次记录中，前面的 <code>passwords do not match</code> 明确指出了原因。但 <code>Authentication token manipulation error</code> 本身并不只代表密码不一致；如果没有相同的上下文，应结合前后输出排查，不能仅凭这一行判断故障原因。</p>
+<h3 id="用户与系统版本检查"><a href="#用户与系统版本检查" class="headerlink" title="用户与系统版本检查"></a>用户与系统版本检查</h3><p>进入 Ubuntu 后执行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">whoami</span></span><br><span class="line">lsb_release -a</span><br><span class="line"><span class="built_in">pwd</span></span><br></pre></td></tr></table></figure>
+<p>本次 <code>whoami</code> 返回 <code>vai</code>，<code>lsb_release -a</code> 显示 <code>Ubuntu 26.04.1 LTS</code>。<code>No LSB modules are available.</code> 这一行也出现在截图中，后面仍正常列出了发行版信息，无须将其理解为安装失败。</p>
+<p><img src="/img/loading.gif" data-lazy-src="/2026/11/14/wsl-ubuntu-26-04/2026-11-14-13-37-26.png" alt="安装后检查：当前用户为 vai，系统为 Ubuntu 26.04.1 LTS"></p>
+<p>此时 <code>pwd</code> 返回 <code>/mnt/c/Users/vai</code>。先记住它只是当前所在目录，后面会说明它和安装位置的关系。</p>
+<h2 id="发行版存储结构与路径查询"><a href="#发行版存储结构与路径查询" class="headerlink" title="发行版存储结构与路径查询"></a>发行版存储结构与路径查询</h2><p>WSL 2 通常把每个发行版的 Linux 文件系统保存在一个虚拟磁盘文件 <code>ext4.vhdx</code> 中。Ubuntu 内看到的 <code>/</code>、<code>/etc</code>、<code>/home</code> 等目录，属于这个 Linux 文件系统；Windows 侧则负责保存承载它的虚拟磁盘文件。</p>
+<p>因此，迁移发行版时，Windows 侧虚拟磁盘的存储路径会改变，但 Linux 内部的 <code>/home/vai</code> 等路径可以保持原样。这个存储模型见 <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/wsl/disk-space">Microsoft：管理 WSL 磁盘空间</a>。</p>
+<p>为了确认当前发行版的位置，可以在 PowerShell 中只读查询 WSL 的注册信息：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Get-ChildItem</span> <span class="string">&#x27;HKCU:\Software\Microsoft\Windows\CurrentVersion\Lxss&#x27;</span> |</span><br><span class="line"><span class="built_in">ForEach-Object</span> &#123;</span><br><span class="line">    <span class="variable">$distro</span> = <span class="built_in">Get-ItemProperty</span> <span class="literal">-LiteralPath</span> <span class="variable">$_</span>.PSPath</span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$distro</span>.DistributionName <span class="operator">-eq</span> <span class="string">&#x27;Ubuntu-26.04&#x27;</span>) &#123;</span><br><span class="line">        [<span class="type">PSCustomObject</span>]<span class="selector-tag">@</span>&#123;</span><br><span class="line">            Distribution = <span class="variable">$distro</span>.DistributionName</span><br><span class="line">            BasePath     = <span class="variable">$distro</span>.BasePath</span><br><span class="line">            VirtualDisk  = <span class="built_in">Join-Path</span> <span class="variable">$distro</span>.BasePath <span class="string">&#x27;ext4.vhdx&#x27;</span></span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>这里按 <code>DistributionName</code> 找到目标发行版，<code>BasePath</code> 是它在 Windows 上的存储目录，<code>VirtualDisk</code> 则将该目录和虚拟磁盘文件名拼接起来。该查询仅展示路径，不修改注册表。</p>
+<p>本次迁移前的位置如下：</p>
+<p><img src="/img/loading.gif" data-lazy-src="/2026/11/14/wsl-ubuntu-26-04/2026-11-14-13-52-02.png" alt="迁移前查询：Ubuntu 的虚拟磁盘位于 C 盘用户目录下"></p>
+<p>本机路径位于 <code>C:\Users\vai\AppData\Local\wsl\&#123;GUID&#125;</code> 下。不同安装方式可能使用不同位置，例如部分安装会位于 <code>AppData\Local\Packages</code> 中，不能直接照抄别人机器上的完整路径，应查询自己的 <code>BasePath</code>。</p>
+<h2 id="发行版迁移与验证"><a href="#发行版迁移与验证" class="headerlink" title="发行版迁移与验证"></a>发行版迁移与验证</h2><h3 id="迁移参数检查"><a href="#迁移参数检查" class="headerlink" title="迁移参数检查"></a>迁移参数检查</h3><p>在 PowerShell 中查看帮助：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wsl <span class="literal">--help</span></span><br></pre></td></tr></table></figure>
+<p>本次 WSL <code>3.0.5.0</code> 的帮助包含以下选项：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">--manage &lt;Distro&gt; &lt;Options...&gt;</span><br><span class="line">    更改发行版特定选项。</span><br><span class="line"></span><br><span class="line">    --move &lt;Location&gt;</span><br><span class="line">        将分发移到新位置。</span><br></pre></td></tr></table></figure>
+<p><code>--manage --move</code> 已出现在 <a target="_blank" rel="noopener" href="https://github.com/microsoft/WSL/releases/tag/2.3.11">WSL 2.3.11 的官方发布说明</a> 中。实际使用时仍应先看本机帮助，避免将其他子命令的版本要求套用到 <code>--move</code> 上。</p>
+<p>如果没有这个选项，可以先通过 <code>wsl --update</code> 更新，再查看帮助。旧环境还可以使用导出、导入方式迁移，但本次直接使用内置移动功能，不需要注销并重建发行版。<code>wsl --unregister</code> 会删除目标发行版的数据，不应把它当作移动前的常规步骤。</p>
+<h3 id="迁移操作"><a href="#迁移操作" class="headerlink" title="迁移操作"></a>迁移操作</h3><p>先退出 Ubuntu 中正在运行的任务，关闭连接该发行版的终端和编辑器会话。若已有重要数据，应先做好备份。目标盘需要留有足够空间，本次使用 D 盘上的新目录。</p>
+<p>在 PowerShell 中执行：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">wsl <span class="literal">--shutdown</span></span><br><span class="line"><span class="built_in">New-Item</span> <span class="literal">-ItemType</span> Directory <span class="literal">-Force</span> <span class="literal">-Path</span> <span class="string">&#x27;D:\WSL&#x27;</span></span><br><span class="line">wsl <span class="literal">--manage</span> Ubuntu<span class="literal">-26</span>.<span class="number">04</span> <span class="literal">--move</span> <span class="string">&#x27;D:\WSL\Ubuntu-26.04&#x27;</span></span><br></pre></td></tr></table></figure>
+<p><code>wsl --shutdown</code> 会停止所有正在运行的 WSL 发行版及 WSL 2 虚拟机，其他依赖 WSL 的任务也会受影响。这里提前创建父目录 <code>D:\WSL</code>，让迁移命令处理新的目标子目录；不要将目标指向已有其他数据的目录。</p>
+<p>本次命令返回“操作成功完成。”：</p>
+<p><img src="/img/loading.gif" data-lazy-src="/2026/11/14/wsl-ubuntu-26-04/2026-11-14-13-59-31.png" alt="执行内置迁移命令，将 Ubuntu-26.04 移动到 D 盘"></p>
+<p>移动应交给 WSL 完成，不要在资源管理器中自行拖动正在使用的 <code>ext4.vhdx</code>，也不要用手动修改注册表代替迁移命令。</p>
+<h3 id="迁移结果验证"><a href="#迁移结果验证" class="headerlink" title="迁移结果验证"></a>迁移结果验证</h3><p>在 PowerShell 中检查发行版，并重新运行上一节查询 <code>BasePath</code> 的脚本：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wsl <span class="literal">-l</span> <span class="literal">-v</span></span><br></pre></td></tr></table></figure>
+<p>本次查询确认，发行版仍为 <code>Ubuntu-26.04</code>，运行架构为 <code>2</code>，<code>BasePath</code> 已变为：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">D:\WSL\Ubuntu-26.04</span><br></pre></td></tr></table></figure>
+<p>然后启动 Ubuntu：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wsl <span class="literal">-d</span> Ubuntu<span class="literal">-26</span>.<span class="number">04</span></span><br></pre></td></tr></table></figure>
+<p>在 Ubuntu 内确认用户和 PID 1：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">whoami</span></span><br><span class="line">ps -p 1 -o <span class="built_in">comm</span>=</span><br></pre></td></tr></table></figure>
+<p>本次分别返回 <code>vai</code> 和 <code>systemd</code>：</p>
+<p><img src="/img/loading.gif" data-lazy-src="/2026/11/14/wsl-ubuntu-26-04/2026-11-14-14-00-55.png" alt="迁移后验证：BasePath 已指向 D 盘，用户和 systemd 均保持可用"></p>
+<p><code>systemd</code> 是 Linux 的初始化系统和服务管理器，作为 PID 1 运行。这个检查确认了本次环境已经以 systemd 启动，不代表所有服务都没有错误；如需排查具体服务，还要检查对应的服务状态。WSL 对 systemd 的支持及启用方法见 <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/wsl/systemd">Microsoft：使用 systemd 管理 Linux 服务</a>。</p>
+<h2 id="Windows-路径映射与工作目录"><a href="#Windows-路径映射与工作目录" class="headerlink" title="Windows 路径映射与工作目录"></a>Windows 路径映射与工作目录</h2><p>迁移后的截图中，PowerShell 当前目录是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">C:\Users\vai\Desktop</span><br></pre></td></tr></table></figure>
+<p>从这里执行 <code>wsl -d Ubuntu-26.04</code>，Ubuntu 中的 <code>pwd</code> 返回：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/mnt/c/Users/vai/Desktop</span><br></pre></td></tr></table></figure>
+<p>这是因为从 Windows 终端启动 WSL 时，在没有显式指定其他工作目录、且路径能够转换的情况下，WSL 会沿用调用方的当前目录。默认挂载配置下，Windows 的 C 盘通过 <code>/mnt/c</code> 访问，因此桌面路径会转换为上面的 Linux 路径。Windows 与 Linux 命令之间的工作目录行为可参考 <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/wsl/filesystems">Microsoft：跨文件系统工作</a>。</p>
+<p><code>pwd</code> 回答的是“当前 Shell 在哪个目录”，<code>BasePath</code> 回答的是“发行版数据在 Windows 哪里保存”。二者可以同时指向不同的盘。</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>D:\WSL\Ubuntu-26.04\ext4.vhdx</code></td>
+<td>Windows 侧保存 Ubuntu Linux 文件系统的虚拟磁盘</td>
+</tr>
+<tr>
+<td><code>/home/vai</code></td>
+<td>Linux 用户的根目录，属于 Ubuntu 的文件系统</td>
+</tr>
+<tr>
+<td><code>/mnt/c/Users/vai/Desktop</code></td>
+<td>通过挂载访问的 Windows 桌面</td>
+</tr>
+<tr>
+<td><code>/mnt/d</code></td>
+<td>默认配置下，在 Linux 中访问 Windows D 盘的入口</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>特别是，<code>/home/vai</code> 不会因为虚拟磁盘移到 D 盘就改名为 <code>/mnt/d/home/vai</code>。前者是虚拟磁盘内部的 Linux 路径，<code>/mnt/d</code> 则是另一条访问 Windows 文件系统的路径。</p>
+<h3 id="根目录切换"><a href="#根目录切换" class="headerlink" title="根目录切换"></a>根目录切换</h3><p>已经进入 Ubuntu 时，执行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> ~</span><br><span class="line"><span class="built_in">pwd</span></span><br></pre></td></tr></table></figure>
+<p><code>~</code> 表示当前 Linux 用户的根目录，本次为 <code>/home/vai</code>。</p>
+<p><img src="/img/loading.gif" data-lazy-src="/2026/11/14/wsl-ubuntu-26-04/2026-11-14-13-41-18.png" alt="在 Ubuntu 中执行 cd ~，从 Windows 挂载目录回到 Linux 根目录"></p>
+<p>如果希望从 PowerShell 启动时就进入根目录，可以显式指定：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wsl <span class="literal">-d</span> Ubuntu<span class="literal">-26</span>.<span class="number">04</span> <span class="literal">--cd</span> ~</span><br></pre></td></tr></table></figure>
+<p>这样启动位置就不再取决于当前 PowerShell 所在的目录。</p>
+<h3 id="项目存储位置选择"><a href="#项目存储位置选择" class="headerlink" title="项目存储位置选择"></a>项目存储位置选择</h3><p>如果项目主要由 Ubuntu 内的 Git、编译器或其他 Linux 工具处理，可以在根目录中建立工作目录：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p ~/projects</span><br><span class="line"><span class="built_in">cd</span> ~/projects</span><br></pre></td></tr></table></figure>
+<p>这样项目文件位于 Linux 文件系统中；在本次迁移后的布局下，它们由 D 盘上的虚拟磁盘承载。主要使用 Windows 工具处理的项目，则可以继续放在 Windows 文件系统中。微软的<a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/wsl/filesystems#file-storage-and-performance-across-file-systems">文件存储与性能建议</a>是让文件尽量靠近实际使用它们的工具，以减少跨文件系统访问的开销。</p>
+<p>需要从 Windows 查看这些 Linux 文件时，可以在资源管理器地址栏输入：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">\\wsl$\Ubuntu-26.04\home\vai</span><br></pre></td></tr></table></figure>
+<p>这个入口由 WSL 提供文件访问，不需要直接操作虚拟磁盘文件。</p>
+<h2 id="软件更新与常用命令"><a href="#软件更新与常用命令" class="headerlink" title="软件更新与常用命令"></a>软件更新与常用命令</h2><p>完成安装和迁移后，可以在 Ubuntu 中按需更新软件包。下面是后续维护建议，不是本次截图中已经执行的步骤：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">sudo apt update</span><br><span class="line">sudo apt upgrade</span><br></pre></td></tr></table></figure>
+<p><code>apt update</code> 刷新软件包索引，<code>apt upgrade</code> 根据索引升级已安装软件包，执行前可以查看它给出的变更列表。Windows 侧的 <code>wsl --update</code> 更新的是 WSL 本身，不能替代 Ubuntu 内的软件包更新。</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>执行环境</th>
+<th>命令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PowerShell</td>
+<td><code>wsl -l -v</code></td>
+<td>查看已安装发行版及运行架构</td>
+</tr>
+<tr>
+<td>PowerShell</td>
+<td><code>wsl -d Ubuntu-26.04 --cd ~</code></td>
+<td>启动指定发行版并进入根目录</td>
+</tr>
+<tr>
+<td>PowerShell</td>
+<td><code>wsl --set-default Ubuntu-26.04</code></td>
+<td>将其设为默认发行版，按需执行</td>
+</tr>
+<tr>
+<td>PowerShell</td>
+<td><code>wsl --terminate Ubuntu-26.04</code></td>
+<td>停止指定发行版</td>
+</tr>
+<tr>
+<td>PowerShell</td>
+<td><code>wsl --shutdown</code></td>
+<td>停止全部 WSL 发行版及 WSL 2 虚拟机</td>
+</tr>
+<tr>
+<td>Ubuntu</td>
+<td><code>exit</code></td>
+<td>退出当前 Shell，会话退出不等于整个发行版立即停止</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>本次安装最终确认了三个独立的结果：Ubuntu 运行在 WSL 2 上，发行版的存储目录已迁移到 D 盘，Linux 用户 <code>vai</code> 和 systemd 仍可正常启动。以后判断文件“在哪里”时，分别查看 Windows 侧的 <code>BasePath</code> 与 Linux 内的当前路径，就能避免把存储位置、盘符挂载和工作目录混在一起。</p>
+<div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;It has been&quot;,&quot;messageNext&quot;:&quot;days since the last update, the content of the article may be outdated.&quot;,&quot;postUpdate&quot;:&quot;2026-11-14 14:07:22&quot;}" hidden></div></article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.huangshiqing.website">Shiqing Huang</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.huangshiqing.website/2026/11/14/wsl-ubuntu-26-04/">https://www.huangshiqing.website/2026/11/14/wsl-ubuntu-26-04/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.huangshiqing.website" target="_blank">Ofra Serendipity</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/PowerShell/">PowerShell</a><a class="post-meta__tags" href="/tags/WSL/">WSL</a><a class="post-meta__tags" href="/tags/Ubuntu/">Ubuntu</a><a class="post-meta__tags" href="/tags/Linux/">Linux</a></div><div class="post-share"><div class="social-share" data-image="/img/cover001.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>赞助</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="/img/wechat.png" target="_blank"><img class="post-qr-code-img" src="/img/loading.gif" data-lazy-src="/img/wechat.png" alt="wechat"/></a><div class="post-qr-code-desc">wechat</div></li><li class="reward-item"><a href="/img/alipay.jpg" target="_blank"><img class="post-qr-code-img" src="/img/loading.gif" data-lazy-src="/img/alipay.jpg" alt="alipay"/></a><div class="post-qr-code-desc">alipay</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/10/31/mise/" title="Windows 下 mise 安装与使用：自定义路径安装与项目版本切换"><img class="cover" src="/img/loading.gif" data-lazy-src="/img/cover002.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Windows 下 mise 安装与使用：自定义路径安装与项目版本切换</div></div><div class="info-2"><div class="info-item-1">在 Windows 下用 mise 管理 Node.js、Java 等并按项目自动切换版本。</div></div></div></a><a class="pagination-related" href="/2026/11/16/wsl-ubuntu-26-04-docker/" title="WSL 2 下 Ubuntu 26.04 安装 Docker Engine 与权限配置"><img class="cover" src="/img/loading.gif" data-lazy-src="/img/cover002.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">WSL 2 下 Ubuntu 26.04 安装 Docker Engine 与权限配置</div></div><div class="info-2"><div class="info-item-1">在 WSL 2 的 Ubuntu 26.04 中通过官方 APT 仓库安装 Docker Engine。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/11/16/wsl-ubuntu-26-04-docker/" title="WSL 2 下 Ubuntu 26.04 安装 Docker Engine 与权限配置"><img class="cover" src="/img/loading.gif" data-lazy-src="/img/cover002.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-16</div><div class="info-item-2">WSL 2 下 Ubuntu 26.04 安装 Docker Engine 与权限配置</div></div><div class="info-2"><div class="info-item-1">在 WSL 2 的 Ubuntu 26.04 中通过官方 APT 仓库安装 Docker Engine。</div></div></div></a><a class="pagination-related" href="/2023/06/10/virtualBox/" title="VirtualBox虚拟机磁盘扩容"><img class="cover" src="/img/loading.gif" data-lazy-src="https://pic.imgdb.cn/item/648456981ddac507cc049e1e.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2023-06-10</div><div class="info-item-2">VirtualBox虚拟机磁盘扩容</div></div><div class="info-2"><div class="info-item-1">扩容只能增加，不能减少。  修改VirtualBox配置打开VirtualBox，虚机应处于关闭状态，左上角点管理 → 虚拟介质管理。  修改虚拟机配置查看磁盘分区1fdisk -l fdisk -l是一个用于列出系统磁盘分区信息的命令。其中，fdisk是Linux/Unix下的一个用于磁盘分区管理的工具，-l选项表示列出分区信息。执行该命令可以查看系统中所有硬盘和分区的详细信息，包括硬盘的设备文件名、分区大小、分区类型等等。该信息对于管理磁盘、安装操作系统或者调整分区大小等操作非常有用。   可以看到磁盘已经扩容到指定内存(32G),但是/dev/mapper/cl-root依然只有之前分配的那么多(13.4G) 使用fdisk分区管理工具1fdisk /dev/sda 执行该命令会进入fdisk分区管理工具的交互式界面，可以在该界面下进行分区、删除分区、编辑分区和写入分区表等操作。但是需要注意，该工具操作比较复杂，需要特别小心，以避免误操作导致数据丢失或系统无法启动的风险。  输入的指令依次为n→p → 3 → 回车 → 回车 → t → 3 → 8e → w 在Linux/...</div></div></div></a><a class="pagination-related" href="/2026/10/31/mise/" title="Windows 下 mise 安装与使用：自定义路径安装与项目版本切换"><img class="cover" src="/img/loading.gif" data-lazy-src="/img/cover002.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-10-31</div><div class="info-item-2">Windows 下 mise 安装与使用：自定义路径安装与项目版本切换</div></div><div class="info-2"><div class="info-item-1">在 Windows 下用 mise 管理 Node.js、Java 等并按项目自动切换版本。</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/loading.gif" data-lazy-src="/img/avatar002.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Shiqing Huang</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">60</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">37</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">22</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/cmwlvip"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/cmwlvip" target="_blank" title="Github"><i class="fab fa-github"></i></a><a class="social-icon" href="https://gitee.com/cmwlvip" target="_blank" title="Gitee"><i class="fab fa-git"></i></a><a class="social-icon" href="mailto:2689050828@qq.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85%E7%8E%AF%E5%A2%83%E4%B8%8E%E5%91%BD%E4%BB%A4%E7%BA%A6%E5%AE%9A"><span class="toc-number">1.</span> <span class="toc-text">安装环境与命令约定</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#WSL-%E7%8E%AF%E5%A2%83%E6%A3%80%E6%9F%A5%E4%B8%8E%E5%87%86%E5%A4%87"><span class="toc-number">2.</span> <span class="toc-text">WSL 环境检查与准备</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Ubuntu-26-04-%E5%AE%89%E8%A3%85"><span class="toc-number">3.</span> <span class="toc-text">Ubuntu 26.04 安装</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%89%88%E6%9C%AC%E9%80%89%E6%8B%A9%E4%BE%9D%E6%8D%AE"><span class="toc-number">3.1.</span> <span class="toc-text">版本选择依据</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%91%E8%A1%8C%E7%89%88%E5%88%97%E8%A1%A8%E6%9F%A5%E8%AF%A2"><span class="toc-number">3.2.</span> <span class="toc-text">发行版列表查询</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85%E4%BD%8D%E7%BD%AE%E6%8C%87%E5%AE%9A"><span class="toc-number">3.3.</span> <span class="toc-text">安装位置指定</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E6%88%B7%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E7%B3%BB%E7%BB%9F%E9%AA%8C%E8%AF%81"><span class="toc-number">4.</span> <span class="toc-text">用户初始化与系统验证</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AF%86%E7%A0%81%E4%B8%8D%E4%B8%80%E8%87%B4%E7%9A%84%E5%A4%84%E7%90%86"><span class="toc-number">4.1.</span> <span class="toc-text">密码不一致的处理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%94%A8%E6%88%B7%E4%B8%8E%E7%B3%BB%E7%BB%9F%E7%89%88%E6%9C%AC%E6%A3%80%E6%9F%A5"><span class="toc-number">4.2.</span> <span class="toc-text">用户与系统版本检查</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%91%E8%A1%8C%E7%89%88%E5%AD%98%E5%82%A8%E7%BB%93%E6%9E%84%E4%B8%8E%E8%B7%AF%E5%BE%84%E6%9F%A5%E8%AF%A2"><span class="toc-number">5.</span> <span class="toc-text">发行版存储结构与路径查询</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%91%E8%A1%8C%E7%89%88%E8%BF%81%E7%A7%BB%E4%B8%8E%E9%AA%8C%E8%AF%81"><span class="toc-number">6.</span> <span class="toc-text">发行版迁移与验证</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%81%E7%A7%BB%E5%8F%82%E6%95%B0%E6%A3%80%E6%9F%A5"><span class="toc-number">6.1.</span> <span class="toc-text">迁移参数检查</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%81%E7%A7%BB%E6%93%8D%E4%BD%9C"><span class="toc-number">6.2.</span> <span class="toc-text">迁移操作</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%81%E7%A7%BB%E7%BB%93%E6%9E%9C%E9%AA%8C%E8%AF%81"><span class="toc-number">6.3.</span> <span class="toc-text">迁移结果验证</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Windows-%E8%B7%AF%E5%BE%84%E6%98%A0%E5%B0%84%E4%B8%8E%E5%B7%A5%E4%BD%9C%E7%9B%AE%E5%BD%95"><span class="toc-number">7.</span> <span class="toc-text">Windows 路径映射与工作目录</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B9%E7%9B%AE%E5%BD%95%E5%88%87%E6%8D%A2"><span class="toc-number">7.1.</span> <span class="toc-text">根目录切换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%A1%B9%E7%9B%AE%E5%AD%98%E5%82%A8%E4%BD%8D%E7%BD%AE%E9%80%89%E6%8B%A9"><span class="toc-number">7.2.</span> <span class="toc-text">项目存储位置选择</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BD%AF%E4%BB%B6%E6%9B%B4%E6%96%B0%E4%B8%8E%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4"><span class="toc-number">8.</span> <span class="toc-text">软件更新与常用命令</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/11/16/wsl-ubuntu-26-04-docker/" title="WSL 2 下 Ubuntu 26.04 安装 Docker Engine 与权限配置"><img src="/img/loading.gif" data-lazy-src="/img/cover002.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="WSL 2 下 Ubuntu 26.04 安装 Docker Engine 与权限配置"/></a><div class="content"><a class="title" href="/2026/11/16/wsl-ubuntu-26-04-docker/" title="WSL 2 下 Ubuntu 26.04 安装 Docker Engine 与权限配置">WSL 2 下 Ubuntu 26.04 安装 Docker Engine 与权限配置</a><time datetime="2026-11-16T23:06:23.000Z" title="发表于 2026-11-16 23:06:23">2026-11-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/14/wsl-ubuntu-26-04/" title="Windows 下安装 WSL 与 Ubuntu 26.04"><img src="/img/loading.gif" data-lazy-src="/img/cover001.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Windows 下安装 WSL 与 Ubuntu 26.04"/></a><div class="content"><a class="title" href="/2026/11/14/wsl-ubuntu-26-04/" title="Windows 下安装 WSL 与 Ubuntu 26.04">Windows 下安装 WSL 与 Ubuntu 26.04</a><time datetime="2026-11-14T14:07:22.000Z" title="发表于 2026-11-14 14:07:22">2026-11-14</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/31/mise/" title="Windows 下 mise 安装与使用：自定义路径安装与项目版本切换"><img src="/img/loading.gif" data-lazy-src="/img/cover002.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Windows 下 mise 安装与使用：自定义路径安装与项目版本切换"/></a><div class="content"><a class="title" href="/2026/10/31/mise/" title="Windows 下 mise 安装与使用：自定义路径安装与项目版本切换">Windows 下 mise 安装与使用：自定义路径安装与项目版本切换</a><time datetime="2026-10-31T00:20:16.000Z" title="发表于 2026-10-31 00:20:16">2026-10-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/07/21/docker-install/" title="windows docket安装"><img src="/img/loading.gif" data-lazy-src="/img/cover001.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="windows docket安装"/></a><div class="content"><a class="title" href="/2026/07/21/docker-install/" title="windows docket安装">windows docket安装</a><time datetime="2026-07-21T18:40:21.000Z" title="发表于 2026-07-21 18:40:21">2026-07-21</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/07/20/MySQL/" title="MySQL 安装"><img src="/img/loading.gif" data-lazy-src="/img/cover002.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MySQL 安装"/></a><div class="content"><a class="title" href="/2026/07/20/MySQL/" title="MySQL 安装">MySQL 安装</a><time datetime="2026-07-20T08:42:21.000Z" title="发表于 2026-07-20 08:42:21">2026-07-20</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/img/top_img004.jpg);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2022 - 2026 By Shiqing Huang</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 6.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.3</a></span></div><div class="footer_custom_text">Hi, welcome to my <a href="">blog</a>!</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="chat-btn" type="button" title="聊天" style="display:none"><i class="fas fa-message"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      const config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+      }
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (false) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script id="canvas_nest" defer="defer" color="0,0,255" opacity="0.7" zIndex="-1" count="99" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-nest.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><script id="click-heart" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/click-heart.min.js" async="async" mobile="false"></script><script>(() => {
+  window.ChatraID = 'pyiEKDCMK4hBnRffY'
+  window.Chatra = window.Chatra || function() {
+    (window.Chatra.q = window.Chatra.q || []).push(arguments)
+  }
+
+  btf.getScript('https://call.chatra.io/chatra.js').then(() => {
+    const isChatBtn = true
+    const isChatHideShow = false
+
+    if (isChatBtn) {
+      const close = () => {
+        Chatra('minimizeWidget')
+        Chatra('hide')
+      }
+
+      const open = () => {
+        Chatra('openChat', true)
+        Chatra('show')
+      }
+
+      window.ChatraSetup = { startHidden: true }
+    
+      window.chatBtnFn = () => document.getElementById('chatra').classList.contains('chatra--expanded') ? close() : open()
+
+      document.getElementById('chat-btn').style.display = 'block'
+    } else if (isChatHideShow) {
+      window.chatBtn = {
+        hide: () => Chatra('hide'),
+        show: () => Chatra('show')
+      }
+    }
+  })
+})()</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.jsdelivr.net/npm/pjax/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([href="/movies/"]):not([href="/books/"]):not([href="/games/"]):not([href="/songs/"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜寻文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>
