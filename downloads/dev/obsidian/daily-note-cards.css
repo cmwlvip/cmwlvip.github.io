@@ -1,0 +1,33 @@
+.daily-note-cards .internal-query-header {
+  display: none;
+}
+
+:is(.markdown-source-view.is-live-preview, .markdown-preview-view).daily-note-cards
+  .metadata-container .metadata-property[data-property-key="cssclasses"],
+:is(.markdown-source-view.is-live-preview, .markdown-preview-view).daily-note-cards
+  .metadata-container[data-property-count="1"]:not(.mod-error):has(.metadata-property[data-property-key="cssclasses"]) {
+  display: none;
+}
+
+.daily-note-cards.is-live-preview .cm-blockid,
+.daily-note-cards .is-live-preview .cm-blockid,
+.is-live-preview .daily-note-cards .cm-blockid {
+  opacity: 0;
+  font-size: 0;
+}
+
+/* Shrink only empty editor lines bordering a block anchor. */
+:is(.daily-note-cards.is-live-preview, .daily-note-cards .is-live-preview, .is-live-preview .daily-note-cards)
+  .cm-line:has(> br:only-child):is(
+    :has(+ .cm-line > .cm-blockid),
+    .cm-line:has(> .cm-blockid) + .cm-line
+  ) {
+  min-height: 4px;
+  height: 4px;
+  line-height: 4px;
+  padding-block: 0;
+}
+
+.daily-note-cards .callout[data-callout="daily-note-month-work"] {
+  --callout-color: 198, 120, 221;
+}
