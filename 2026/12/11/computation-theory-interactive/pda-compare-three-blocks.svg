@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="314pt" height="212pt"
+ viewBox="0.00 0.00 314.00 212.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>svg{color-scheme:light dark;--line:#456781;--ink:#213d54;--fill:#edf4f9}@media(prefers-color-scheme:dark){svg{--line:#89acc8;--ink:#e3eff9;--fill:#283b4e}}text{font-family:system-ui,"Microsoft YaHei",sans-serif}</style>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 199.16)">
+<polygon fill="none" stroke="none" points="-12.96,12.96 -12.96,-199.16 300.75,-199.16 300.75,12.96 -12.96,12.96"/>
+<g id="node1" class="node">
+<title>s</title>
+<path fill="var(--fill)" stroke="var(--line)" d="M158.4,-186.2C158.4,-186.2 128.4,-186.2 128.4,-186.2 122.4,-186.2 116.4,-180.2 116.4,-174.2 116.4,-174.2 116.4,-162.2 116.4,-162.2 116.4,-156.2 122.4,-150.2 128.4,-150.2 128.4,-150.2 158.4,-150.2 158.4,-150.2 164.4,-150.2 170.4,-156.2 170.4,-162.2 170.4,-162.2 170.4,-174.2 170.4,-174.2 170.4,-180.2 164.4,-186.2 158.4,-186.2"/>
+<text xml:space="preserve" text-anchor="middle" x="143.4" y="-164.3" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">开始</text>
+</g>
+<g id="node2" class="node">
+<title>left</title>
+<path fill="var(--fill)" stroke="var(--line)" d="M122.79,-109C122.79,-109 12,-109 12,-109 6,-109 0,-103 0,-97 0,-97 0,-85 0,-85 0,-79 6,-73 12,-73 12,-73 122.79,-73 122.79,-73 128.79,-73 134.79,-79 134.79,-85 134.79,-85 134.79,-97 134.79,-97 134.79,-103 128.79,-109 122.79,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="67.4" y="-87.1" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">保存 a，用 b 抵消，跳过 c</text>
+</g>
+<g id="edge1" class="edge">
+<title>s&#45;&gt;left</title>
+<path fill="none" stroke="var(--line)" d="M125.77,-149.76C115.98,-140.08 103.64,-127.87 92.83,-117.17"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="95.57,-114.96 86,-110.41 90.65,-119.93 95.57,-114.96"/>
+<text xml:space="preserve" text-anchor="middle" x="128.48" y="-126.3" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">ε：选 i=j</text>
+</g>
+<g id="node3" class="node">
+<title>right</title>
+<path fill="var(--fill)" stroke="var(--line)" d="M275.79,-109C275.79,-109 165,-109 165,-109 159,-109 153,-103 153,-97 153,-97 153,-85 153,-85 153,-79 159,-73 165,-73 165,-73 275.79,-73 275.79,-73 281.79,-73 287.79,-79 287.79,-85 287.79,-85 287.79,-97 287.79,-97 287.79,-103 281.79,-109 275.79,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="220.4" y="-87.1" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">保存 a，跳过 b，用 c 抵消</text>
+</g>
+<g id="edge2" class="edge">
+<title>s&#45;&gt;right</title>
+<path fill="none" stroke="var(--line)" d="M161.25,-149.76C171.17,-140.08 183.67,-127.87 194.63,-117.17"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="196.84,-119.9 201.55,-110.4 191.95,-114.89 196.84,-119.9"/>
+<text xml:space="preserve" text-anchor="middle" x="206.26" y="-126.3" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">ε：选 i=k</text>
+</g>
+<g id="node4" class="node">
+<title>f</title>
+<path fill="var(--fill)" stroke="var(--line)" d="M193.02,-40C193.02,-40 93.77,-40 93.77,-40 87.77,-40 81.77,-34 81.77,-28 81.77,-28 81.77,-16 81.77,-16 81.77,-10 87.77,-4 93.77,-4 93.77,-4 193.02,-4 193.02,-4 199.02,-4 205.02,-10 205.02,-16 205.02,-16 205.02,-28 205.02,-28 205.02,-34 199.02,-40 193.02,-40"/>
+<path fill="none" stroke="var(--line)" d="M197.02,-44C197.02,-44 89.77,-44 89.77,-44 83.77,-44 77.77,-38 77.77,-32 77.77,-32 77.77,-12 77.77,-12 77.77,-6 83.77,0 89.77,0 89.77,0 197.02,0 197.02,0 203.02,0 209.02,-6 209.02,-12 209.02,-12 209.02,-32 209.02,-32 209.02,-38 203.02,-44 197.02,-44"/>
+<text xml:space="preserve" text-anchor="middle" x="143.4" y="-18.1" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">读完输入，栈只剩底符号</text>
+</g>
+<g id="edge3" class="edge">
+<title>left&#45;&gt;f</title>
+<path fill="none" stroke="var(--line)" d="M86.97,-72.75C94.2,-66.37 102.61,-58.95 110.7,-51.83"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="112.95,-54.51 118.13,-45.27 108.32,-49.26 112.95,-54.51"/>
+</g>
+<g id="edge4" class="edge">
+<title>right&#45;&gt;f</title>
+<path fill="none" stroke="var(--line)" d="M200.57,-72.75C193.16,-66.3 184.53,-58.8 176.26,-51.6"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="178.82,-49.19 168.98,-45.26 174.23,-54.47 178.82,-49.19"/>
+</g>
+</g>
+</svg>
