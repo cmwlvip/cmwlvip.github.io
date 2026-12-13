@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="481pt" height="177pt"
+ viewBox="0.00 0.00 481.00 177.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>svg{color-scheme:light dark;--line:#456781;--ink:#213d54;--fill:#edf4f9}@media(prefers-color-scheme:dark){svg{--line:#89acc8;--ink:#e3eff9;--fill:#283b4e}}text{font-family:system-ui,"Microsoft YaHei",sans-serif}</style>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(8.64 168.29)">
+<g id="node1" class="node">
+<title>start</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="1.8" cy="-82.32" rx="1.8" ry="1.8"/>
+</g>
+<g id="node2" class="node">
+<title>s</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="63.6" cy="-82.32" rx="27" ry="24.32"/>
+<text xml:space="preserve" text-anchor="middle" x="63.6" y="-85.62" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">S</text>
+<text xml:space="preserve" text-anchor="middle" x="63.6" y="-72.42" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">分流</text>
+</g>
+<g id="edge1" class="edge">
+<title>start&#45;&gt;s</title>
+<path fill="none" stroke="var(--line)" d="M3.84,-82.32C6.72,-82.32 15.27,-82.32 24.98,-82.32"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="24.68,-85.82 34.68,-82.32 24.68,-78.82 24.68,-85.82"/>
+</g>
+<g id="node3" class="node">
+<title>a0</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="174.03" cy="-120.32" rx="42.43" ry="24.32"/>
+<ellipse fill="none" stroke="var(--line)" cx="174.03" cy="-120.32" rx="46.43" ry="28.32"/>
+<text xml:space="preserve" text-anchor="middle" x="174.03" y="-123.62" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">S₂</text>
+<text xml:space="preserve" text-anchor="middle" x="174.03" y="-110.42" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">除以 2 余 0</text>
+</g>
+<g id="edge2" class="edge">
+<title>s&#45;&gt;a0</title>
+<path fill="none" stroke="var(--line)" d="M89.2,-90.95C99.15,-94.43 111.02,-98.59 122.66,-102.67"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="121.19,-105.87 131.78,-105.87 123.5,-99.26 121.19,-105.87"/>
+<text xml:space="preserve" text-anchor="middle" x="109.1" y="-100.92" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">ε</text>
+</g>
+<g id="node5" class="node">
+<title>b0</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="174.03" cy="-45.32" rx="42.43" ry="24.32"/>
+<ellipse fill="none" stroke="var(--line)" cx="174.03" cy="-45.32" rx="46.43" ry="28.32"/>
+<text xml:space="preserve" text-anchor="middle" x="174.03" y="-48.62" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">S₅</text>
+<text xml:space="preserve" text-anchor="middle" x="174.03" y="-35.42" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">除以 3 余 0</text>
+</g>
+<g id="edge3" class="edge">
+<title>s&#45;&gt;b0</title>
+<path fill="none" stroke="var(--line)" d="M89.2,-73.93C98.96,-70.6 110.56,-66.64 121.97,-62.75"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="123.02,-66.09 131.35,-59.55 120.76,-59.46 123.02,-66.09"/>
+<text xml:space="preserve" text-anchor="middle" x="109.1" y="-70.14" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">ε</text>
+</g>
+<g id="node4" class="node">
+<title>a1</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="299.88" cy="-135.32" rx="42.43" ry="24.32"/>
+<text xml:space="preserve" text-anchor="middle" x="299.88" y="-138.62" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">S₁</text>
+<text xml:space="preserve" text-anchor="middle" x="299.88" y="-125.42" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">除以 2 余 1</text>
+</g>
+<g id="edge4" class="edge">
+<title>a0&#45;&gt;a1</title>
+<path fill="none" stroke="var(--line)" d="M220.09,-125.78C228.75,-126.83 237.88,-127.94 246.74,-129.01"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="246.31,-132.48 256.66,-130.21 247.15,-125.53 246.31,-132.48"/>
+<text xml:space="preserve" text-anchor="middle" x="238.95" y="-131.27" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">0</text>
+</g>
+<g id="edge5" class="edge">
+<title>a1&#45;&gt;a0</title>
+<path fill="none" stroke="var(--line)" d="M266.43,-119.85C258.44,-116.74 249.78,-113.93 241.45,-112.32 237.63,-111.59 233.67,-111.18 229.67,-111.03"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="229.85,-107.53 219.91,-111.2 229.97,-114.53 229.85,-107.53"/>
+<text xml:space="preserve" text-anchor="middle" x="238.95" y="-115.32" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">0</text>
+</g>
+<g id="node6" class="node">
+<title>b1</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="299.88" cy="-62.32" rx="42.43" ry="24.32"/>
+<text xml:space="preserve" text-anchor="middle" x="299.88" y="-65.62" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">S₃</text>
+<text xml:space="preserve" text-anchor="middle" x="299.88" y="-52.42" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">除以 3 余 1</text>
+</g>
+<g id="edge6" class="edge">
+<title>b0&#45;&gt;b1</title>
+<path fill="none" stroke="var(--line)" d="M219.74,-51.46C228.61,-52.68 237.99,-53.97 247.07,-55.21"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="246.46,-58.66 256.85,-56.56 247.42,-51.73 246.46,-58.66"/>
+<text xml:space="preserve" text-anchor="middle" x="238.95" y="-57.33" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">0</text>
+</g>
+<g id="node7" class="node">
+<title>b2</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="421.73" cy="-24.32" rx="42.43" ry="24.32"/>
+<text xml:space="preserve" text-anchor="middle" x="421.73" y="-27.62" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">S₄</text>
+<text xml:space="preserve" text-anchor="middle" x="421.73" y="-14.42" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">除以 3 余 2</text>
+</g>
+<g id="edge7" class="edge">
+<title>b1&#45;&gt;b2</title>
+<path fill="none" stroke="var(--line)" d="M337.49,-50.72C348.77,-47.14 361.35,-43.15 373.25,-39.38"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="374.01,-42.81 382.49,-36.45 371.9,-36.14 374.01,-42.81"/>
+<text xml:space="preserve" text-anchor="middle" x="360.81" y="-46.32" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">0</text>
+</g>
+<g id="edge8" class="edge">
+<title>b2&#45;&gt;b0</title>
+<path fill="none" stroke="var(--line)" d="M380.53,-18.02C347.31,-13.91 299.02,-10.46 257.45,-17.32 246.27,-19.17 234.56,-22.34 223.6,-25.9"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="222.7,-22.51 214.37,-29.06 224.96,-29.13 222.7,-22.51"/>
+<text xml:space="preserve" text-anchor="middle" x="299.88" y="-20.32" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">0</text>
+</g>
+</g>
+</svg>

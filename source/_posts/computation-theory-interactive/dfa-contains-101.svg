@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="485pt" height="138pt"
+ viewBox="0.00 0.00 485.00 138.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>svg{color-scheme:light dark;--line:#456781;--ink:#213d54;--fill:#edf4f9}@media(prefers-color-scheme:dark){svg{--line:#89acc8;--ink:#e3eff9;--fill:#283b4e}}text{font-family:system-ui,"Microsoft YaHei",sans-serif}</style>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(8.64 129.29)">
+<g id="node1" class="node">
+<title>start</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="1.8" cy="-28.32" rx="1.8" ry="1.8"/>
+</g>
+<g id="node2" class="node">
+<title>A</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="77.08" cy="-28.32" rx="40.48" ry="24.32"/>
+<text xml:space="preserve" text-anchor="middle" x="77.08" y="-31.62" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">S</text>
+<text xml:space="preserve" text-anchor="middle" x="77.08" y="-18.42" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">无匹配前缀</text>
+</g>
+<g id="edge1" class="edge">
+<title>start&#45;&gt;A</title>
+<path fill="none" stroke="var(--line)" d="M4.07,-28.32C7.08,-28.32 15.12,-28.32 24.79,-28.32"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="24.7,-31.82 34.7,-28.32 24.7,-24.82 24.7,-31.82"/>
+</g>
+<g id="edge2" class="edge">
+<title>A&#45;&gt;A</title>
+<path fill="none" stroke="var(--line)" d="M66.49,-52.26C65.76,-62.21 69.29,-70.65 77.08,-70.65 81.59,-70.65 84.67,-67.83 86.32,-63.53"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="89.78,-64.1 87.49,-53.76 82.83,-63.27 89.78,-64.1"/>
+<text xml:space="preserve" text-anchor="middle" x="77.08" y="-73.65" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">0</text>
+</g>
+<g id="node3" class="node">
+<title>B</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="189.21" cy="-66.32" rx="34.65" ry="24.32"/>
+<text xml:space="preserve" text-anchor="middle" x="189.21" y="-69.62" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">S₁</text>
+<text xml:space="preserve" text-anchor="middle" x="189.21" y="-56.42" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">匹配到 1</text>
+</g>
+<g id="edge3" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="var(--line)" d="M112.93,-40.35C123.7,-44.07 135.68,-48.2 146.85,-52.05"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="145.66,-55.34 156.25,-55.3 147.94,-48.73 145.66,-55.34"/>
+<text xml:space="preserve" text-anchor="middle" x="136.06" y="-51.46" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">1</text>
+</g>
+<g id="edge4" class="edge">
+<title>B&#45;&gt;B</title>
+<path fill="none" stroke="var(--line)" d="M179.37,-89.83C178.56,-99.97 181.84,-108.65 189.21,-108.65 193.59,-108.65 196.52,-105.59 198.02,-100.98"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="201.47,-101.62 198.92,-91.33 194.5,-100.97 201.47,-101.62"/>
+<text xml:space="preserve" text-anchor="middle" x="189.21" y="-111.65" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">1</text>
+</g>
+<g id="node4" class="node">
+<title>C</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="299.4" cy="-28.32" rx="38.54" ry="24.32"/>
+<text xml:space="preserve" text-anchor="middle" x="299.4" y="-31.62" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">S₂</text>
+<text xml:space="preserve" text-anchor="middle" x="299.4" y="-18.42" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">匹配到 10</text>
+</g>
+<g id="edge5" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="var(--line)" d="M220.64,-55.64C231.15,-51.95 243.15,-47.73 254.52,-43.73"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="255.47,-47.11 263.74,-40.5 253.15,-40.51 255.47,-47.11"/>
+<text xml:space="preserve" text-anchor="middle" x="242.36" y="-51.46" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">0</text>
+</g>
+<g id="edge6" class="edge">
+<title>C&#45;&gt;A</title>
+<path fill="none" stroke="var(--line)" d="M261.29,-24.15C249.36,-22.99 236.06,-21.9 223.86,-21.32 193.1,-19.88 185.33,-19.92 154.56,-21.32 146.14,-21.71 137.2,-22.33 128.53,-23.05"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="128.5,-19.54 118.84,-23.91 129.11,-26.51 128.5,-19.54"/>
+<text xml:space="preserve" text-anchor="middle" x="189.21" y="-24.32" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">0</text>
+</g>
+<g id="node5" class="node">
+<title>D</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="421.36" cy="-28.32" rx="42.43" ry="24.32"/>
+<ellipse fill="none" stroke="var(--line)" cx="421.36" cy="-28.32" rx="46.43" ry="28.32"/>
+<text xml:space="preserve" text-anchor="middle" x="421.36" y="-31.62" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">S₃</text>
+<text xml:space="preserve" text-anchor="middle" x="421.36" y="-18.42" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">已找到 101</text>
+</g>
+<g id="edge7" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="var(--line)" d="M338.35,-28.32C346.28,-28.32 354.81,-28.32 363.26,-28.32"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="363.15,-31.82 373.15,-28.32 363.15,-24.82 363.15,-31.82"/>
+<text xml:space="preserve" text-anchor="middle" x="356.43" y="-31.32" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">1</text>
+</g>
+<g id="edge8" class="edge">
+<title>D&#45;&gt;D</title>
+<path fill="none" stroke="var(--line)" d="M409.21,-55.91C408.82,-66.19 412.87,-74.65 421.36,-74.65 426.41,-74.65 429.88,-71.67 431.79,-67.09"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="435.22,-67.82 433.28,-57.4 428.3,-66.76 435.22,-67.82"/>
+<text xml:space="preserve" text-anchor="middle" x="421.36" y="-77.65" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">0、1</text>
+</g>
+</g>
+</svg>

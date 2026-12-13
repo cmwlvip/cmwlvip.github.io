@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="205pt" height="198pt"
+ viewBox="0.00 0.00 205.00 198.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>svg{color-scheme:light dark;--line:#456781;--ink:#213d54;--fill:#edf4f9}@media(prefers-color-scheme:dark){svg{--line:#89acc8;--ink:#e3eff9;--fill:#283b4e}}text{font-family:system-ui,"Microsoft YaHei",sans-serif}</style>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 184.56)">
+<polygon fill="none" stroke="none" points="-12.96,12.96 -12.96,-184.56 192.29,-184.56 192.29,12.96 -12.96,12.96"/>
+<g id="node1" class="node">
+<title>fa</title>
+<path fill="var(--fill)" stroke="var(--line)" d="M136.04,-171.6C136.04,-171.6 43.29,-171.6 43.29,-171.6 37.29,-171.6 31.29,-165.6 31.29,-159.6 31.29,-159.6 31.29,-144.4 31.29,-144.4 31.29,-138.4 37.29,-132.4 43.29,-132.4 43.29,-132.4 136.04,-132.4 136.04,-132.4 142.04,-132.4 148.04,-138.4 148.04,-144.4 148.04,-144.4 148.04,-159.6 148.04,-159.6 148.04,-165.6 142.04,-171.6 136.04,-171.6"/>
+<text xml:space="preserve" text-anchor="middle" x="89.67" y="-155.9" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">有限自动机</text>
+<text xml:space="preserve" text-anchor="middle" x="89.67" y="-140.3" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">有限个状态 · 正则语言</text>
+</g>
+<g id="node2" class="node">
+<title>pda</title>
+<path fill="var(--fill)" stroke="var(--line)" d="M147.83,-105.4C147.83,-105.4 31.5,-105.4 31.5,-105.4 25.5,-105.4 19.5,-99.4 19.5,-93.4 19.5,-93.4 19.5,-78.2 19.5,-78.2 19.5,-72.2 25.5,-66.2 31.5,-66.2 31.5,-66.2 147.83,-66.2 147.83,-66.2 153.83,-66.2 159.83,-72.2 159.83,-78.2 159.83,-78.2 159.83,-93.4 159.83,-93.4 159.83,-99.4 153.83,-105.4 147.83,-105.4"/>
+<text xml:space="preserve" text-anchor="middle" x="89.67" y="-89.7" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">下推自动机</text>
+<text xml:space="preserve" text-anchor="middle" x="89.67" y="-74.1" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">状态 + 栈 · 上下文无关语言</text>
+</g>
+<g id="edge1" class="edge">
+<title>fa&#45;&gt;pda</title>
+<path fill="none" stroke="var(--line)" d="M89.67,-132.09C89.67,-127.42 89.67,-122.32 89.67,-117.26"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="93.17,-117.32 89.67,-107.32 86.17,-117.32 93.17,-117.32"/>
+</g>
+<g id="node3" class="node">
+<title>tm</title>
+<path fill="var(--fill)" stroke="var(--line)" d="M167.33,-39.2C167.33,-39.2 12,-39.2 12,-39.2 6,-39.2 0,-33.2 0,-27.2 0,-27.2 0,-12 0,-12 0,-6 6,0 12,0 12,0 167.33,0 167.33,0 173.33,0 179.33,-6 179.33,-12 179.33,-12 179.33,-27.2 179.33,-27.2 179.33,-33.2 173.33,-39.2 167.33,-39.2"/>
+<text xml:space="preserve" text-anchor="middle" x="89.67" y="-23.5" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">图灵机</text>
+<text xml:space="preserve" text-anchor="middle" x="89.67" y="-7.9" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">状态 + 可读写纸带 · 图灵可识别语言</text>
+</g>
+<g id="edge2" class="edge">
+<title>pda&#45;&gt;tm</title>
+<path fill="none" stroke="var(--line)" d="M89.67,-65.89C89.67,-61.22 89.67,-56.12 89.67,-51.06"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="93.17,-51.12 89.67,-41.12 86.17,-51.12 93.17,-51.12"/>
+</g>
+</g>
+</svg>

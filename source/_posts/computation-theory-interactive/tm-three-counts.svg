@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 487">
+<style>
+:root{color-scheme:light dark;--ink:#203750;--line:#597996;--bg:#edf5fb;--yes:#d5f6e7;--no:#ffe2dd}
+@media(prefers-color-scheme:dark){:root{--ink:#edf6ff;--line:#93aec6;--bg:#233447;--yes:#154838;--no:#602d36}}
+rect,path{stroke:var(--line);stroke-width:1.8;fill:var(--bg)}path{fill:none}polygon{fill:var(--line)}
+.yes{fill:var(--yes)}.no{fill:var(--no)}text{text-anchor:middle;font:600 20px system-ui,sans-serif;fill:var(--ink)}.sub{font:17px system-ui,sans-serif}
+</style><defs><marker id="end" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3"><polygon points="0,0 6,3 0,6"/></marker></defs>
+<rect x="73.0" y="19" width="206" height="66" rx="12" class=""/>
+<text x="176" y="47" class="">q₀ / q₄  找 0</text>
+<text x="176" y="70" class="sub">首次从 q₀ 开始</text>
+<rect x="73.0" y="131" width="206" height="66" rx="12" class=""/>
+<text x="176" y="159" class="">q₁  找 1</text>
+<text x="176" y="182" class="sub">1 改为 Y</text>
+<path d="M176 85 V130" marker-end="url(#end)"/>
+<rect x="73.0" y="243" width="206" height="66" rx="12" class=""/>
+<text x="176" y="271" class="">q₂  找 2</text>
+<text x="176" y="294" class="sub">2 改为 Z</text>
+<path d="M176 197 V242" marker-end="url(#end)"/>
+<rect x="73.0" y="355" width="206" height="66" rx="12" class=""/>
+<text x="176" y="383" class="">q₃  向左返回</text>
+<text x="176" y="406" class="sub">回到左端后进入 q₄</text>
+<path d="M176 309 V354" marker-end="url(#end)"/>
+<path d="M73 388 H27 V52 H72" marker-end="url(#end)"/>
+<path d="M279 52 H392" marker-end="url(#end)"/>
+<text x="336" y="40" class="sub">q₄ 读到 Y</text>
+<text x="232" y="114" class="sub">0 改为 X</text>
+<rect x="393.0" y="19" width="186" height="66" rx="12" class=""/>
+<text x="486" y="47" class="">q₅  检查末尾</text>
+<text x="486" y="70" class="sub">只允许 Y 和 Z</text>
+<path d="M486 85 v10 m0 32 v36" marker-end="url(#end)"/>
+<text x="486" y="118" class="sub">读到空白</text>
+<rect x="417.0" y="165" width="138" height="66" rx="12" class="yes"/>
+<text x="486" y="204" class="">接受</text>
+<text x="300" y="465" class="sub">空串在 q₀ 直接接受，配对失败或有多余字符则拒绝</text></svg>

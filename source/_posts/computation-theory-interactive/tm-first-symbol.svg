@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 375">
+<style>
+:root{color-scheme:light dark;--ink:#203750;--line:#597996;--bg:#edf5fb;--yes:#d5f6e7;--no:#ffe2dd}
+@media(prefers-color-scheme:dark){:root{--ink:#edf6ff;--line:#93aec6;--bg:#233447;--yes:#154838;--no:#602d36}}
+rect,path{stroke:var(--line);stroke-width:1.8;fill:var(--bg)}path{fill:none}polygon{fill:var(--line)}
+.yes{fill:var(--yes)}.no{fill:var(--no)}text{text-anchor:middle;font:600 20px system-ui,sans-serif;fill:var(--ink)}.sub{font:17px system-ui,sans-serif}
+</style><defs><marker id="end" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3"><polygon points="0,0 6,3 0,6"/></marker></defs>
+<rect x="182.0" y="15" width="236" height="66" rx="12" class=""/>
+<text x="300" y="43" class="">q₀  读首字符</text>
+<text x="300" y="66" class="sub">空串直接拒绝</text>
+<path d="M300 81 V110 H110 V173" marker-end="url(#end)"/>
+<text x="110" y="148" class="sub">读到 0</text>
+<rect x="25.0" y="174" width="170" height="66" rx="12" class=""/>
+<text x="110" y="202" class="">q₁  禁止 0</text>
+<text x="110" y="225" class="sub">遇 1、2 右移</text>
+<path d="M110 240 V287" marker-end="url(#end)"/>
+<rect x="25.0" y="288" width="170" height="66" rx="12" class=""/>
+<text x="110" y="316" class="">再读 0 拒绝</text>
+<text x="110" y="339" class="sub">读到空白接受</text>
+<path d="M300 81 V110 H300 V173" marker-end="url(#end)"/>
+<text x="300" y="148" class="sub">读到 1</text>
+<rect x="215.0" y="174" width="170" height="66" rx="12" class=""/>
+<text x="300" y="202" class="">q₂  禁止 1</text>
+<text x="300" y="225" class="sub">遇 0、2 右移</text>
+<path d="M300 240 V287" marker-end="url(#end)"/>
+<rect x="215.0" y="288" width="170" height="66" rx="12" class=""/>
+<text x="300" y="316" class="">再读 1 拒绝</text>
+<text x="300" y="339" class="sub">读到空白接受</text>
+<path d="M300 81 V110 H490 V173" marker-end="url(#end)"/>
+<text x="490" y="148" class="sub">读到 2</text>
+<rect x="405.0" y="174" width="170" height="66" rx="12" class=""/>
+<text x="490" y="202" class="">q₃  禁止 2</text>
+<text x="490" y="225" class="sub">遇 0、1 右移</text>
+<path d="M490 240 V287" marker-end="url(#end)"/>
+<rect x="405.0" y="288" width="170" height="66" rx="12" class=""/>
+<text x="490" y="316" class="">再读 2 拒绝</text>
+<text x="490" y="339" class="sub">读到空白接受</text></svg>

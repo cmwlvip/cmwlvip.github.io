@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="549pt" height="100pt"
+ viewBox="0.00 0.00 549.00 100.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>svg{color-scheme:light dark;--line:#456781;--ink:#213d54;--fill:#edf4f9}@media(prefers-color-scheme:dark){svg{--line:#89acc8;--ink:#e3eff9;--fill:#283b4e}}text{font-family:system-ui,"Microsoft YaHei",sans-serif}</style>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(8.64 91.29)">
+<g id="node1" class="node">
+<title>start</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="1.8" cy="-28.32" rx="1.8" ry="1.8"/>
+</g>
+<g id="node2" class="node">
+<title>s</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="71.25" cy="-28.32" rx="34.65" ry="24.32"/>
+<text xml:space="preserve" text-anchor="middle" x="71.25" y="-31.62" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">q₁</text>
+<text xml:space="preserve" text-anchor="middle" x="71.25" y="-18.42" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">准备栈底</text>
+</g>
+<g id="edge1" class="edge">
+<title>start&#45;&gt;s</title>
+<path fill="none" stroke="var(--line)" d="M3.97,-28.32C6.92,-28.32 15.11,-28.32 24.77,-28.32"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="24.59,-31.82 34.59,-28.32 24.59,-24.82 24.59,-31.82"/>
+</g>
+<g id="node3" class="node">
+<title>push</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="207.54" cy="-28.32" rx="34.65" ry="24.32"/>
+<text xml:space="preserve" text-anchor="middle" x="207.54" y="-31.62" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">q₂</text>
+<text xml:space="preserve" text-anchor="middle" x="207.54" y="-18.42" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">保存前半</text>
+</g>
+<g id="edge2" class="edge">
+<title>s&#45;&gt;push</title>
+<path fill="none" stroke="var(--line)" d="M106.14,-28.32C122.84,-28.32 143.21,-28.32 161.23,-28.32"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="161.15,-31.82 171.15,-28.32 161.15,-24.82 161.15,-31.82"/>
+<text xml:space="preserve" text-anchor="middle" x="139.4" y="-31.32" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">ε, ε → $</text>
+</g>
+<g id="edge3" class="edge">
+<title>push&#45;&gt;push</title>
+<path fill="none" stroke="var(--line)" d="M195.2,-51.4C194.02,-61.72 198.14,-70.65 207.54,-70.65 213.13,-70.65 216.85,-67.5 218.71,-62.78"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="222.18,-63.21 219.74,-52.9 215.22,-62.49 222.18,-63.21"/>
+<text xml:space="preserve" text-anchor="middle" x="207.54" y="-73.65" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">0, ε → 0 &#160;或 &#160;1, ε → 1</text>
+</g>
+<g id="node4" class="node">
+<title>match</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="341.34" cy="-28.32" rx="34.65" ry="24.32"/>
+<text xml:space="preserve" text-anchor="middle" x="341.34" y="-31.62" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">q₃</text>
+<text xml:space="preserve" text-anchor="middle" x="341.34" y="-18.42" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">反向核对</text>
+</g>
+<g id="edge4" class="edge">
+<title>push&#45;&gt;match</title>
+<path fill="none" stroke="var(--line)" d="M242.49,-28.32C258.63,-28.32 278.14,-28.32 295.49,-28.32"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="295,-31.82 305,-28.32 295,-24.82 295,-31.82"/>
+<text xml:space="preserve" text-anchor="middle" x="274.44" y="-31.32" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">ε, ε → ε</text>
+</g>
+<g id="edge5" class="edge">
+<title>match&#45;&gt;match</title>
+<path fill="none" stroke="var(--line)" d="M328.99,-51.4C327.82,-61.72 331.93,-70.65 341.34,-70.65 346.93,-70.65 350.65,-67.5 352.5,-62.78"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="355.98,-63.21 353.53,-52.9 349.01,-62.49 355.98,-63.21"/>
+<text xml:space="preserve" text-anchor="middle" x="341.34" y="-73.65" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">0, 0 → ε &#160;或 &#160;1, 1 → ε</text>
+</g>
+<g id="node5" class="node">
+<title>f</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="487.47" cy="-28.32" rx="40.48" ry="24.32"/>
+<ellipse fill="none" stroke="var(--line)" cx="487.47" cy="-28.32" rx="44.48" ry="28.32"/>
+<text xml:space="preserve" text-anchor="middle" x="487.47" y="-31.62" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">q₄</text>
+<text xml:space="preserve" text-anchor="middle" x="487.47" y="-18.42" font-family="Microsoft YaHei" font-size="11.00" fill="var(--ink)">读尽且栈空</text>
+</g>
+<g id="edge6" class="edge">
+<title>match&#45;&gt;f</title>
+<path fill="none" stroke="var(--line)" d="M376.13,-28.32C392.53,-28.32 412.66,-28.32 431.21,-28.32"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="430.99,-31.82 440.99,-28.32 430.99,-24.82 430.99,-31.82"/>
+<text xml:space="preserve" text-anchor="middle" x="409.49" y="-31.32" font-family="Microsoft YaHei" font-size="10.00" fill="var(--ink)">ε, $ → ε</text>
+</g>
+</g>
+</svg>

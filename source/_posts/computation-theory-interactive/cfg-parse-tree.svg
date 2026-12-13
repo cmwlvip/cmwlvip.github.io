@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="272pt" height="419pt"
+ viewBox="0.00 0.00 272.00 419.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>svg{color-scheme:light dark;--line:#456781;--ink:#213d54;--fill:#edf4f9}@media(prefers-color-scheme:dark){svg{--line:#89acc8;--ink:#e3eff9;--fill:#283b4e}}text{font-family:system-ui,"Microsoft YaHei",sans-serif}</style>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(13.68 405.56)">
+<polygon fill="none" stroke="none" points="-13.68,13.68 -13.68,-405.56 258.32,-405.56 258.32,13.68 -13.68,13.68"/>
+<g id="node1" class="node">
+<title>root</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="176.95" cy="-373.93" rx="17.95" ry="17.95"/>
+<text xml:space="preserve" text-anchor="middle" x="176.95" y="-370.03" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">A</text>
+</g>
+<g id="node2" class="node">
+<title>a1</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="123.95" cy="-302.03" rx="17.95" ry="17.95"/>
+<text xml:space="preserve" text-anchor="middle" x="123.95" y="-298.13" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">A</text>
+</g>
+<g id="edge1" class="edge">
+<title>root&#45;&gt;a1</title>
+<path fill="none" stroke="var(--line)" d="M166.48,-359.12C159.29,-349.64 149.59,-336.84 141.26,-325.86"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="144.15,-323.87 135.32,-318.01 138.57,-328.1 144.15,-323.87"/>
+</g>
+<g id="node6" class="node">
+<title>l1</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="176.95" cy="-302.03" rx="16.69" ry="16.69"/>
+<text xml:space="preserve" text-anchor="middle" x="176.95" y="-298.13" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">0</text>
+</g>
+<g id="edge2" class="edge">
+<title>root&#45;&gt;l1</title>
+<path fill="none" stroke="var(--line)" d="M176.95,-355.65C176.95,-348.07 176.95,-338.97 176.95,-330.5"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="180.45,-330.66 176.95,-320.66 173.45,-330.66 180.45,-330.66"/>
+</g>
+<g id="node9" class="node">
+<title>r1</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="227.95" cy="-302.03" rx="16.69" ry="16.69"/>
+<text xml:space="preserve" text-anchor="middle" x="227.95" y="-298.13" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">1</text>
+</g>
+<g id="edge3" class="edge">
+<title>root&#45;&gt;r1</title>
+<path fill="none" stroke="var(--line)" d="M187.27,-358.78C194.3,-349.16 203.74,-336.22 211.75,-325.23"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="214.38,-327.57 217.44,-317.43 208.72,-323.44 214.38,-327.57"/>
+</g>
+<g id="node3" class="node">
+<title>a2</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="70.95" cy="-230.12" rx="17.95" ry="17.95"/>
+<text xml:space="preserve" text-anchor="middle" x="70.95" y="-226.22" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">A</text>
+</g>
+<g id="edge4" class="edge">
+<title>a1&#45;&gt;a2</title>
+<path fill="none" stroke="var(--line)" d="M113.48,-287.22C106.29,-277.74 96.59,-264.94 88.26,-253.96"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="91.15,-251.96 82.32,-246.11 85.57,-256.19 91.15,-251.96"/>
+</g>
+<g id="node7" class="node">
+<title>l2</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="123.95" cy="-230.12" rx="16.69" ry="16.69"/>
+<text xml:space="preserve" text-anchor="middle" x="123.95" y="-226.22" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">0</text>
+</g>
+<g id="edge5" class="edge">
+<title>a1&#45;&gt;l2</title>
+<path fill="none" stroke="var(--line)" d="M123.95,-283.75C123.95,-276.16 123.95,-267.07 123.95,-258.59"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="127.45,-258.76 123.95,-248.76 120.45,-258.76 127.45,-258.76"/>
+</g>
+<g id="node10" class="node">
+<title>r2</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="174.95" cy="-230.12" rx="16.69" ry="16.69"/>
+<text xml:space="preserve" text-anchor="middle" x="174.95" y="-226.22" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">1</text>
+</g>
+<g id="edge6" class="edge">
+<title>a1&#45;&gt;r2</title>
+<path fill="none" stroke="var(--line)" d="M134.27,-286.88C141.3,-277.25 150.74,-264.31 158.75,-253.32"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="161.38,-255.67 164.44,-245.52 155.72,-251.54 161.38,-255.67"/>
+</g>
+<g id="node4" class="node">
+<title>a3</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="17.95" cy="-158.22" rx="17.95" ry="17.95"/>
+<text xml:space="preserve" text-anchor="middle" x="17.95" y="-154.32" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">A</text>
+</g>
+<g id="edge7" class="edge">
+<title>a2&#45;&gt;a3</title>
+<path fill="none" stroke="var(--line)" d="M60.48,-215.31C53.29,-205.83 43.59,-193.03 35.26,-182.05"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="38.15,-180.06 29.32,-174.21 32.57,-184.29 38.15,-180.06"/>
+</g>
+<g id="node8" class="node">
+<title>l3</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="70.95" cy="-158.22" rx="16.69" ry="16.69"/>
+<text xml:space="preserve" text-anchor="middle" x="70.95" y="-154.32" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">0</text>
+</g>
+<g id="edge8" class="edge">
+<title>a2&#45;&gt;l3</title>
+<path fill="none" stroke="var(--line)" d="M70.95,-211.84C70.95,-204.26 70.95,-195.17 70.95,-186.69"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="74.45,-186.85 70.95,-176.85 67.45,-186.85 74.45,-186.85"/>
+</g>
+<g id="node11" class="node">
+<title>r3</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="121.95" cy="-158.22" rx="16.69" ry="16.69"/>
+<text xml:space="preserve" text-anchor="middle" x="121.95" y="-154.32" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">1</text>
+</g>
+<g id="edge9" class="edge">
+<title>a2&#45;&gt;r3</title>
+<path fill="none" stroke="var(--line)" d="M81.27,-214.98C88.3,-205.35 97.74,-192.41 105.75,-181.42"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="108.38,-183.76 111.44,-173.62 102.72,-179.64 108.38,-183.76"/>
+</g>
+<g id="node5" class="node">
+<title>b</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="17.95" cy="-86.82" rx="17.44" ry="17.44"/>
+<text xml:space="preserve" text-anchor="middle" x="17.95" y="-82.92" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">B</text>
+</g>
+<g id="edge10" class="edge">
+<title>a3&#45;&gt;b</title>
+<path fill="none" stroke="var(--line)" d="M17.95,-140.06C17.95,-132.73 17.95,-123.97 17.95,-115.75"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="21.45,-115.81 17.95,-105.81 14.45,-115.81 21.45,-115.81"/>
+</g>
+<g id="node12" class="node">
+<title>hash</title>
+<ellipse fill="var(--fill)" stroke="var(--line)" cx="17.95" cy="-16.69" rx="16.69" ry="16.69"/>
+<text xml:space="preserve" text-anchor="middle" x="17.95" y="-12.79" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">#</text>
+</g>
+<g id="edge11" class="edge">
+<title>b&#45;&gt;hash</title>
+<path fill="none" stroke="var(--line)" d="M17.95,-68.98C17.95,-61.78 17.95,-53.18 17.95,-45.11"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="21.45,-45.38 17.95,-35.38 14.45,-45.38 21.45,-45.38"/>
+</g>
+</g>
+</svg>

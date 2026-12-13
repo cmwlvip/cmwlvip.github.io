@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 390">
+<style>text{font:20px system-ui,sans-serif;fill:#233747;text-anchor:middle}.key{fill:#d7efff;stroke:#1675aa;stroke-width:2}.flip{fill:#ffead4}path{stroke:#8ba1b1;fill:none} @media(prefers-color-scheme:dark){text{fill:#ecf4ff}.key{fill:#12496a;stroke:#75caff}.flip{fill:#73411a}}</style>
+<path d="M8 74H482M8 289H482M99 8V382"/>
+<text x="51" y="30">列号</text>
+<text x="135" y="30">w₁</text>
+<text x="198" y="30">w₂</text>
+<text x="261" y="30">w₃</text>
+<text x="324" y="30">w₄</text>
+<text x="387" y="30">w₅</text>
+<text x="450" y="30">…</text>
+<text x="51" y="63">串</text>
+<text x="135" y="63">ε</text>
+<text x="198" y="63">0</text>
+<text x="261" y="63">1</text>
+<text x="324" y="63">00</text>
+<text x="387" y="63">01</text>
+<text x="450" y="63">…</text>
+<text x="51" y="105">L₁</text>
+<rect class="key" x="112" y="81" width="46" height="34" rx="7"/>
+<text x="135" y="105">1</text>
+<text x="198" y="105">0</text>
+<text x="261" y="105">1</text>
+<text x="324" y="105">1</text>
+<text x="387" y="105">0</text>
+<text x="450" y="105">…</text>
+<text x="51" y="146">L₂</text>
+<text x="135" y="146">1</text>
+<rect class="key" x="175" y="122" width="46" height="34" rx="7"/>
+<text x="198" y="146">0</text>
+<text x="261" y="146">0</text>
+<text x="324" y="146">1</text>
+<text x="387" y="146">1</text>
+<text x="450" y="146">…</text>
+<text x="51" y="187">L₃</text>
+<text x="135" y="187">0</text>
+<text x="198" y="187">1</text>
+<rect class="key" x="238" y="163" width="46" height="34" rx="7"/>
+<text x="261" y="187">1</text>
+<text x="324" y="187">0</text>
+<text x="387" y="187">1</text>
+<text x="450" y="187">…</text>
+<text x="51" y="228">L₄</text>
+<text x="135" y="228">1</text>
+<text x="198" y="228">1</text>
+<text x="261" y="228">0</text>
+<rect class="key" x="301" y="204" width="46" height="34" rx="7"/>
+<text x="324" y="228">1</text>
+<text x="387" y="228">0</text>
+<text x="450" y="228">…</text>
+<text x="51" y="269">L₅</text>
+<text x="135" y="269">0</text>
+<text x="198" y="269">0</text>
+<text x="261" y="269">1</text>
+<text x="324" y="269">0</text>
+<rect class="key" x="364" y="245" width="46" height="34" rx="7"/>
+<text x="387" y="269">0</text>
+<text x="450" y="269">…</text>
+<text x="51" y="324">对角线</text>
+<rect class="key" x="112" y="300" width="46" height="34" rx="7"/>
+<text x="135" y="324">1</text>
+<rect class="key" x="175" y="300" width="46" height="34" rx="7"/>
+<text x="198" y="324">0</text>
+<rect class="key" x="238" y="300" width="46" height="34" rx="7"/>
+<text x="261" y="324">1</text>
+<rect class="key" x="301" y="300" width="46" height="34" rx="7"/>
+<text x="324" y="324">1</text>
+<rect class="key" x="364" y="300" width="46" height="34" rx="7"/>
+<text x="387" y="324">0</text>
+<text x="450" y="324">…</text>
+<text x="51" y="370">取反 D</text>
+<rect class="flip" x="112" y="346" width="46" height="34" rx="7"/>
+<text x="135" y="370">0</text>
+<rect class="flip" x="175" y="346" width="46" height="34" rx="7"/>
+<text x="198" y="370">1</text>
+<rect class="flip" x="238" y="346" width="46" height="34" rx="7"/>
+<text x="261" y="370">0</text>
+<rect class="flip" x="301" y="346" width="46" height="34" rx="7"/>
+<text x="324" y="370">0</text>
+<rect class="flip" x="364" y="346" width="46" height="34" rx="7"/>
+<text x="387" y="370">1</text>
+<text x="450" y="370">…</text>
+</svg>

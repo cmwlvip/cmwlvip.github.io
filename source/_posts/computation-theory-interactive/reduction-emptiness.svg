@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="199pt" height="361pt"
+ viewBox="0.00 0.00 199.00 361.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>svg{color-scheme:light dark;--line:#456781;--ink:#213d54;--fill:#edf4f9}@media(prefers-color-scheme:dark){svg{--line:#89acc8;--ink:#e3eff9;--fill:#283b4e}}text{font-family:system-ui,"Microsoft YaHei",sans-serif}</style>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(13.68 347.28)">
+<polygon fill="none" stroke="none" points="-13.68,13.68 -13.68,-347.28 185.35,-347.28 185.35,13.68 -13.68,13.68"/>
+<g id="node1" class="node">
+<title>input</title>
+<path fill="var(--fill)" stroke="var(--line)" d="M114.56,-333.6C114.56,-333.6 56.11,-333.6 56.11,-333.6 50.11,-333.6 44.11,-327.6 44.11,-321.6 44.11,-321.6 44.11,-309.6 44.11,-309.6 44.11,-303.6 50.11,-297.6 56.11,-297.6 56.11,-297.6 114.56,-297.6 114.56,-297.6 120.56,-297.6 126.56,-303.6 126.56,-309.6 126.56,-309.6 126.56,-321.6 126.56,-321.6 126.56,-327.6 120.56,-333.6 114.56,-333.6"/>
+<text xml:space="preserve" text-anchor="middle" x="85.34" y="-311.7" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">输入 ⟨M,w⟩</text>
+</g>
+<g id="node2" class="node">
+<title>wrap</title>
+<path fill="var(--fill)" stroke="var(--line)" d="M123.4,-261.6C123.4,-261.6 47.27,-261.6 47.27,-261.6 41.27,-261.6 35.27,-255.6 35.27,-249.6 35.27,-249.6 35.27,-234.4 35.27,-234.4 35.27,-228.4 41.27,-222.4 47.27,-222.4 47.27,-222.4 123.4,-222.4 123.4,-222.4 129.4,-222.4 135.4,-228.4 135.4,-234.4 135.4,-234.4 135.4,-249.6 135.4,-249.6 135.4,-255.6 129.4,-261.6 123.4,-261.6"/>
+<text xml:space="preserve" text-anchor="middle" x="85.34" y="-245.9" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">构造 M₁</text>
+<text xml:space="preserve" text-anchor="middle" x="85.34" y="-230.3" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">只有 w 可能被接受</text>
+</g>
+<g id="edge1" class="edge">
+<title>input&#45;&gt;wrap</title>
+<path fill="none" stroke="var(--line)" d="M85.34,-297.27C85.34,-290.09 85.34,-281.56 85.34,-273.4"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="88.84,-273.45 85.34,-263.45 81.84,-273.45 88.84,-273.45"/>
+</g>
+<g id="node3" class="node">
+<title>r</title>
+<path fill="var(--fill)" stroke="var(--line)" d="M126.3,-186.4C126.3,-186.4 44.38,-186.4 44.38,-186.4 38.38,-186.4 32.38,-180.4 32.38,-174.4 32.38,-174.4 32.38,-159.2 32.38,-159.2 32.38,-153.2 38.38,-147.2 44.38,-147.2 44.38,-147.2 126.3,-147.2 126.3,-147.2 132.3,-147.2 138.3,-153.2 138.3,-159.2 138.3,-159.2 138.3,-174.4 138.3,-174.4 138.3,-180.4 132.3,-186.4 126.3,-186.4"/>
+<text xml:space="preserve" text-anchor="middle" x="85.34" y="-170.7" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">调用假设的判空器 R</text>
+<text xml:space="preserve" text-anchor="middle" x="85.34" y="-155.1" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">传入 ⟨M₁⟩</text>
+</g>
+<g id="edge2" class="edge">
+<title>wrap&#45;&gt;r</title>
+<path fill="none" stroke="var(--line)" d="M85.34,-222.15C85.34,-214.86 85.34,-206.34 85.34,-198.23"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="88.84,-198.35 85.34,-188.35 81.84,-198.35 88.84,-198.35"/>
+</g>
+<g id="node4" class="node">
+<title>yes</title>
+<path fill="var(--fill)" stroke="var(--line)" d="M64.67,-111.2C64.67,-111.2 12,-111.2 12,-111.2 6,-111.2 0,-105.2 0,-99.2 0,-99.2 0,-84 0,-84 0,-78 6,-72 12,-72 12,-72 64.67,-72 64.67,-72 70.67,-72 76.67,-78 76.67,-84 76.67,-84 76.67,-99.2 76.67,-99.2 76.67,-105.2 70.67,-111.2 64.67,-111.2"/>
+<text xml:space="preserve" text-anchor="middle" x="38.34" y="-95.5" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">R 接受：空集</text>
+<text xml:space="preserve" text-anchor="middle" x="38.34" y="-79.9" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">S 拒绝</text>
+</g>
+<g id="edge3" class="edge">
+<title>r&#45;&gt;yes</title>
+<path fill="none" stroke="var(--line)" d="M73.23,-146.95C68.17,-139.07 62.18,-129.74 56.61,-121.06"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="59.73,-119.44 51.38,-112.91 53.84,-123.22 59.73,-119.44"/>
+</g>
+<g id="node5" class="node">
+<title>no</title>
+<path fill="var(--fill)" stroke="var(--line)" d="M159.67,-111.2C159.67,-111.2 107,-111.2 107,-111.2 101,-111.2 95,-105.2 95,-99.2 95,-99.2 95,-84 95,-84 95,-78 101,-72 107,-72 107,-72 159.67,-72 159.67,-72 165.67,-72 171.67,-78 171.67,-84 171.67,-84 171.67,-99.2 171.67,-99.2 171.67,-105.2 165.67,-111.2 159.67,-111.2"/>
+<text xml:space="preserve" text-anchor="middle" x="133.34" y="-95.5" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">R 拒绝：非空</text>
+<text xml:space="preserve" text-anchor="middle" x="133.34" y="-79.9" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">S 接受</text>
+</g>
+<g id="edge4" class="edge">
+<title>r&#45;&gt;no</title>
+<path fill="none" stroke="var(--line)" d="M97.7,-146.95C102.86,-139.07 108.98,-129.74 114.67,-121.06"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="117.46,-123.19 120.02,-112.91 111.61,-119.35 117.46,-123.19"/>
+</g>
+<g id="node6" class="node">
+<title>contradiction</title>
+<path fill="var(--fill)" stroke="var(--line)" d="M156.27,-36C156.27,-36 14.4,-36 14.4,-36 8.4,-36 2.4,-30 2.4,-24 2.4,-24 2.4,-12 2.4,-12 2.4,-6 8.4,0 14.4,0 14.4,0 156.27,0 156.27,0 162.27,0 168.27,-6 168.27,-12 168.27,-12 168.27,-24 168.27,-24 168.27,-30 162.27,-36 156.27,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="85.34" y="-14.1" font-family="Microsoft YaHei" font-size="13.00" fill="var(--ink)">S 将判定 Aₜₘ，与已知结论矛盾</text>
+</g>
+<g id="edge5" class="edge">
+<title>yes&#45;&gt;contradiction</title>
+<path fill="none" stroke="var(--line)" d="M50.68,-71.79C55.84,-63.93 61.94,-54.64 67.57,-46.07"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="70.48,-48 73.04,-37.72 64.63,-44.16 70.48,-48"/>
+</g>
+<g id="edge6" class="edge">
+<title>no&#45;&gt;contradiction</title>
+<path fill="none" stroke="var(--line)" d="M120.72,-71.79C115.4,-63.84 109.09,-54.44 103.29,-45.79"/>
+<polygon fill="var(--line)" stroke="var(--line)" points="106.36,-44.07 97.88,-37.72 100.54,-47.97 106.36,-44.07"/>
+</g>
+</g>
+</svg>
