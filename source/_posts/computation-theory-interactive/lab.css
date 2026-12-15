@@ -116,7 +116,16 @@ input[aria-invalid=true] { border-color: var(--e); }
 .cnf-variable { text-align: right; font-style: italic; }
 .cnf-arrow { text-align: center; }
 .cnf-alternatives { display: flex; gap: .25rem; flex-wrap: wrap; }
-.cnf-added { color: var(--accent); background: var(--selected); border-radius: 3px; }
+.cnf-added { color: var(--b); background: color-mix(in srgb,var(--b) 12%,transparent); text-underline-offset: 3px; }
+.cnf-removed { color: var(--e); background: color-mix(in srgb,var(--e) 10%,transparent); }
+.cnf-productions strong { font-size: .85rem; }
+.cnf-compare { display: grid; gap: .55rem; }
+.cnf-placeholder { display: none; }
+@media (min-width: 640px) {
+  .cnf-compare { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 0; }
+  .cnf-compare .cnf-productions { display: grid; grid-template-rows: subgrid; grid-row: 1 / span 7; }
+  .cnf-placeholder { display: block; }
+}
 svg { display: block; width: 100%; max-width: 610px; height: auto; margin: 0 auto; }
 .tree-track svg { width: auto; max-width: none; }
 svg text { fill: var(--ink); font-family: inherit; }

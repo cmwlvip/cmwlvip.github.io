@@ -930,21 +930,43 @@ function cnf() {
   const forward = button('下一步', () => { step++; draw(); });
   view.controls.append(button('重置', () => { step=0; draw(); }),back,forward);
 
-  function draw() {
-    const [caption,productions,explanation] = stages[step];
-    const previous = step ? stages[step-1][1] : {};
-    const list = html('div','',{class:'cnf-productions','aria-label':'当前的产生式'});
-    for(const [variable,alternatives] of Object.entries(productions)){
+  function grammarPanel(title, rules, other, before, variables) {
+    const list = html('section','',{class:'cnf-productions'});
+    list.append(html('strong',title));
+    for(const variable of variables){
+      const alternatives = rules[variable];
       const row = html('div','',{class:'cnf-row'});
+      if(!alternatives){
+        row.classList.add('cnf-placeholder');
+        list.append(row);
+        continue;
+      }
       row.append(html('span',variable,{class:'cnf-variable'}),html('span','→',{class:'cnf-arrow'}));
       const rhs = html('span','',{class:'cnf-alternatives'});
       alternatives.forEach((value,index) => {
         if(index) rhs.append(html('span','|',{'aria-hidden':'true',class:'muted'}));
-        const added = step && !previous[variable]?.includes(value);
-        rhs.append(html('span',value,added?{class:'cnf-added'}:{}));
+        const changed = !other[variable]?.includes(value);
+        rhs.append(changed ? html(before?'del':'ins',value,{class:before?'cnf-removed':'cnf-added'}) : html('span',value));
       });
       row.append(rhs);
       list.append(row);
+    }
+    return list;
+  }
+
+  function draw() {
+    const [caption,productions,explanation] = stages[step];
+    const variables = Object.keys(productions);
+    const list = html('div');
+    if(step){
+      const previous = stages[step-1][1];
+      list.className = 'cnf-compare';
+      list.append(
+        grammarPanel((step===1?'原文法':'第 '+(step-1)+' 步')+' · 删除线标出移除项',previous,productions,true,variables),
+        grammarPanel('第 '+step+' 步 · 下划线为新增项',productions,previous,false,variables)
+      );
+    } else {
+      list.append(grammarPanel('初始产生式',productions,productions,false,variables));
     }
     progress.value = step;
     count.textContent = step+' / 5';
