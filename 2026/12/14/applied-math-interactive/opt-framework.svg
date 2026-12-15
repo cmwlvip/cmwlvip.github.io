@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" width="760" height="190" role="img" aria-label="无约束最优化 5 步通用算法流程图">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#12688c"/>
+    </marker>
+    <style>
+      .t { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #192a3a; font-size: 12.5px; font-weight: 700; }
+      .sub { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #4f6170; font-size: 11px; }
+    </style>
+  </defs>
+  <rect x="4" y="4" width="752" height="182" rx="10" fill="#f7f9fb" stroke="#bac8d4" stroke-width="1.5"/>
+
+  <rect x="20" y="34" width="118" height="68" rx="8" fill="#dceff5" stroke="#12688c" stroke-width="1.8"/>
+  <text x="79" y="60" text-anchor="middle" class="t">Step 0 初始</text>
+  <text x="79" y="80" text-anchor="middle" class="sub">给 x⁽⁰⁾, ε &gt; 0</text>
+  <text x="79" y="94" text-anchor="middle" class="sub">置 k = 0</text>
+
+  <polygon points="222,26 286,68 222,110 158,68" fill="#fff4e5" stroke="#b36b00" stroke-width="1.8"/>
+  <text x="222" y="65" text-anchor="middle" class="t">Step 1</text>
+  <text x="222" y="81" text-anchor="middle" class="sub">‖gₖ‖ ≤ ε ?</text>
+
+  <rect x="174" y="132" width="96" height="36" rx="18" fill="#e1f3e8" stroke="#247443" stroke-width="1.8"/>
+  <text x="222" y="155" text-anchor="middle" class="t" fill="#1b5933">输出 x* ≈ x⁽ᵏ⁾</text>
+
+  <rect x="314" y="34" width="128" height="68" rx="8" fill="#ffffff" stroke="#12688c" stroke-width="1.8"/>
+  <text x="378" y="58" text-anchor="middle" class="t">Step 2 选方向 d⁽ᵏ⁾</text>
+  <text x="378" y="76" text-anchor="middle" class="sub">最速：-gₖ</text>
+  <text x="378" y="92" text-anchor="middle" class="sub">牛顿：-Gₖ⁻¹gₖ</text>
+
+  <rect x="468" y="34" width="122" height="68" rx="8" fill="#ffffff" stroke="#12688c" stroke-width="1.8"/>
+  <text x="529" y="58" text-anchor="middle" class="t">Step 3 定步长 αₖ</text>
+  <text x="529" y="76" text-anchor="middle" class="sub">精确 / 非精确搜索</text>
+  <text x="529" y="92" text-anchor="middle" class="sub">(基本牛顿取 α=1)</text>
+
+  <rect x="616" y="34" width="124" height="68" rx="8" fill="#ffffff" stroke="#12688c" stroke-width="1.8"/>
+  <text x="678" y="58" text-anchor="middle" class="t">Step 4 更新</text>
+  <text x="678" y="76" text-anchor="middle" class="sub">x⁽ᵏ⁺¹⁾ = x⁽ᵏ⁾ + αₖd⁽ᵏ⁾</text>
+  <text x="678" y="92" text-anchor="middle" class="sub">k ← k + 1</text>
+
+  <line x1="138" y1="68" x2="155" y2="68" stroke="#12688c" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="286" y1="68" x2="311" y2="68" stroke="#12688c" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="298" y="60" text-anchor="middle" class="sub">否</text>
+  <line x1="222" y1="110" x2="222" y2="129" stroke="#247443" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="234" y="123" class="sub">是</text>
+  <line x1="442" y1="68" x2="465" y2="68" stroke="#12688c" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="590" y1="68" x2="613" y2="68" stroke="#12688c" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 678 102 L 678 150 L 300 150 L 300 94 L 258 94" fill="none" stroke="#12688c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+  <text x="490" y="143" text-anchor="middle" class="sub">返回 Step 1 重新检验终止条件</text>
+</svg>

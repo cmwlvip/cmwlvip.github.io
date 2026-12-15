@@ -142,16 +142,27 @@ svg text { fill: var(--ink); font-family: inherit; }
 .tm-state-map .edge.selected path { stroke: var(--accent); stroke-width: 2.5; }
 .tm-state-map .edge.selected polygon { stroke: var(--accent); fill: var(--accent); }
 .tm-state-map .edge.selected text { fill: var(--accent); font-weight: bold; }
-.tm-tape { padding-top: 2.2rem; }
-.tm-tape .cell { min-width: 2.25rem; min-height: 2.15rem; font-size: 1.12rem; }
+.tm-tape { padding: 2.6rem 0 1.7rem; }
+.tm-tape .cells { padding-inline: .6rem; }
+.tm-tape .cell { position: relative; box-sizing: border-box; width: 2.25rem; height: 2.15rem; font-size: 1.12rem; }
+.tm-tape .cell::after {
+  content: attr(data-index); position: absolute; top: calc(50% + 1.24rem);
+  left: 50%; transform: translateX(-50%); font: .78rem/1.3 system-ui,sans-serif; color: var(--muted);
+}
+.tm-tape .current::after { color: var(--c); font-weight: bold; }
 .tm-tape .tm-mark-x { color: var(--a); background: color-mix(in srgb,var(--a) 13%,var(--panel)); }
 .tm-tape .tm-mark-y { color: var(--b); background: color-mix(in srgb,var(--b) 13%,var(--panel)); }
 .tm-tape .tm-mark-z { color: var(--d); background: color-mix(in srgb,var(--d) 13%,var(--panel)); }
 .tm-tape .current { position: relative; border-color: var(--c); outline: 1px solid var(--c); }
 .tm-tape .current::before {
-  content: attr(data-head) " ↓"; position: absolute; bottom: calc(100% + .3rem); left: 0;
+  content: attr(data-head); position: absolute; bottom: calc(100% + .75rem);
+  left: 50%; transform: translateX(-50%); width: max-content;
   white-space: nowrap; border: 1px solid var(--c); color: var(--c); background: var(--surface);
   border-radius: 4px; padding: .05rem .3rem; font: .75rem/1.4 system-ui,sans-serif;
+}
+.tm-tape .head-pointer {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(100% + .26rem);
+  border: .32rem solid transparent; border-bottom: none; border-top: .5rem solid var(--c);
 }
 .transition-title { margin-top: 0; font-weight: 600; }
 .transition-actions { display: flex; flex-wrap: wrap; gap: .35rem; }
