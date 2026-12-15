@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 280" width="780" height="280" role="img" aria-label="应用数学双主线学习路线图">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#12688c"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#247443"/>
+    </marker>
+    <style>
+      .t { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #192a3a; }
+      .sub { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #4f6170; font-size: 11px; }
+      .hdr { font-weight: 700; font-size: 14px; }
+      .node { font-weight: 600; font-size: 12.5px; }
+    </style>
+  </defs>
+  <rect x="6" y="6" width="768" height="268" rx="12" fill="#f7f9fb" stroke="#bac8d4" stroke-width="1.5"/>
+
+  <!-- Part I: Optimization -->
+  <rect x="22" y="24" width="136" height="96" rx="10" fill="#dceff5" stroke="#12688c" stroke-width="2"/>
+  <text x="90" y="58" text-anchor="middle" class="t hdr" fill="#0d5370">上篇：非线性最优化</text>
+  <text x="90" y="80" text-anchor="middle" class="sub">确定性世界找最优</text>
+  <text x="90" y="98" text-anchor="middle" class="sub">min f(x), s.t. g(x) ≥ 0</text>
+
+  <g>
+    <rect x="184" y="34" width="106" height="76" rx="8" fill="#ffffff" stroke="#12688c" stroke-width="1.5"/>
+    <text x="237" y="62" text-anchor="middle" class="t node">1. 优化基础</text>
+    <text x="237" y="82" text-anchor="middle" class="sub">凸性 · Hesse</text>
+    <text x="237" y="97" text-anchor="middle" class="sub">一/二阶条件</text>
+
+    <rect x="314" y="34" width="106" height="76" rx="8" fill="#ffffff" stroke="#12688c" stroke-width="1.5"/>
+    <text x="367" y="62" text-anchor="middle" class="t node">2. 线搜索</text>
+    <text x="367" y="82" text-anchor="middle" class="sub">0.618 黄金分割</text>
+    <text x="367" y="97" text-anchor="middle" class="sub">Armijo / Wolfe</text>
+
+    <rect x="444" y="34" width="106" height="76" rx="8" fill="#ffffff" stroke="#12688c" stroke-width="1.5"/>
+    <text x="497" y="62" text-anchor="middle" class="t node">3. 迭代算法</text>
+    <text x="497" y="82" text-anchor="middle" class="sub">最速下降 · 牛顿</text>
+    <text x="497" y="97" text-anchor="middle" class="sub">H-共轭方向</text>
+
+    <rect x="574" y="34" width="84" height="76" rx="8" fill="#ffffff" stroke="#12688c" stroke-width="1.5"/>
+    <text x="616" y="62" text-anchor="middle" class="t node">4. 最小二乘</text>
+    <text x="616" y="82" text-anchor="middle" class="sub">正规方程</text>
+    <text x="616" y="97" text-anchor="middle" class="sub">高斯-牛顿</text>
+
+    <rect x="676" y="34" width="84" height="76" rx="8" fill="#fff4e5" stroke="#b36b00" stroke-width="1.8"/>
+    <text x="718" y="62" text-anchor="middle" class="t node">5. 约束优化</text>
+    <text x="718" y="82" text-anchor="middle" class="sub">KKT 条件</text>
+    <text x="718" y="97" text-anchor="middle" class="sub">外罚 / 内点</text>
+  </g>
+
+  <line x1="158" y1="72" x2="181" y2="72" stroke="#12688c" stroke-width="2" marker-end="url(#arr-b)"/>
+  <line x1="290" y1="72" x2="311" y2="72" stroke="#12688c" stroke-width="2" marker-end="url(#arr-b)"/>
+  <line x1="420" y1="72" x2="441" y2="72" stroke="#12688c" stroke-width="2" marker-end="url(#arr-b)"/>
+  <line x1="550" y1="72" x2="571" y2="72" stroke="#12688c" stroke-width="2" marker-end="url(#arr-b)"/>
+  <line x1="658" y1="72" x2="673" y2="72" stroke="#12688c" stroke-width="2" marker-end="url(#arr-b)"/>
+
+  <!-- Divider -->
+  <line x1="24" y1="140" x2="756" y2="140" stroke="#cdd9e2" stroke-dasharray="6 5" stroke-width="1.5"/>
+
+  <!-- Part II: Stochastic -->
+  <rect x="22" y="160" width="136" height="96" rx="10" fill="#e1f3e8" stroke="#247443" stroke-width="2"/>
+  <text x="90" y="194" text-anchor="middle" class="t hdr" fill="#1b5933">下篇：应用随机过程</text>
+  <text x="90" y="216" text-anchor="middle" class="sub">随机世界找规律</text>
+  <text x="90" y="234" text-anchor="middle" class="sub">演化 · 分类 · 稳态</text>
+
+  <g>
+    <rect x="184" y="170" width="128" height="76" rx="8" fill="#ffffff" stroke="#247443" stroke-width="1.5"/>
+    <text x="248" y="198" text-anchor="middle" class="t node">6. 基石分布</text>
+    <text x="248" y="218" text-anchor="middle" class="sub">数字特征 · 泊松分布</text>
+    <text x="248" y="233" text-anchor="middle" class="sub">指数分布无记忆性</text>
+
+    <rect x="336" y="170" width="124" height="76" rx="8" fill="#ffffff" stroke="#247443" stroke-width="1.5"/>
+    <text x="398" y="198" text-anchor="middle" class="t node">7. 泊松过程</text>
+    <text x="398" y="218" text-anchor="middle" class="sub">齐次 · 非齐次积分</text>
+    <text x="398" y="233" text-anchor="middle" class="sub">复合泊松期望方差</text>
+
+    <rect x="484" y="170" width="128" height="76" rx="8" fill="#ffffff" stroke="#247443" stroke-width="1.5"/>
+    <text x="548" y="198" text-anchor="middle" class="t node">8. 离散马尔可夫链</text>
+    <text x="548" y="218" text-anchor="middle" class="sub">Pⁿ · 常返 · 平稳分布</text>
+    <text x="548" y="233" text-anchor="middle" class="sub">赌徒输光 · 网球建模</text>
+
+    <rect x="636" y="170" width="124" height="76" rx="8" fill="#ffffff" stroke="#247443" stroke-width="1.5"/>
+    <text x="698" y="198" text-anchor="middle" class="t node">9. 连续过程与排队</text>
+    <text x="698" y="218" text-anchor="middle" class="sub">Q 矩阵 · 生灭过程</text>
+    <text x="698" y="233" text-anchor="middle" class="sub">Little 公式 · M/M/1</text>
+  </g>
+
+  <line x1="158" y1="208" x2="181" y2="208" stroke="#247443" stroke-width="2" marker-end="url(#arr-g)"/>
+  <line x1="312" y1="208" x2="333" y2="208" stroke="#247443" stroke-width="2" marker-end="url(#arr-g)"/>
+  <line x1="460" y1="208" x2="481" y2="208" stroke="#247443" stroke-width="2" marker-end="url(#arr-g)"/>
+  <line x1="612" y1="208" x2="633" y2="208" stroke="#247443" stroke-width="2" marker-end="url(#arr-g)"/>
+</svg>

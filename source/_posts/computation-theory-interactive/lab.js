@@ -793,13 +793,17 @@ function tape() {
     for(const [index,cell] of cells.entries()){
       const symbol=current.tape[index];
       if(['X','Y','Z'].includes(symbol))cell.classList.add('tm-mark-'+symbol.toLowerCase());
-      if(index===current.head)cell.dataset.head='读写头';
+      cell.dataset.index = index - 1;
+      if(index===current.head) {
+        cell.dataset.head='读写头';
+        cell.append(html('span','',{class:'head-pointer','aria-hidden':'true'}));
+      }
     }
     const read = current.tape[current.head];
     const next = current.done ? html('p','已停机。',{class:'muted'}) :
       tapeRuleCard('下一条规则',current.state,read,ruleFor(current.state,read));
     view.visual.replaceChildren(graphPanel,strip,
-      html('p','状态：'+stateName(current.state)+' · 当前读取：'+current.tape[current.head]+' · 步数：'+current.steps+' · 访问格数：'+current.visited.size),
+      html('p','状态：'+stateName(current.state)+' · 当前格号：'+(current.head-1)+' · 当前读取：'+read+' · 步数：'+current.steps+' · 已访问不同格数：'+current.visited.size),
       current.last?tapeRuleCard('刚执行',current.last.state,current.last.symbol,current.last.rule):html('p','读写头从输入首格开始。',{class:'muted'}),
       next);
     followCell(strip);

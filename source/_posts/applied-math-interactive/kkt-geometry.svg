@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" width="680" height="240" role="img" aria-label="KKT 条件在可行域边界的梯度与法向量平衡示意图">
+  <defs>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#bd3458"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#12688c"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#247443"/>
+    </marker>
+    <style>
+      .t { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #192a3a; font-size: 13px; font-weight: 700; }
+      .sub { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #4f6170; font-size: 11.5px; }
+    </style>
+  </defs>
+  <rect x="4" y="4" width="672" height="232" rx="10" fill="#f7f9fb" stroke="#bac8d4" stroke-width="1.5"/>
+
+  <!-- Feasible region -->
+  <path d="M 70 42 Q 210 56 300 130 Q 200 198 70 198 Z" fill="#dceff5" fill-opacity="0.7" stroke="#12688c" stroke-width="2"/>
+  <text x="148" y="132" text-anchor="middle" class="t" fill="#0d5370">可行域 g(x) ≥ 0</text>
+  <text x="220" y="68" class="sub">边界 g₁(x) = 0</text>
+  <text x="218" y="188" class="sub">边界 g₂(x) = 0</text>
+
+  <!-- Objective contours -->
+  <ellipse cx="378" cy="130" rx="78" ry="44" fill="none" stroke="#bd3458" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <ellipse cx="378" cy="130" rx="115" ry="68" fill="none" stroke="#bd3458" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="378" y="134" text-anchor="middle" class="sub" fill="#bd3458">无约束极小点</text>
+
+  <!-- Optimal point x* -->
+  <circle cx="300" cy="130" r="6" fill="#865800"/>
+  <text x="314" y="114" class="t" fill="#865800">x*</text>
+
+  <!-- Gradient vectors at x* -->
+  <line x1="300" y1="130" x2="215" y2="130" stroke="#bd3458" stroke-width="2.6" marker-end="url(#arr-r)"/>
+  <text x="246" y="122" text-anchor="middle" class="sub" fill="#bd3458">∇f(x*)</text>
+
+  <line x1="300" y1="130" x2="246" y2="86" stroke="#247443" stroke-width="2.2" marker-end="url(#arr-g)"/>
+  <text x="284" y="92" class="sub" fill="#247443">∇g₁(x*)</text>
+
+  <line x1="300" y1="130" x2="246" y2="174" stroke="#12688c" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <text x="284" y="176" class="sub" fill="#12688c">∇g₂(x*)</text>
+
+  <!-- Explanation box -->
+  <rect x="466" y="28" width="192" height="184" rx="8" fill="#ffffff" stroke="#cdd9e2"/>
+  <text x="562" y="54" text-anchor="middle" class="t">KKT 平衡直觉</text>
+  <text x="480" y="82" class="sub">1. ∇f(x*) 必须落在有效约束</text>
+  <text x="494" y="98" class="sub">内法向量的非负锥内：</text>
+  <text x="494" y="118" class="t" fill="#bd3458">∇f = λ₁∇g₁ + λ₂∇g₂</text>
+  <text x="480" y="144" class="sub">2. 乘子非负：λ₁, λ₂ ≥ 0</text>
+  <text x="480" y="166" class="sub">3. 互补松弛：λⱼ gⱼ(x*) = 0</text>
+  <text x="494" y="186" class="sub">（未碰到的约束 λⱼ = 0）</text>
+</svg>

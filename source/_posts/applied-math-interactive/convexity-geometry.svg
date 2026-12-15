@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="严格凸、非严格凸与非凸鞍面的几何直觉对比">
+  <style>
+    .t { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #192a3a; font-size: 13px; font-weight: 700; }
+    .sub { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #4f6170; font-size: 11.5px; }
+  </style>
+  <rect x="4" y="4" width="752" height="212" rx="10" fill="#f7f9fb" stroke="#bac8d4" stroke-width="1.5"/>
+
+  <!-- Panel 1: Strictly Convex -->
+  <rect x="18" y="18" width="228" height="184" rx="8" fill="#ffffff" stroke="#cdd9e2"/>
+  <text x="132" y="40" text-anchor="middle" class="t" fill="#12688c">严格凸（Hesse 正定）</text>
+  <path d="M 48 64 Q 132 190 216 64" fill="none" stroke="#12688c" stroke-width="3"/>
+  <line x1="64" y1="86" x2="196" y2="92" stroke="#bd3458" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <circle cx="64" cy="86" r="4" fill="#bd3458"/>
+  <circle cx="196" cy="92" r="4" fill="#bd3458"/>
+  <circle cx="132" cy="127" r="4.5" fill="#247443"/>
+  <text x="132" y="154" text-anchor="middle" class="sub">唯一全局极小点 x*</text>
+  <text x="132" y="176" text-anchor="middle" class="sub">弦严格位于曲线上方</text>
+  <text x="132" y="192" text-anchor="middle" class="sub">例：f = x₁² + 2x₂²（D₁&gt;0, D₂&gt;0）</text>
+
+  <!-- Panel 2: Convex (Flat Valley) -->
+  <rect x="266" y="18" width="228" height="184" rx="8" fill="#ffffff" stroke="#cdd9e2"/>
+  <text x="380" y="40" text-anchor="middle" class="t" fill="#247443">凸但非严格凸（半正定）</text>
+  <path d="M 294 64 L 336 124 L 424 124 L 466 64" fill="none" stroke="#247443" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="344" y1="124" x2="416" y2="124" stroke="#bd3458" stroke-width="3.2" stroke-dasharray="4 3"/>
+  <text x="380" y="154" text-anchor="middle" class="sub">沿某方向退化为直线（det G = 0）</text>
+  <text x="380" y="176" text-anchor="middle" class="sub">极小点可能不唯一或无界</text>
+  <text x="380" y="192" text-anchor="middle" class="sub">例：f = (x₁ - x₂)² + 2x₁ + 3x₂</text>
+
+  <!-- Panel 3: Indefinite / Saddle -->
+  <rect x="514" y="18" width="228" height="184" rx="8" fill="#ffffff" stroke="#cdd9e2"/>
+  <text x="628" y="40" text-anchor="middle" class="t" fill="#bd3458">非凸非凹（Hesse 不定）</text>
+  <path d="M 544 134 Q 628 48 712 134" fill="none" stroke="#bd3458" stroke-width="2.6" stroke-dasharray="5 3"/>
+  <path d="M 544 64 Q 628 152 712 64" fill="none" stroke="#12688c" stroke-width="2.6"/>
+  <circle cx="628" cy="100" r="5" fill="#865800"/>
+  <text x="628" y="154" text-anchor="middle" class="sub">一方向上弯、一方向下弯（鞍点）</text>
+  <text x="628" y="176" text-anchor="middle" class="sub">特征值一正一负（D₂ &lt; 0）</text>
+  <text x="628" y="192" text-anchor="middle" class="sub">例：f = 3x₁² - 6x₁x₂ + x₂²</text>
+</svg>
