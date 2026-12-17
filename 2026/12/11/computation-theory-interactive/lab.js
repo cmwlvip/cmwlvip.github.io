@@ -94,15 +94,16 @@ function timeline(view, start, step, render, seekable = false) {
   const reset = button('重置', initialize);
   view.controls.append(previous, next, play, reset);
   const slider = seekable ? html('input','',{type:'range',min:'0',max:'0',value:'0'}) : null;
+  const position = seekable ? html('span') : null;
   const run = seekable ? button('运行至停机', () => {
     pause();
-    while (!history.at(-1).done && history.length<5001) history.push(step(history.at(-1)));
     cursor = history.length-1;
     draw();
-    if (!history[cursor].done) view.status.textContent = '已执行 5000 步，暂未停机。';
   }) : null;
   if(slider){
-    view.controls.append(run,label('已执行的步骤',slider));
+    const progressLabel = label('运行进度',slider);
+    progressLabel.append(position);
+    view.controls.append(run,progressLabel);
     slider.addEventListener('input',() => {
       pause();
       cursor = Number(slider.value);
@@ -118,22 +119,25 @@ function timeline(view, start, step, render, seekable = false) {
   function draw() {
     const current = history[cursor];
     previous.disabled = !current || cursor === 0;
-    next.disabled = play.disabled = !current || Boolean(current.done);
+    next.disabled = play.disabled = !current || Boolean(current.done) || (seekable && cursor === history.length-1);
     play.textContent = timer ? '暂停' : '自动播放';
     if(slider){
-      slider.max = String(Math.max(0,history.length-1));
+      slider.max = String(Math.max(1,history.length-1));
+      position.textContent = !current ? ' —' : history.at(-1).done
+        ? ' '+cursor+' / '+(history.length-1)+' 步' : ' 第 '+cursor+' 步（预览上限 5000 步）';
       slider.value = String(cursor);
       slider.disabled = history.length<2;
       run.disabled = next.disabled;
     }
     if (current) render(current);
+    if (seekable && current && !current.done && next.disabled) view.status.textContent = '已执行 5000 步，暂未停机。';
   }
 
   function advance() {
     if (!history[cursor] || history[cursor].done) return;
     if (cursor === history.length - 1) history.push(step(history[cursor]));
     cursor++;
-    if (history[cursor].done) pause();
+    if (history[cursor].done || (seekable && cursor === history.length-1)) pause();
     draw();
   }
 
@@ -141,6 +145,10 @@ function timeline(view, start, step, render, seekable = false) {
     pause();
     const initial = start();
     history = initial ? [initial] : [];
+    // Precompute the bounded tape trace so seeking uses the entire run from step zero.
+    if (seekable && initial) {
+      while (!history.at(-1).done && history.length < 5001) history.push(step(history.at(-1)));
+    }
     cursor = 0;
     if (!initial) view.visual.replaceChildren();
     draw();
