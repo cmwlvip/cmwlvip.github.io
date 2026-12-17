@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="366" viewBox="0 0 680 366" role="img" aria-labelledby="title desc">
+  <title id="title">从商店客流看三种泊松过程</title>
+  <desc id="desc">上方是每小时平均到达六人的齐次模型。左支改变到达率，右支累加每位顾客的消费金额。</desc>
+  <style>
+    text { font: 17px "Microsoft YaHei",sans-serif; text-anchor:middle; fill:#203649 }
+    .head { font-size:21px; font-weight:700 }
+    .left { fill:#075e80 }
+    .right { fill:#126049 }
+    .caption { font-size:16px }
+  </style>
+  <rect width="680" height="366" rx="14" fill="#f7f9fb"/>
+  <rect x="157" y="14" width="366" height="82" rx="12" fill="#213d56"/>
+  <text class="head" x="340" y="47" style="fill:white">齐次泊松过程</text>
+  <text x="340" y="77" style="fill:#deefff">到达率恒定，平均每小时到达 6 人</text>
+  <path d="M340 96V113H174V159 M340 113H506V159" fill="none" stroke="#587184" stroke-width="2"/>
+  <path d="M167 158h14l-7 10z M499 158h14l-7 10z" fill="#587184"/>
+  <rect x="66" y="121" width="216" height="31" rx="15" fill="#d9eef7"/>
+  <rect x="398" y="121" width="216" height="31" rx="15" fill="#d9f1e7"/>
+  <text x="174" y="143" class="left">到达率随时间变化</text>
+  <text x="506" y="143" class="right">每次到达附带消费金额</text>
+  <rect x="16" y="170" width="316" height="180" rx="12" fill="#fff" stroke="#95c7db"/>
+  <rect x="348" y="170" width="316" height="180" rx="12" fill="#fff" stroke="#94cbb8"/>
+  <text x="174" y="202" class="head left">非齐次泊松过程</text>
+  <text x="506" y="202" class="head right">复合泊松过程</text>
+  <text x="174" y="231">这 6 小时平均来多少人？</text>
+  <text x="506" y="231">这 4 位顾客共消费多少元？</text>
+  <g fill="#d9eef7"><path d="M65 303v-15h72v-15h74v-15h72v45Z"/></g>
+  <path d="M65 288h72v-15h74v-15h72" stroke="#167a9f" stroke-width="2.5" fill="none"/>
+  <g class="caption"><text x="101" y="282">6</text><text x="174" y="267">12</text><text x="247" y="252">18</text></g>
+  <g fill="#d9f1e7">
+    <rect x="390" y="260" width="43" height="39" rx="7"/><rect x="453" y="260" width="43" height="39" rx="7"/>
+    <rect x="516" y="260" width="43" height="39" rx="7"/><rect x="579" y="260" width="43" height="39" rx="7"/>
+  </g>
+  <text x="411" y="286">20</text><text x="474" y="286">35</text><text x="537" y="286">15</text><text x="600" y="286">30</text>
+  <text x="443" y="286">+</text><text x="506" y="286">+</text><text x="569" y="286">+</text>
+  <text x="174" y="333" class="left">（6 + 12 + 18）× 2 = 72 人</text>
+  <text x="506" y="333" class="right">合计 100 元</text>
+</svg>

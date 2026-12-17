@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="344" viewBox="0 0 680 344" role="img" aria-labelledby="title desc">
+  <title id="title">商店客流的分段到达率</title>
+  <desc id="desc">早上八点起，每两小时的到达率依次为每小时六人、十二人和十八人，三个矩形的面积之和为七十二人。</desc>
+  <style>
+    text { font: 16px "Microsoft YaHei", sans-serif; fill:#354e63; text-anchor:middle }
+    .count { font-size:19px; font-weight:700; fill:#16384b }
+    .time { font-size:14px; fill:#53687a }
+  </style>
+  <rect x="1" y="1" width="678" height="342" rx="12" fill="#f7f9fb" stroke="#bac8d4"/>
+  <text x="104" y="30">到达率 λ(t)（人/小时）</text>
+  <path d="M72 56H444 M72 128H258" fill="none" stroke="#a8bac6" stroke-dasharray="5 5"/>
+  <rect x="72" y="200" width="186" height="72" fill="#cde6fa"/>
+  <rect x="258" y="128" width="186" height="144" fill="#c2e9db"/>
+  <rect x="444" y="56" width="186" height="216" fill="#fce2ae"/>
+  <path d="M258 128V272 M444 56V272 M630 56V272" stroke="#708795" stroke-dasharray="4 4"/>
+  <path d="M72 43V272H648" fill="none" stroke="#53687a" stroke-width="2"/>
+  <path d="M72 200H258 M258 128H444 M444 56H630" stroke="#145779" stroke-width="3"/>
+  <g fill="#145779" stroke="#145779" stroke-width="2">
+    <circle cx="72" cy="200" r="4"/><circle cx="258" cy="128" r="4"/>
+    <circle cx="444" cy="56" r="4"/><circle cx="630" cy="56" r="4"/>
+    <circle cx="258" cy="200" r="4" fill="white"/><circle cx="444" cy="128" r="4" fill="white"/>
+  </g>
+  <text x="49" y="62">18</text><text x="49" y="134">12</text><text x="49" y="206">6</text><text x="49" y="278">0</text>
+  <text class="count" x="165" y="243">6 × 2 = 12 人</text>
+  <text class="count" x="351" y="207">12 × 2 = 24 人</text>
+  <text class="count" x="537" y="171">18 × 2 = 36 人</text>
+  <text x="72" y="297">8:00</text><text x="258" y="297">10:00</text>
+  <text x="444" y="297">12:00</text><text x="630" y="297">14:00</text>
+  <text class="time" x="72" y="320">t = 0</text><text class="time" x="258" y="320">t = 2</text>
+  <text class="time" x="444" y="320">t = 4</text><text class="time" x="630" y="320">t = 6</text>
+</svg>

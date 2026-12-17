@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 235" width="780" height="235" role="img" aria-label="GAN零和博弈架构与WGAN改进演进图">
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#12688c"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#bd3458"/>
+    </marker>
+    <style>
+      .t { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #192a3a; }
+      .sub { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #4f6170; font-size: 11px; }
+      .hdr { font-weight: 700; font-size: 13px; }
+      .b { font-weight: 600; font-size: 12px; }
+    </style>
+  </defs>
+  <rect x="6" y="6" width="768" height="223" rx="12" fill="#f7f9fb" stroke="#bac8d4" stroke-width="1.5"/>
+
+  <!-- Left: GAN loop -->
+  <text x="230" y="28" text-anchor="middle" class="t hdr">GAN 零和博弈：造假者 G vs 鉴宝师 D</text>
+
+  <rect x="24" y="62" width="76" height="44" rx="8" fill="#ffffff" stroke="#bac8d4" stroke-width="1.4"/>
+  <text x="62" y="81" text-anchor="middle" class="t b">随机噪声</text>
+  <text x="62" y="98" text-anchor="middle" class="sub">z ~ N(0, I)</text>
+
+  <rect x="130" y="56" width="102" height="56" rx="9" fill="#dceff5" stroke="#12688c" stroke-width="1.8"/>
+  <text x="181" y="80" text-anchor="middle" class="t hdr" fill="#0d5370">生成器 G</text>
+  <text x="181" y="99" text-anchor="middle" class="sub">生成假样本 G(z)</text>
+
+  <rect x="130" y="146" width="102" height="44" rx="8" fill="#e1f3e8" stroke="#247443" stroke-width="1.5"/>
+  <text x="181" y="165" text-anchor="middle" class="t b" fill="#1b5933">真实数据</text>
+  <text x="181" y="182" text-anchor="middle" class="sub">x ~ p_data</text>
+
+  <rect x="278" y="92" width="110" height="68" rx="9" fill="#fff4e5" stroke="#b36b00" stroke-width="1.8"/>
+  <text x="333" y="119" text-anchor="middle" class="t hdr" fill="#8a5200">判别器 D</text>
+  <text x="333" y="139" text-anchor="middle" class="sub">输出真假概率</text>
+  <text x="333" y="154" text-anchor="middle" class="sub">D(x)→1, D(G)→0</text>
+
+  <line x1="100" y1="84" x2="127" y2="84" stroke="#12688c" stroke-width="1.8" marker-end="url(#ag)"/>
+  <line x1="232" y1="84" x2="275" y2="112" stroke="#12688c" stroke-width="1.8" marker-end="url(#ag)"/>
+  <line x1="232" y1="168" x2="275" y2="140" stroke="#12688c" stroke-width="1.8" marker-end="url(#ag)"/>
+  <!-- Gradient feedback -->
+  <path d="M 333 160 L 333 206 L 181 206 L 181 116" fill="none" stroke="#bd3458" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+  <text x="260" y="200" text-anchor="middle" class="sub" fill="#bd3458">对抗梯度回传（JS散度无重叠时易消失）</text>
+
+  <!-- Divider -->
+  <line x1="418" y1="22" x2="418" y2="212" stroke="#cdd9e2" stroke-dasharray="5 4" stroke-width="1.5"/>
+
+  <!-- Right: Evolution -->
+  <text x="594" y="28" text-anchor="middle" class="t hdr">经典改进路线：专治训练崩溃与模式崩塌</text>
+
+  <rect x="442" y="46" width="312" height="36" rx="7" fill="#ffffff" stroke="#12688c" stroke-width="1.3"/>
+  <text x="454" y="69" class="t b" fill="#12688c">DCGAN</text>
+  <text x="518" y="69" class="sub">去池化/去FC · 双端BN · G用ReLU / D用LeakyReLU</text>
+
+  <rect x="442" y="92" width="312" height="36" rx="7" fill="#ffffff" stroke="#247443" stroke-width="1.3"/>
+  <text x="454" y="115" class="t b" fill="#247443">WGAN</text>
+  <text x="518" y="115" class="sub">推土机距离替JS · 去Sigmoid与log · Loss可指示收敛</text>
+
+  <rect x="442" y="138" width="312" height="36" rx="7" fill="#ffffff" stroke="#7444a2" stroke-width="1.3"/>
+  <text x="454" y="161" class="t b" fill="#7444a2">WGAN-GP</text>
+  <text x="526" y="161" class="sub">梯度惩罚替权重裁剪 · 禁BN改用LN · 训练极稳</text>
+
+  <rect x="442" y="184" width="312" height="34" rx="7" fill="#ffffff" stroke="#b36b00" stroke-width="1.3"/>
+  <text x="454" y="206" class="t b" fill="#b36b00">图像翻译</text>
+  <text x="518" y="206" class="sub">pix2pix(配对) → CycleGAN(无配对) → StarGAN(多域)</text>
+</svg>

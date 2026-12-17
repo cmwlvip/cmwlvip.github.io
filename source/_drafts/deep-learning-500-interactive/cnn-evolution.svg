@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 230" width="800" height="230" role="img" aria-label="经典CNN网络架构演进时间线">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#12688c"/>
+    </marker>
+    <style>
+      .t { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #192a3a; }
+      .sub { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #4f6170; font-size: 10.5px; }
+      .yr { font-weight: 700; font-size: 11px; fill: #ffffff; }
+      .hdr { font-weight: 700; font-size: 12.5px; }
+    </style>
+  </defs>
+  <rect x="6" y="6" width="788" height="218" rx="12" fill="#f7f9fb" stroke="#bac8d4" stroke-width="1.5"/>
+  <text x="400" y="28" text-anchor="middle" class="t hdr" font-size="14">经典 CNN 演进脉络：从「手写识别雏形」到「更深、更宽、更省参」</text>
+
+  <!-- Timeline backbone -->
+  <line x1="40" y1="62" x2="760" y2="62" stroke="#12688c" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- 6 nodes -->
+  <!-- 1. LeNet-5 -->
+  <g transform="translate(22,48)">
+    <rect x="24" y="2" width="60" height="22" rx="11" fill="#4f6170"/>
+    <text x="54" y="17" text-anchor="middle" class="yr">1998</text>
+    <rect x="0" y="34" width="108" height="128" rx="8" fill="#ffffff" stroke="#bac8d4" stroke-width="1.4"/>
+    <text x="54" y="55" text-anchor="middle" class="t hdr">LeNet-5</text>
+    <text x="54" y="74" text-anchor="middle" class="sub">7层 · 32×32</text>
+    <text x="54" y="96" text-anchor="middle" class="sub">确立卷积+池化</text>
+    <text x="54" y="114" text-anchor="middle" class="sub">现代 CNN 范式</text>
+    <text x="54" y="144" text-anchor="middle" class="sub" fill="#12688c">手写数字识别</text>
+  </g>
+
+  <!-- 2. AlexNet -->
+  <g transform="translate(150,48)">
+    <rect x="24" y="2" width="60" height="22" rx="11" fill="#12688c"/>
+    <text x="54" y="17" text-anchor="middle" class="yr">2012</text>
+    <rect x="0" y="34" width="108" height="128" rx="8" fill="#dceff5" stroke="#12688c" stroke-width="1.6"/>
+    <text x="54" y="55" text-anchor="middle" class="t hdr" fill="#0d5370">AlexNet</text>
+    <text x="54" y="74" text-anchor="middle" class="sub">8层 · Top5 15.3%</text>
+    <text x="54" y="96" text-anchor="middle" class="sub">ReLU + Dropout</text>
+    <text x="54" y="114" text-anchor="middle" class="sub">重叠池化 + 双GPU</text>
+    <text x="54" y="144" text-anchor="middle" class="sub" fill="#0d5370">引爆深度学习</text>
+  </g>
+
+  <!-- 3. ZFNet -->
+  <g transform="translate(278,48)">
+    <rect x="24" y="2" width="60" height="22" rx="11" fill="#247443"/>
+    <text x="54" y="17" text-anchor="middle" class="yr">2013</text>
+    <rect x="0" y="34" width="108" height="128" rx="8" fill="#ffffff" stroke="#247443" stroke-width="1.4"/>
+    <text x="54" y="55" text-anchor="middle" class="t hdr">ZFNet</text>
+    <text x="54" y="74" text-anchor="middle" class="sub">首层 7×7 / s=2</text>
+    <text x="54" y="96" text-anchor="middle" class="sub">反卷积可视化</text>
+    <text x="54" y="114" text-anchor="middle" class="sub">保留中频特征</text>
+    <text x="54" y="144" text-anchor="middle" class="sub" fill="#247443">打开黑盒调参</text>
+  </g>
+
+  <!-- 4. NIN -->
+  <g transform="translate(406,48)">
+    <rect x="24" y="2" width="60" height="22" rx="11" fill="#7444a2"/>
+    <text x="54" y="17" text-anchor="middle" class="yr">2013</text>
+    <rect x="0" y="34" width="108" height="128" rx="8" fill="#ffffff" stroke="#7444a2" stroke-width="1.4"/>
+    <text x="54" y="55" text-anchor="middle" class="t hdr">NIN</text>
+    <text x="54" y="74" text-anchor="middle" class="sub">MLPConv + GAP</text>
+    <text x="54" y="96" text-anchor="middle" class="sub">1×1 卷积雏形</text>
+    <text x="54" y="114" text-anchor="middle" class="sub">全局池化替 FC</text>
+    <text x="54" y="144" text-anchor="middle" class="sub" fill="#7444a2">大幅削减参数</text>
+  </g>
+
+  <!-- 5. VGGNet -->
+  <g transform="translate(534,48)">
+    <rect x="24" y="2" width="60" height="22" rx="11" fill="#b36b00"/>
+    <text x="54" y="17" text-anchor="middle" class="yr">2014</text>
+    <rect x="0" y="34" width="108" height="128" rx="8" fill="#fff4e5" stroke="#b36b00" stroke-width="1.6"/>
+    <text x="54" y="55" text-anchor="middle" class="t hdr" fill="#8a5200">VGGNet</text>
+    <text x="54" y="74" text-anchor="middle" class="sub">16–19层 · 规整</text>
+    <text x="54" y="96" text-anchor="middle" class="sub">全用 3×3 串联</text>
+    <text x="54" y="114" text-anchor="middle" class="sub">同感受野更省参</text>
+    <text x="54" y="144" text-anchor="middle" class="sub" fill="#8a5200">更深 + 更强非线性</text>
+  </g>
+
+  <!-- 6. GoogLeNet -->
+  <g transform="translate(662,48)">
+    <rect x="24" y="2" width="60" height="22" rx="11" fill="#bd3458"/>
+    <text x="54" y="17" text-anchor="middle" class="yr">2014</text>
+    <rect x="0" y="34" width="114" height="128" rx="8" fill="#ffffff" stroke="#bd3458" stroke-width="1.6"/>
+    <text x="57" y="55" text-anchor="middle" class="t hdr" fill="#9c2343">GoogLeNet</text>
+    <text x="57" y="74" text-anchor="middle" class="sub">22层 · Top5 6.65%</text>
+    <text x="57" y="96" text-anchor="middle" class="sub">Inception 多尺度</text>
+    <text x="57" y="114" text-anchor="middle" class="sub">1×1 降维 + 拆核</text>
+    <text x="57" y="144" text-anchor="middle" class="sub" fill="#9c2343">拓宽网络高效融合</text>
+  </g>
+</svg>

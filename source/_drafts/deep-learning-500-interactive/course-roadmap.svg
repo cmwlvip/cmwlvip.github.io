@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="深度学习500问四篇十章学习路线图">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#12688c"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#247443"/>
+    </marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#7444a2"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#b36b00"/>
+    </marker>
+    <style>
+      .t { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #192a3a; }
+      .sub { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #4f6170; font-size: 11px; }
+      .hdr { font-weight: 700; font-size: 13.5px; }
+      .node { font-weight: 600; font-size: 12.5px; }
+    </style>
+  </defs>
+  <rect x="6" y="6" width="808" height="338" rx="12" fill="#f7f9fb" stroke="#bac8d4" stroke-width="1.5"/>
+
+  <!-- Row 1: Foundation + Core -->
+  <rect x="20" y="22" width="134" height="66" rx="9" fill="#dceff5" stroke="#12688c" stroke-width="1.8"/>
+  <text x="87" y="48" text-anchor="middle" class="t hdr" fill="#0d5370">第一篇 · 地基篇</text>
+  <text x="87" y="69" text-anchor="middle" class="sub">为什么机器能学习？</text>
+
+  <rect x="178" y="22" width="290" height="66" rx="8" fill="#ffffff" stroke="#12688c" stroke-width="1.5"/>
+  <text x="323" y="47" text-anchor="middle" class="t node">1. 数学基础（Ch.1）</text>
+  <text x="323" y="68" text-anchor="middle" class="sub">张量 · 范数 · 正定 · SVD · 概率分布 · 条件独立</text>
+
+  <rect x="494" y="22" width="302" height="66" rx="8" fill="#ffffff" stroke="#12688c" stroke-width="1.5"/>
+  <text x="645" y="47" text-anchor="middle" class="t node">2. 机器学习基础（Ch.2）★ 互动实验</text>
+  <text x="645" y="68" text-anchor="middle" class="sub">交叉熵 · 偏差方差 · ROC/AUC · LR/SVM · PCA/LDA · GBDT</text>
+
+  <line x1="154" y1="55" x2="175" y2="55" stroke="#12688c" stroke-width="1.8" marker-end="url(#arr-b)"/>
+  <line x1="468" y1="55" x2="491" y2="55" stroke="#12688c" stroke-width="1.8" marker-end="url(#arr-b)"/>
+
+  <!-- Row 2: Core -->
+  <rect x="20" y="104" width="134" height="66" rx="9" fill="#e1f3e8" stroke="#247443" stroke-width="1.8"/>
+  <text x="87" y="130" text-anchor="middle" class="t hdr" fill="#1b5933">第二篇 · 核心篇</text>
+  <text x="87" y="151" text-anchor="middle" class="sub">深度网络怎么转？</text>
+
+  <rect x="178" y="104" width="290" height="66" rx="8" fill="#ffffff" stroke="#247443" stroke-width="1.5"/>
+  <text x="323" y="129" text-anchor="middle" class="t node">3. 深度学习基础（Ch.3）★ 互动实验</text>
+  <text x="323" y="150" text-anchor="middle" class="sub">BP 传播 · 激活函数 · 初始化 · BN/GN · Dropout</text>
+
+  <rect x="494" y="104" width="302" height="66" rx="8" fill="#ffffff" stroke="#247443" stroke-width="1.5"/>
+  <text x="645" y="129" text-anchor="middle" class="t node">4. 经典网络演进（Ch.4）</text>
+  <text x="645" y="150" text-anchor="middle" class="sub">LeNet-5 → AlexNet → ZFNet → NIN → VGG → GoogLeNet</text>
+
+  <line x1="154" y1="137" x2="175" y2="137" stroke="#247443" stroke-width="1.8" marker-end="url(#arr-g)"/>
+  <line x1="468" y1="137" x2="491" y2="137" stroke="#247443" stroke-width="1.8" marker-end="url(#arr-g)"/>
+
+  <!-- Row 3: Architectures -->
+  <rect x="20" y="186" width="134" height="66" rx="9" fill="#efe6f8" stroke="#7444a2" stroke-width="1.8"/>
+  <text x="87" y="212" text-anchor="middle" class="t hdr" fill="#552f7a">第三篇 · 架构篇</text>
+  <text x="87" y="233" text-anchor="middle" class="sub">空间 · 序列 · 生成</text>
+
+  <rect x="178" y="186" width="192" height="66" rx="8" fill="#ffffff" stroke="#7444a2" stroke-width="1.5"/>
+  <text x="274" y="211" text-anchor="middle" class="t node">5. 卷积网络 CNN ★</text>
+  <text x="274" y="232" text-anchor="middle" class="sub">1×1 · 深度可分离 · 感受野</text>
+
+  <rect x="392" y="186" width="192" height="66" rx="8" fill="#ffffff" stroke="#7444a2" stroke-width="1.5"/>
+  <text x="488" y="211" text-anchor="middle" class="t node">6. 循环网络 RNN</text>
+  <text x="488" y="232" text-anchor="middle" class="sub">BPTT · LSTM · GRU · Attention</text>
+
+  <rect x="606" y="186" width="190" height="66" rx="8" fill="#ffffff" stroke="#7444a2" stroke-width="1.5"/>
+  <text x="701" y="211" text-anchor="middle" class="t node">7. 生成对抗 GAN</text>
+  <text x="701" y="232" text-anchor="middle" class="sub">博弈 · WGAN · FID · CycleGAN</text>
+
+  <line x1="154" y1="219" x2="175" y2="219" stroke="#7444a2" stroke-width="1.8" marker-end="url(#arr-p)"/>
+  <line x1="370" y1="219" x2="389" y2="219" stroke="#7444a2" stroke-width="1.8" marker-end="url(#arr-p)"/>
+  <line x1="584" y1="219" x2="603" y2="219" stroke="#7444a2" stroke-width="1.8" marker-end="url(#arr-p)"/>
+
+  <!-- Row 4: Practice -->
+  <rect x="20" y="268" width="134" height="62" rx="9" fill="#fff4e5" stroke="#b36b00" stroke-width="1.8"/>
+  <text x="87" y="293" text-anchor="middle" class="t hdr" fill="#8a5200">第四篇 · 实战篇</text>
+  <text x="87" y="313" text-anchor="middle" class="sub">迁移 · 诊断 · 调参</text>
+
+  <rect x="178" y="268" width="192" height="62" rx="8" fill="#ffffff" stroke="#b36b00" stroke-width="1.5"/>
+  <text x="274" y="292" text-anchor="middle" class="t node">8. 迁移学习（Ch.11）</text>
+  <text x="274" y="312" text-anchor="middle" class="sub">分布对齐 · DANN · 微调四象限</text>
+
+  <rect x="392" y="268" width="192" height="62" rx="8" fill="#ffffff" stroke="#b36b00" stroke-width="1.5"/>
+  <text x="488" y="292" text-anchor="middle" class="t node">9. 优化与诊断（Ch.13）</text>
+  <text x="488" y="312" text-anchor="middle" class="sub">梯度病理 · 损失全景 · 数据不匹配</text>
+
+  <rect x="606" y="268" width="190" height="62" rx="8" fill="#ffffff" stroke="#b36b00" stroke-width="1.5"/>
+  <text x="701" y="292" text-anchor="middle" class="t node">10. 超参调优（Ch.14）★</text>
+  <text x="701" y="312" text-anchor="middle" class="sub">学习率调度 · 大/小Batch · NAS</text>
+
+  <line x1="154" y1="299" x2="175" y2="299" stroke="#b36b00" stroke-width="1.8" marker-end="url(#arr-o)"/>
+  <line x1="370" y1="299" x2="389" y2="299" stroke="#b36b00" stroke-width="1.8" marker-end="url(#arr-o)"/>
+  <line x1="584" y1="299" x2="603" y2="299" stroke="#b36b00" stroke-width="1.8" marker-end="url(#arr-o)"/>
+</svg>

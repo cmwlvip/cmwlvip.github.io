@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" width="780" height="250" role="img" aria-label="BN LN IN GN 归一化维度四象限对比图">
+  <defs>
+    <style>
+      .t { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #192a3a; }
+      .sub { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #4f6170; font-size: 11px; }
+      .hdr { font-weight: 700; font-size: 13px; }
+      .ax { font-weight: 600; font-size: 10.5px; fill: #4f6170; }
+    </style>
+  </defs>
+  <rect x="6" y="6" width="768" height="238" rx="12" fill="#f7f9fb" stroke="#bac8d4" stroke-width="1.5"/>
+  <text x="390" y="29" text-anchor="middle" class="t hdr">四类主流归一化对比：在张量 [N(批), C(通道), H×W(空间)] 上沿哪几个轴求均值与方差？</text>
+
+  <!-- Helper: 4 cards, each shows a 4(N) x 6(C) grid representing N rows and C cols (each cell is HxW) -->
+  <!-- Card 1: BN -->
+  <g transform="translate(22,46)">
+    <rect width="174" height="184" rx="8" fill="#ffffff" stroke="#12688c" stroke-width="1.6"/>
+    <text x="87" y="22" text-anchor="middle" class="t hdr" fill="#12688c">Batch Norm (BN)</text>
+    <text x="87" y="38" text-anchor="middle" class="sub">沿 N 和 H×W 归一化</text>
+    <!-- Grid: 4 rows (N) x 6 cols (C) -->
+    <g transform="translate(33,54)">
+      <text x="-8" y="42" text-anchor="middle" class="ax">N</text>
+      <text x="54" y="-5" text-anchor="middle" class="ax">C (通道)</text>
+      <!-- Highlight col 1 & 2? Highlight col 2 (index 1) across all N -->
+      <rect x="0" y="0" width="108" height="72" fill="#f2f6f9" stroke="#bac8d4" stroke-width="1"/>
+      <rect x="18" y="0" width="18" height="72" fill="#12688c" opacity="0.78"/>
+      <!-- Grid lines -->
+      <path d="M18 0V72 M36 0V72 M54 0V72 M72 0V72 M90 0V72 M0 18H108 M0 36H108 M0 54H108" stroke="#bac8d4" stroke-width="1"/>
+    </g>
+    <text x="87" y="148" text-anchor="middle" class="sub">CV 标配，但依赖大 Batch</text>
+    <text x="87" y="166" text-anchor="middle" class="sub" fill="#bd3458">小 Batch / RNN 效果差</text>
+  </g>
+
+  <!-- Card 2: LN -->
+  <g transform="translate(210,46)">
+    <rect width="174" height="184" rx="8" fill="#ffffff" stroke="#247443" stroke-width="1.6"/>
+    <text x="87" y="22" text-anchor="middle" class="t hdr" fill="#247443">Layer Norm (LN)</text>
+    <text x="87" y="38" text-anchor="middle" class="sub">沿 C 和 H×W 归一化</text>
+    <g transform="translate(33,54)">
+      <text x="-8" y="42" text-anchor="middle" class="ax">N</text>
+      <text x="54" y="-5" text-anchor="middle" class="ax">C (通道)</text>
+      <rect x="0" y="0" width="108" height="72" fill="#f2f6f9" stroke="#bac8d4" stroke-width="1"/>
+      <rect x="0" y="18" width="108" height="18" fill="#247443" opacity="0.78"/>
+      <path d="M18 0V72 M36 0V72 M54 0V72 M72 0V72 M90 0V72 M0 18H108 M0 36H108 M0 54H108" stroke="#bac8d4" stroke-width="1"/>
+    </g>
+    <text x="87" y="148" text-anchor="middle" class="sub">单样本独立，不依赖 Batch</text>
+    <text x="87" y="166" text-anchor="middle" class="sub" fill="#247443">RNN / Transformer 标配</text>
+  </g>
+
+  <!-- Card 3: IN -->
+  <g transform="translate(398,46)">
+    <rect width="174" height="184" rx="8" fill="#ffffff" stroke="#7444a2" stroke-width="1.6"/>
+    <text x="87" y="22" text-anchor="middle" class="t hdr" fill="#7444a2">Instance Norm (IN)</text>
+    <text x="87" y="38" text-anchor="middle" class="sub">仅沿单通道 H×W 归一化</text>
+    <g transform="translate(33,54)">
+      <text x="-8" y="42" text-anchor="middle" class="ax">N</text>
+      <text x="54" y="-5" text-anchor="middle" class="ax">C (通道)</text>
+      <rect x="0" y="0" width="108" height="72" fill="#f2f6f9" stroke="#bac8d4" stroke-width="1"/>
+      <rect x="36" y="18" width="18" height="18" fill="#7444a2" opacity="0.82"/>
+      <path d="M18 0V72 M36 0V72 M54 0V72 M72 0V72 M90 0V72 M0 18H108 M0 36H108 M0 54H108" stroke="#bac8d4" stroke-width="1"/>
+    </g>
+    <text x="87" y="148" text-anchor="middle" class="sub">抹除单图风格/对比度差异</text>
+    <text x="87" y="166" text-anchor="middle" class="sub" fill="#7444a2">风格迁移 / GAN 常用</text>
+  </g>
+
+  <!-- Card 4: GN -->
+  <g transform="translate(586,46)">
+    <rect width="174" height="184" rx="8" fill="#ffffff" stroke="#b36b00" stroke-width="1.6"/>
+    <text x="87" y="22" text-anchor="middle" class="t hdr" fill="#b36b00">Group Norm (GN)</text>
+    <text x="87" y="38" text-anchor="middle" class="sub">沿分组 C/G 与 H×W 归一化</text>
+    <g transform="translate(33,54)">
+      <text x="-8" y="42" text-anchor="middle" class="ax">N</text>
+      <text x="54" y="-5" text-anchor="middle" class="ax">C (分 2 组)</text>
+      <rect x="0" y="0" width="108" height="72" fill="#f2f6f9" stroke="#bac8d4" stroke-width="1"/>
+      <rect x="0" y="18" width="54" height="18" fill="#b36b00" opacity="0.78"/>
+      <path d="M18 0V72 M36 0V72 M54 0V72 M72 0V72 M90 0V72 M0 18H108 M0 36H108 M0 54H108" stroke="#bac8d4" stroke-width="1"/>
+    </g>
+    <text x="87" y="148" text-anchor="middle" class="sub">Batch=2 仍极稳定</text>
+    <text x="87" y="166" text-anchor="middle" class="sub" fill="#b36b00">检测 / 分割 / 3D 救星</text>
+  </g>
+</svg>

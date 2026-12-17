@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img" aria-label="迁移学习Fine-tune四象限决策矩阵">
+  <defs>
+    <style>
+      .t { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #192a3a; }
+      .sub { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #4f6170; font-size: 11.5px; }
+      .hdr { font-weight: 700; font-size: 13.5px; }
+      .ax { font-weight: 700; font-size: 12px; fill: #12688c; }
+    </style>
+  </defs>
+  <rect x="6" y="6" width="748" height="258" rx="12" fill="#f7f9fb" stroke="#bac8d4" stroke-width="1.5"/>
+  <text x="380" y="30" text-anchor="middle" class="t hdr">预训练模型微调（Fine-tune）四象限决策指南</text>
+
+  <!-- Axis labels -->
+  <text x="380" y="54" text-anchor="middle" class="ax">目标域与源域相似度：← 差异大 ────────── 很相似 →</text>
+  <text x="34" y="160" text-anchor="middle" class="ax" transform="rotate(-90 34 160)">目标域数据量：少 → 多</text>
+
+  <!-- Quadrant 1 (Top-Left): Large data, Low similarity -->
+  <rect x="64" y="66" width="328" height="88" rx="9" fill="#fff4e5" stroke="#b36b00" stroke-width="1.6"/>
+  <text x="80" y="90" class="t hdr" fill="#8a5200">数据大 · 域差异大（如医学影像 / 遥感）</text>
+  <text x="80" y="112" class="sub">策略：从头训练，或仅借预训练权重初始化后全网放开微调</text>
+  <text x="80" y="134" class="sub">要点：数据充足，不必死守原特征空间，注意防负迁移</text>
+
+  <!-- Quadrant 2 (Top-Right): Large data, High similarity -->
+  <rect x="408" y="66" width="328" height="88" rx="9" fill="#e1f3e8" stroke="#247443" stroke-width="1.6"/>
+  <text x="424" y="90" class="t hdr" fill="#1b5933">数据大 · 域很相似（理想微调区）</text>
+  <text x="424" y="112" class="sub">策略：放开全网（先冻底层训顶层，再整体解冻）小 LR 微调</text>
+  <text x="424" y="134" class="sub">要点：学习率降 1~2 个数量级，既快收敛又不易过拟合</text>
+
+  <!-- Quadrant 3 (Bottom-Left): Small data, Low similarity -->
+  <rect x="64" y="166" width="328" height="84" rx="9" fill="#fce8ee" stroke="#bd3458" stroke-width="1.6"/>
+  <text x="80" y="190" class="t hdr" fill="#9c2343">数据小 · 域差异大（最易踩坑区）</text>
+  <text x="80" y="212" class="sub">策略：冻结浅层通用特征，截断深层并重训中高层 + 分类头</text>
+  <text x="80" y="234" class="sub">要点：严控过拟合，结合强数据增强或域自适应（DANN/JDA）</text>
+
+  <!-- Quadrant 4 (Bottom-Right): Small data, High similarity -->
+  <rect x="408" y="166" width="328" height="84" rx="9" fill="#dceff5" stroke="#12688c" stroke-width="1.6"/>
+  <text x="424" y="190" class="t hdr" fill="#0d5370">数据小 · 域很相似（最省力区）</text>
+  <text x="424" y="212" class="sub">策略：冻结全部特征提取层，仅训练新的顶层线性分类器</text>
+  <text x="424" y="234" class="sub">要点：防小样本把已学好的底层特征洗坏，显存开销极低</text>
+</svg>

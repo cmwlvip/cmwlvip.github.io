@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="440" viewBox="0 0 680 440" role="img" aria-labelledby="title desc">
+  <title id="title">同一小时内的累计人数与累计营业额</title>
+  <desc id="desc">开门后第 8、21、35、50 分钟各到达一人。人数从零逐次加一，营业额依次增加 20、35、15、30 元，最终为 100 元。</desc>
+  <style>
+    text{font:16px "Microsoft YaHei",sans-serif;text-anchor:middle;fill:#41596b}
+    .heading{font-size:19px;font-weight:bold;text-anchor:start}
+    .blue{fill:#155f97}.green{fill:#08684f}
+    .gain{font-weight:bold;fill:#08684f;text-anchor:end}
+  </style>
+  <rect x="1" y="1" width="678" height="438" rx="12" fill="#f7fafc" stroke="#c0cdd8"/>
+  <text x="30" y="31" class="heading blue">累计人数 N(t)（人）</text>
+  <text x="30" y="218" class="heading green">累计营业额 X(t)（元）</text>
+  <path d="M80 50H620M80 80H620M80 110H620M80 140H620M80 240H620M80 282H620M80 303H620M80 352H620" stroke="#dce5eb"/>
+  <path d="M152 45V376M269 45V376M395 45V376M530 45V376" stroke="#94a9b9" stroke-dasharray="4 5"/>
+  <path d="M80 42V170H625M80 232V380H625" fill="none" stroke="#647e91" stroke-width="1.5"/>
+  <g>
+    <text x="55" y="176">0</text><text x="55" y="146">1</text><text x="55" y="116">2</text><text x="55" y="86">3</text><text x="55" y="56">4</text>
+    <text x="55" y="386">0</text><text x="55" y="358">20</text><text x="55" y="309">55</text><text x="55" y="288">70</text><text x="55" y="246">100</text>
+  </g>
+  <g fill="none" stroke-width="3.5" stroke-linejoin="round">
+    <path stroke="#155f97" d="M80 170H152V140H269V110H395V80H530V50H620"/>
+    <path stroke="#08684f" d="M80 380H152V352H269V303H395V282H530V240H620"/>
+  </g>
+  <g fill="#155f97">
+    <circle cx="152" cy="140" r="5"/><circle cx="269" cy="110" r="5"/><circle cx="395" cy="80" r="5"/><circle cx="530" cy="50" r="5"/>
+  </g>
+  <g fill="#08684f">
+    <circle cx="152" cy="352" r="5"/><circle cx="269" cy="303" r="5"/><circle cx="395" cy="282" r="5"/><circle cx="530" cy="240" r="5"/>
+  </g>
+  <text x="142" y="369" class="gain">+20</text><text x="259" y="332" class="gain">+35</text>
+  <text x="385" y="298" class="gain">+15</text><text x="520" y="266" class="gain">+30</text>
+  <text x="80" y="402">0</text><text x="152" y="402">8</text><text x="269" y="402">21</text>
+  <text x="395" y="402">35</text><text x="530" y="402">50</text><text x="620" y="402">60</text>
+  <text x="350" y="427">开门后经过的时间（分钟）</text>
+</svg>
