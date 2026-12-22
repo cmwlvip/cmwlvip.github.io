@@ -105,3 +105,55 @@ svg.plot .axis { stroke: var(--muted); stroke-width: 1.2; }
 svg.plot .grid { stroke: var(--border); stroke-width: .7; stroke-dasharray: 3 3; opacity: .65; }
 .legend { display: flex; flex-wrap: wrap; gap: .8rem; font-size: .84rem; color: var(--muted); margin: .25rem 0; }
 .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+
+/* 晴雨概率 */
+.weather {
+  --sun: #edb300;
+  --rain: #3981fa;
+  --track: color-mix(in srgb, var(--ink) 6%, var(--panel));
+  background: var(--panel);
+  border-radius: 16px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.weather-line { display:flex; align-items:center; justify-content:space-between; gap:6px; margin:6px 0; }
+.weather button { border-radius:24px; padding:4px 14px; }
+.weather > b + div { justify-content:flex-start; margin:12px 0; }
+.weather button[aria-pressed] { border-color:transparent; color:var(--muted); }
+.weather button[aria-pressed=true] { background:var(--track); color:var(--ink); }
+.weather h1 { margin:0; font-size:23px; }
+.weather .track { background:var(--track); border-radius:10px; overflow:hidden; }
+.weather .track div { height:12px; border-radius:10px; }
+.weather .sun { background:var(--sun); }
+.weather .rain { background:var(--rain); }
+.weather svg { display:block; width:100%; margin:24px 0; fill:currentColor; font-size:clamp(12px,2.4vw,16px); }
+.weather .caption { color:var(--muted); font-size:13px; }
+.weather input[type=range] { width:100%; margin:5px 0; height:22px; border-radius:16px; background:var(--track); appearance:none; cursor:pointer; }
+.weather input::-webkit-slider-thumb { appearance:none; width:19px; height:19px; border-radius:50%; background:white; box-shadow:0 1px 4px #0003; }
+.weather .actions { margin-bottom:0; }
+.weather .actions button { flex:1; padding:7px; }
+.weather .actions button:last-child { background:var(--ink); color:var(--panel); border-color:transparent; }
+
+.square { background:var(--panel); font-size:clamp(12px,3vw,14px); }
+.square > p { color:var(--muted); margin-top:0; }
+.square .product { display:flex; align-items:center; justify-content:center; gap:clamp(2px,1vw,10px); margin:14px auto; }
+.square .matrix { display:grid; grid-template-columns:repeat(2,minmax(0,42px)); border-inline:2px solid var(--muted); border-radius:6px; gap:2px; padding:2px; }
+.square .matrix > * { text-align:center; padding:6px 0; border:0; border-radius:5px; }
+.square .chosen { background:var(--selected); color:var(--accent); font-weight:bold; }
+.square [role=status] { text-align:center; }
+.square .calculation { font:clamp(15px,4.5vw,19px)/2 Georgia,serif; margin-bottom:12px; }
+
+.chain { background:var(--panel); border-radius:16px; font-variant-numeric:tabular-nums; }
+.chain-header,.chain-actions,.chain-ticks,.chain-totals { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+.chain h1 { margin:0; font-size:clamp(16px,3vw,21px); }
+.chain svg { display:block; width:100%; fill:var(--ink); margin:14px 0; font-size:clamp(12px,3vw,17px); }
+.chain-totals { align-items:flex-start; flex-wrap:wrap; }
+.chain-totals div { flex:1 0 115px; }
+.chain-totals,.chain-ticks,.chain p { color:var(--muted); font-size:clamp(12px,2vw,14px); }
+.chain strong { display:block; font-size:clamp(17px,3vw,23px); }
+.chain button { border-radius:22px; padding:5px 10px; }
+.chain .chain-actions button { flex:1; padding:7px 2px; font-size:clamp(12px,2vw,15px); }
+.chain-actions button:nth-child(2) { background:var(--ink); color:var(--panel); }
+.chain input[type=range] { width:100%; margin:8px 0 0; cursor:pointer; }
+.chain-ticks { padding:0 5px; margin-bottom:10px; }
+.chain label { display:block; margin-top:8px; }

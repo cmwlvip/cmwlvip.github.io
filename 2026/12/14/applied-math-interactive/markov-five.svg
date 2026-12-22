@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 408" width="680" role="img" aria-labelledby="title desc">
+<title id="title">五状态链的两个闭互通类</title>
+<desc id="desc">4 可以留在原处或单向进入 0、1。两个闭类之间没有路径。除红色箭头概率各为四分之一，其余箭头概率均为二分之一。</desc>
+<defs>
+  <marker id="tip" markerWidth="6" markerHeight="6" refX="5.6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#49617a"/></marker>
+  <marker id="red" markerWidth="6" markerHeight="6" refX="5.6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#c53e48"/></marker>
+  <g id="pair" stroke="#49617a" stroke-width="2.6" fill="none" marker-end="url(#tip)">
+    <path d="M-16 132Q-61 190-16 248"/>
+    <path d="M16 248Q61 190 16 132"/>
+    <path d="M26 87C104 40 104 170 26 123"/>
+    <path d="M26 257C104 210 104 340 26 293"/>
+  </g>
+</defs>
+<rect width="680" height="408" rx="18" fill="#fff"/>
+<g stroke-width="2" stroke-dasharray="7 5">
+  <rect x="217" y="14" width="211" height="320" rx="18" fill="#edf9f4" stroke="#309477"/>
+  <rect x="452" y="14" width="211" height="320" rx="18" fill="#eff5ff" stroke="#5384c6"/>
+</g>
+<g font-family="Arial,Microsoft YaHei,sans-serif" font-size="20" text-anchor="middle">
+  <text x="322" y="50" fill="#126950">闭类 {0, 1} · 常返</text>
+  <text x="557" y="50" fill="#235da1">闭类 {2, 3} · 常返</text>
+  <use href="#pair" x="306"/><use href="#pair" x="541"/>
+  <path d="M60 167C-7 62 161 62 94 167" stroke="#49617a" stroke-width="2.6" fill="none" marker-end="url(#tip)"/>
+  <g stroke="#c53e48" stroke-width="3" fill="none" marker-end="url(#red)">
+    <path d="M106 181Q174 105 273 105"/>
+    <path d="M106 209Q181 275 273 275"/>
+  </g>
+  <g stroke-width="3">
+    <circle cx="77" cy="195" r="32" fill="#fff0ef" stroke="#c53e48"/>
+    <g fill="#fff" stroke="#168263"><circle cx="306" cy="105" r="30"/><circle cx="306" cy="275" r="30"/></g>
+    <g fill="#fff" stroke="#396eb5"><circle cx="541" cy="105" r="30"/><circle cx="541" cy="275" r="30"/></g>
+  </g>
+  <g font-size="27" font-weight="bold" fill="#1e354c">
+    <text x="77" y="204" fill="#b22b37">4</text>
+    <text x="306" y="114">0</text><text x="306" y="284">1</text>
+    <text x="541" y="114">2</text><text x="541" y="284">3</text>
+  </g>
+  <g fill="#b22b37"><text x="77" y="264">非常返</text><text x="163" y="110">0.25</text><text x="163" y="289">0.25</text></g>
+  <path d="M24 351H656" stroke="#dbe3ec"/>
+  <text x="340" y="385" fill="#415871">红色箭头只进不回，其余每条箭头的概率均为 0.5</text>
+</g>
+</svg>

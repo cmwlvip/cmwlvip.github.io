@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 216">
+<defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#425774"/></marker></defs>
+<rect width="640" height="216" rx="14" fill="white"/>
+<g font-family="Arial,Microsoft YaHei,sans-serif" text-anchor="middle" fill="#243a54" font-size="19">
+<g fill="none" stroke="#425774" stroke-width="2.6" marker-end="url(#a)">
+<path d="M55 91C-13 25 163 25 95 91"/><path d="M545 91C477 25 653 25 585 91"/>
+<path d="M204 115H108"/><path d="M368 101H272"/><path d="M272 129H368"/><path d="M436 115H532"/>
+</g>
+<text x="75" y="32">1</text><text x="565" y="32">1</text>
+<text x="156" y="100">0.5</text><text x="320" y="86">0.5</text><text x="320" y="154">0.5</text><text x="484" y="100">0.5</text>
+<g stroke-width="2.5"><circle cx="75" cy="115" r="30" fill="#fff0ef" stroke="#bc4941"/><circle cx="238" cy="115" r="30" fill="#f4f6fa" stroke="#61738c"/><circle cx="402" cy="115" r="30" fill="#deedff" stroke="#2865b4"/><circle cx="565" cy="115" r="30" fill="#e3f7ed" stroke="#168256"/></g>
+<circle cx="75" cy="115" r="25" fill="none" stroke="#bc4941"/><circle cx="565" cy="115" r="25" fill="none" stroke="#168256"/>
+<g font-size="26" font-weight="bold"><text x="75" y="124">0</text><text x="238" y="124">1</text><text x="402" y="124">2</text><text x="565" y="124">3</text></g>
+<text x="402" y="63" fill="#2865b4">初始状态</text><text x="75" y="186" fill="#a1342c">破产</text><text x="565" y="186" fill="#127449">甲获胜</text><text x="320" y="193">← 输一枚　　赢一枚 →</text>
+</g></svg>

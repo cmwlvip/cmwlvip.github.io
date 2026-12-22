@@ -1,51 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220" width="680" height="220" role="img" aria-label="马尔可夫链状态分类示意图：闭集、常返态与非常返态">
-  <defs>
-    <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 1 L9 5 L0 9 Z" fill="#4f6170"/>
-    </marker>
-    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 1 L9 5 L0 9 Z" fill="#bd3458"/>
-    </marker>
-    <style>
-      .t { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #192a3a; font-size: 13px; font-weight: 700; }
-      .sub { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #4f6170; font-size: 11.5px; }
-    </style>
-  </defs>
-  <rect x="4" y="4" width="672" height="212" rx="10" fill="#f7f9fb" stroke="#bac8d4" stroke-width="1.5"/>
-
-  <!-- Closed Class {0, 1} -->
-  <rect x="24" y="28" width="216" height="128" rx="12" fill="#e1f3e8" stroke="#247443" stroke-width="1.8" stroke-dasharray="6 4"/>
-  <text x="132" y="50" text-anchor="middle" class="t" fill="#1b5933">闭集 C₁ = {0, 1}（常返态）</text>
-  <circle cx="80" cy="102" r="22" fill="#ffffff" stroke="#247443" stroke-width="2.2"/>
-  <text x="80" y="107" text-anchor="middle" class="t">0</text>
-  <circle cx="184" cy="102" r="22" fill="#ffffff" stroke="#247443" stroke-width="2.2"/>
-  <text x="184" y="107" text-anchor="middle" class="t">1</text>
-  <path d="M 101 92 Q 132 74 163 92" fill="none" stroke="#4f6170" stroke-width="1.8" marker-end="url(#arr-k)"/>
-  <path d="M 163 112 Q 132 130 101 112" fill="none" stroke="#4f6170" stroke-width="1.8" marker-end="url(#arr-k)"/>
-  <text x="132" y="78" text-anchor="middle" class="sub">1/2</text>
-  <text x="132" y="136" text-anchor="middle" class="sub">1/2</text>
-
-  <!-- Transient state {4} -->
-  <rect x="276" y="46" width="128" height="110" rx="12" fill="#fdecef" stroke="#bd3458" stroke-width="1.8" stroke-dasharray="5 3"/>
-  <text x="340" y="68" text-anchor="middle" class="t" fill="#bd3458">非常返态（瞬态）</text>
-  <circle cx="340" cy="112" r="22" fill="#ffffff" stroke="#bd3458" stroke-width="2.2"/>
-  <text x="340" y="117" text-anchor="middle" class="t">4</text>
-  <!-- Escape arrows from 4 to 0,1 -->
-  <path d="M 318 106 Q 262 84 208 98" fill="none" stroke="#bd3458" stroke-width="2.2" marker-end="url(#arr-r)"/>
-  <text x="260" y="84" text-anchor="middle" class="sub" fill="#bd3458">只出不进</text>
-
-  <!-- Closed Class {2, 3} -->
-  <rect x="440" y="28" width="216" height="128" rx="12" fill="#dceff5" stroke="#12688c" stroke-width="1.8" stroke-dasharray="6 4"/>
-  <text x="548" y="50" text-anchor="middle" class="t" fill="#0d5370">闭集 C₂ = {2, 3}（常返态）</text>
-  <circle cx="496" cy="102" r="22" fill="#ffffff" stroke="#12688c" stroke-width="2.2"/>
-  <text x="496" y="107" text-anchor="middle" class="t">2</text>
-  <circle cx="600" cy="102" r="22" fill="#ffffff" stroke="#12688c" stroke-width="2.2"/>
-  <text x="600" y="107" text-anchor="middle" class="t">3</text>
-  <path d="M 517 92 Q 548 74 579 92" fill="none" stroke="#4f6170" stroke-width="1.8" marker-end="url(#arr-k)"/>
-  <path d="M 579 112 Q 548 130 517 112" fill="none" stroke="#4f6170" stroke-width="1.8" marker-end="url(#arr-k)"/>
-  <text x="548" y="78" text-anchor="middle" class="sub">1/2</text>
-  <text x="548" y="136" text-anchor="middle" class="sub">1/2</text>
-
-  <!-- Bottom rule summary -->
-  <text x="340" y="192" text-anchor="middle" class="sub">秒杀法则：有限状态链中，不可再分的闭集内全是常返态；能单向“出逃”到其他类且回不来的状态必为非常返态。</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 270" role="img" aria-labelledby="title">
+<title id="title">A 与 B 双向互通，B 可以进入 C，C 只能留在自身</title>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#354963"/></marker>
+  <marker id="exit" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#b83d32"/></marker>
+</defs>
+<rect width="660" height="270" fill="#fff" rx="16"/>
+<g stroke-dasharray="7 5" stroke-width="2">
+  <rect x="14" y="14" width="338" height="242" rx="16" fill="#f0f5ff" stroke="#4770b0"/>
+  <rect x="458" y="14" width="188" height="242" rx="16" fill="#eaf8f3" stroke="#198168"/>
+</g>
+<g fill="white" stroke-width="3" stroke="#42669e">
+  <circle cx="99" cy="140" r="32"/><circle cx="273" cy="140" r="32"/>
+  <circle cx="552" cy="140" r="32" stroke="#198168"/>
+</g>
+<g stroke="#354963" stroke-width="2.6" fill="none" marker-end="url(#arrow)">
+  <path d="M78 115 C18 35 180 35 120 115"/>
+  <path d="M128 124 Q186 88 244 124"/>
+  <path d="M244 156 Q186 192 128 156"/>
+  <path d="M531 115 C471 35 633 35 573 115"/>
+</g>
+<path d="M307 140 H517" stroke="#b83d32" stroke-width="3" marker-end="url(#exit)"/>
+<g text-anchor="middle" font-family="Arial,Microsoft YaHei,sans-serif" fill="#213751" font-size="20">
+  <g font-weight="bold" font-size="25"><text x="99" y="149">A</text><text x="273" y="149">B</text><text x="552" y="149">C</text></g>
+  <text x="99" y="45">0.5</text><text x="186" y="96">0.5</text><text x="186" y="198">0.5</text><text x="552" y="45">1</text>
+  <g fill="#aa332a"><text x="405" y="126">0.5</text><text x="405" y="169" font-size="17">单向转移</text></g>
+  <text x="186" y="147" font-weight="bold" fill="#2f5593">互通</text>
+  <text x="183" y="235" fill="#2f5593">互通类 {A, B} · 非常返</text>
+  <text x="552" y="235" fill="#126852">闭类 {C} · 常返</text>
+</g></svg>
