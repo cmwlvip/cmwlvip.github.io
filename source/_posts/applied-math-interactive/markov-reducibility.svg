@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 355" role="img" aria-labelledby="desc">
+<title id="desc">不可约链 A 到 B 到 C 再回 A。可约链 A 到 B 到 C 后停留在 C。</title>
+<defs>
+ <marker id="tip" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#61738c"/></marker>
+ <g id="panel">
+  <rect x="2" y="2" width="338" height="350" rx="15" stroke="#dce2e8" fill="white"/>
+  <g stroke-width="2"><circle cx="171" cy="70" r="37"/><circle cx="72" cy="233" r="37"/><circle cx="270" cy="233" r="37"/></g>
+  <g fill="#192532" stroke="none" font-size="27"><text x="171" y="79">A</text><text x="72" y="242">B</text><text x="270" y="242">C</text></g>
+  <path d="M151 104L93 199" fill="none" stroke="#61738c" stroke-width="3" marker-end="url(#tip)"/><path d="M111 233H231" fill="none" stroke="#61738c" stroke-width="3" marker-end="url(#tip)"/>
+ </g>
+</defs>
+<g text-anchor="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="18" fill="#374860">
+ <use href="#panel" fill="#e6f7ec" stroke="#0a9854"/>
+ <path d="M250 199L192 104" stroke="#61738c" stroke-width="3" marker-end="url(#tip)"/>
+ <text x="171" y="303" font-size="22" font-weight="bold" fill="#077640">不可约</text>
+ <text x="171" y="332">沿环路，任意两状态互通</text>
+ <g transform="translate(358)">
+  <use href="#panel" fill="#f2f4f8" stroke="#61738c"/>
+  <path d="M292 202 C355 111 185 111 248 202" fill="none" stroke="#61738c" stroke-width="3" marker-end="url(#tip)"/>
+  <text x="171" y="303" font-size="22" font-weight="bold">可约</text>
+  <text x="171" y="332">C 无法返回 A 或 B</text>
+ </g>
+</g></svg>

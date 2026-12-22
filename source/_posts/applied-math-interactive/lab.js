@@ -413,10 +413,8 @@ function lsq() {
 
 /* ---------------- 4. Markov Chain Evolution ---------------- */
 function markov() {
-  const view = panel('马尔可夫链多步演化与平稳分布模拟器');
   const models = {
     beer: {
-      name: '例 3：啤酒市场份额（4 状态）',
       labels: ['A', 'B', 'C', 'D'],
       pi0: [0.10, 0.35, 0.30, 0.25],
       P: [
@@ -425,10 +423,8 @@ function markov() {
         [0.20, 0.10, 0.70, 0.00],
         [0.20, 0.20, 0.10, 0.50]
       ],
-      note: '每步代表 2 个月；第 3 步（半年后）啤酒 D 份额 = 0.0564。'
     },
     eq3: {
-      name: '例 7：3 状态平稳链',
       labels: ['状态 0', '状态 1', '状态 2'],
       pi0: [1, 0, 0],
       P: [
@@ -437,10 +433,8 @@ function markov() {
         [0.25, 1 / 6, 7 / 12]
       ],
       stationary: [0.4, 0.2, 0.4],
-      note: '无论初始分布如何，多步演化后必收敛到平稳分布 π = (0.4, 0.2, 0.4)。'
     },
     gambler: {
-      name: '例 1：赌徒破产（n=3，初资 2）',
       labels: ['0(破产)', '1', '2', '3(获胜)'],
       pi0: [0, 0, 1, 0],
       P: [
@@ -449,60 +443,95 @@ function markov() {
         [0, 0.5, 0, 0.5],
         [0, 0, 0, 1]
       ],
-      note: '0 与 3 为吸收壁；第 4 步时筹码 ≥ 2（状态 2+3）的概率 = 0.0625 + 0.625 = 0.6875。'
     }
   };
-
-  let cur = 'beer';
-  let stepN = 0;
-  let dist = [...models[cur].pi0];
-
-  function mul(v, P) {
-    const m = v.length, out = new Array(m).fill(0);
-    for (let j = 0; j < m; j++) for (let i = 0; i < m; i++) out[j] += v[i] * P[i][j];
-    return out;
-  }
-
-  const mSelect = sel(Object.entries(models).map(([k, v]) => [k, v.name]), v => {
-    cur = v; stepN = 0; dist = [...models[cur].pi0]; render();
-  });
-  view.settings.append(lbl('选择模型', mSelect));
-  view.controls.append(
-    btn('前进 1 步', () => { stepN++; dist = mul(dist, models[cur].P); render(); }),
-    btn('前进 5 步', () => { for (let i = 0; i < 5; i++) { stepN++; dist = mul(dist, models[cur].P); } render(); }),
-    btn('重置 (n=0)', () => { stepN = 0; dist = [...models[cur].pi0]; render(); })
-  );
-
-  function render() {
-    const m = models[cur];
-    const W = 580, H = 185, padL = 44, padR = 20, padT = 20, padB = 30;
-    const chart = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'plot', role: 'img', 'aria-label': '马尔可夫链状态分布柱状图' });
-    chart.append(s('line', { x1: padL, y1: H - padB, x2: W - padR, y2: H - padB, class: 'axis' }));
-
-    const bw = (W - padL - padR) / m.labels.length;
-    const maxH = H - padT - padB;
-
-    m.labels.forEach((name, i) => {
-      const p = dist[i];
-      const barW = Math.min(68, bw * 0.56);
-      const x = padL + i * bw + (bw - barW) / 2;
-      const h = p * maxH;
-      const y = H - padB - h;
-      chart.append(s('rect', { x, y, width: barW, height: Math.max(1, h), rx: 4, fill: 'var(--accent)', opacity: 0.85 }));
-      chart.append(s('text', { x: x + barW / 2, y: Math.max(padT + 10, y - 5), 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700 }, p.toFixed(4)));
-      chart.append(s('text', { x: x + barW / 2, y: H - 10, 'text-anchor': 'middle', 'font-size': 12 }, name));
-      if (m.stationary) {
-        const sy = H - padB - m.stationary[i] * maxH;
-        chart.append(s('line', { x1: x - 6, y1: sy, x2: x + barW + 6, y2: sy, stroke: 'var(--e)', 'stroke-width': 2, 'stroke-dasharray': '4 2' }));
-      }
+  const key = new URLSearchParams(location.search).get('model');
+  const game = key === 'gambler', steady = key === 'eq3';
+  const model = game ? models.gambler : steady ? models.eq3 : models.beer;
+  const limit = game ? 4 : steady ? 20 : 6;
+  const labels = game ? ['0 枚', '1 枚', '2 枚', '3 枚'] : model.labels;
+  const colors = game ? ['#df4848','#8993a3','#467bf0','#25a462'] : ['#4276db','#e39a23','#269d85','#9563da'];
+  let step = 0, initial = model.pi0;
+  const pct = p => Number((p * 100).toFixed(2)) + '%';
+  const heading = el('h1');
+  const header = el('div', '', {class:'chain-header'});
+  header.append(heading, btn('重置', () => move(0)));
+  const chart = s('svg', {role:'img'});
+  const totals = el('div', '', {class:'chain-totals',role:'status'});
+  const note = el('p');
+  const slider = el('input','',{type:'range',min:0,max:limit,value:0,'aria-label':'转移步数'});
+  slider.addEventListener('input', () => move(+slider.value));
+  const ticks = el('div','',{class:'chain-ticks'});
+  for(let i=0;i<=limit;i+=steady ? 5 : 1) ticks.append(el('span',String(i)));
+  const prev = btn('上一步',()=>move(step-1));
+  const next = btn('下一步',()=>move(step+1));
+  const actions = el('div','',{class:'chain-actions'});
+  actions.append(prev,next);
+  root.className='chain';
+  root.append(header);
+  if(steady){
+    const start=sel([['0','状态 0'],['1','状态 1'],['2','状态 2'],['pi','平稳分布']],v=>{
+      initial=v==='pi'?model.stationary:model.labels.map((_,i)=>Number(i===+v));
+      move(0);
     });
-
-    const items = [['当前步数 n', `${stepN}`]];
-    m.labels.forEach((name, i) => items.push([`π⁽${stepN}⁾(${name})`, dist[i].toFixed(4)]));
-    view.visual.replaceChildren(chart, metricGrid(items));
-    view.status.textContent = m.note;
+    root.append(lbl('初始分布 ',start));
+    actions.append(btn('前进 5 步',()=>move(step+5)));
   }
-  render();
+  root.append(chart,totals,note,slider,ticks,actions);
+  function move(n){
+    step=Math.min(limit,Math.max(0,n));
+    slider.value=step;
+    prev.disabled=step===0;
+    next.disabled=actions.lastChild.disabled=step===limit;
+    render();
+  }
+  function render(){
+    let dist=initial;
+    for(let n=0;n<step;n++){
+      dist=labels.map((_,j)=>dist.reduce((sum,v,i)=>sum+v*model.P[i][j],0));
+    }
+    heading.textContent=game?(step?'第 '+step+' 次博弈后':'博弈开始前'):steady?'第 '+step+' 步的状态分布':(step?step*2+' 个月后':'当前')+' · 第 '+step+' 步';
+    const w=Math.max(220,chart.clientWidth),h=Math.min(240,Math.max(142,w*.34));
+    const dx=(w-42)/labels.length, bw=Math.min(88,dx*.58);
+    const y=p=>30+(1-p)*h;
+    chart.setAttribute('viewBox','0 0 '+w+' '+(h+68));
+    chart.setAttribute('aria-label',labels.map((name,i)=>name+' '+pct(dist[i])).join('，'));
+    chart.replaceChildren();
+    for(let p=0;p<=1;p+=.25){
+      chart.append(s('line',{x1:40,x2:w,y1:y(p),y2:y(p),stroke:'var(--border)',opacity:.5}),
+        s('text',{x:34,y:y(p)+4,'text-anchor':'end','font-size':w<400?10:13},pct(p)));
+    }
+    labels.forEach((name,i)=>{
+      const x=40+dx*(i+.5),p=dist[i];
+      chart.append(s('rect',{x:x-bw/2,y:y(p),width:bw,height:p*h,rx:5,fill:colors[i],opacity:.92}),
+        s('text',{x,y:y(p)-8,'text-anchor':'middle','font-size':Math.min(17,dx/4)},pct(p)),
+        s('text',{x,y:y(0)+24,'text-anchor':'middle'},name));
+      if(steady)chart.append(s('line',{x1:x-bw*.68,x2:x+bw*.68,y1:y(model.stationary[i]),y2:y(model.stationary[i]),stroke:'var(--ink)','stroke-dasharray':'5 4','stroke-width':2}));
+    });
+    totals.replaceChildren();
+    function metric(title,value,color){
+      const box=el('div'),number=el('strong',value);
+      number.style.color='var(--'+color+')';
+      box.append(el('span',title),number);
+      totals.append(box);
+    }
+    if(game){
+      metric('亏本（0、1 枚）',pct(dist[0]+dist[1]),'e');
+      metric('不亏本（2、3 枚）',pct(dist[2]+dist[3]),'b');
+      note.textContent='不亏本概率 = '+pct(dist[2])+' + '+pct(dist[3])+' = '+pct(dist[2]+dist[3]);
+    }else if(steady){
+      const gap=Math.max(...dist.map((v,i)=>Math.abs(v-model.stationary[i])));
+      metric('平稳分布（虚线）','40% · 20% · 40%','a');
+      metric('最大偏差（百分点）',Number((gap*100).toFixed(5)),'b');
+      note.textContent='切换起点，再观察每根柱子与对应虚线的距离。';
+    }else{
+      metric('D 的市场份额',pct(dist[3]),'d');
+      metric('较初始值变化（百分点）',Number(((dist[3]-.25)*100).toFixed(3)),'a');
+      note.textContent=step===3?'半年后，D 的份额为 0.056415，约为 5.64%。':'每步代表 2 个月，拖到第 3 步查看半年后的份额。';
+    }
+  }
+  move(0);
+  new ResizeObserver(render).observe(chart);
 }
 
 /* ---------------- 5. M/M/1 Queueing Lab ---------------- */
@@ -626,7 +655,116 @@ function connectFrame() {
   });
 }
 
-const demos = new Map(Object.entries({ golden, descent, lsq, markov, queue }));
+function weather() {
+  root.className = 'weather';
+  let initial = 0, day = 0;
+  const row = (...items) => {
+    const box = el('div', '', { class: 'weather-line' });
+    box.append(...items);
+    return box;
+  };
+  const names = ['☀️ 晴天', '🌧️ 雨天'];
+  const choices = names.map((name, i) => btn(name, () => { initial = i; render(); }));
+  const title = el('h1');
+  const values = names.map(() => el('strong'));
+  const fills = ['sun', 'rain'].map(cls => el('div', '', { class: cls }));
+  const chart = s('svg', { role: 'img' });
+  const count = el('span');
+  const slider = el('input', '', { type: 'range', min: 0, max: 10, value: 0, 'aria-label': '经过的天数' });
+  const prev = btn('上一天', () => move(day - 1));
+  const next = btn('下一天', () => move(day + 1));
+  slider.addEventListener('input', () => move(Number(slider.value)));
+  root.append(el('b', '选择初始天气'), row(...choices), row(title, btn('重置', () => move(0))));
+  names.forEach((name, i) => {
+    const track = el('div', '', { class: 'track' });
+    track.append(fills[i]);
+    root.append(row(el('span', name + '概率'), values[i]), track);
+  });
+  const caption = row(el('span', '经过的天数'), count);
+  caption.classList.add('caption');
+  const actions = row(prev, next);
+  actions.classList.add('actions');
+  root.append(chart, caption, slider, actions);
+  function move(n) {
+    day = Math.max(0, Math.min(10, n));
+    render();
+  }
+  function render() {
+    const sun = [1 - initial];
+    for (let i = 0; i < 10; i++) sun.push(0.8 * sun[i] + 0.4 * (1 - sun[i]));
+    title.textContent = '第 ' + day + ' 天';
+    count.textContent = day + ' 天';
+    slider.value = day;
+    prev.disabled = day === 0;
+    next.disabled = day === 10;
+    const w = Math.max(230, chart.clientWidth), h = Math.max(150, Math.min(260, w * 0.36));
+    const x = i => 56 + i * (w - 76) / 10;
+    const y = p => 16 + (1 - p) * h;
+    chart.setAttribute('viewBox', '0 0 ' + w + ' ' + (h + 52));
+    chart.replaceChildren();
+    for (let i = 0; i <= 4; i++) {
+      const yy = y(i / 4);
+      chart.append(s('line', { x1: x(0), x2: x(10), y1: yy, y2: yy, stroke: 'var(--border)', opacity: .48 }),
+        s('text', { x: 48, y: yy + 5, 'text-anchor': 'end' }, i * 25 + '%'));
+    }
+    for (let i = 0; i <= 10; i += 2)
+      chart.append(s('text', { x: x(i), y: h + 41, 'text-anchor': 'middle' }, i));
+    chart.append(s('line', { x1: x(day), x2: x(day), y1: 7, y2: y(0), stroke: 'var(--muted)', 'stroke-dasharray': '6 5' }));
+    [sun, sun.map(p => 1 - p)].forEach((series, i) => {
+      choices[i].setAttribute('aria-pressed', initial === i);
+      values[i].textContent = (series[day] * 100).toFixed(2) + '%';
+      fills[i].style.width = values[i].textContent;
+      const color = 'var(--' + fills[i].className + ')';
+      chart.append(s('polyline', { points: series.map((p, j) => x(j) + ',' + y(p)).join(' '),
+        stroke: color, opacity: .52, 'stroke-width': 3, fill: 'none' }),
+        s('circle', { cx: x(day), cy: y(series[day]), r: 7, fill: color }));
+    });
+    chart.setAttribute('aria-label', names[initial] + '出发，' + title.textContent + '，晴天' + values[0].textContent + '，雨天' + values[1].textContent);
+  }
+  render();
+  new ResizeObserver(render).observe(chart);
+}
+
+function weatherSquare() {
+  const names = ['晴天', '雨天'];
+  const p = [[0.8, 0.2], [0.4, 0.6]];
+  const row = el('div', '', { class: 'product' });
+  const formula = el('div', '', { class: 'calculation' });
+  const meaning = el('p');
+  const detail = el('div', '', { role: 'status' });
+  detail.append(formula, meaning);
+  root.className = 'square';
+  root.append(el('p', '点击结果矩阵中的任意元素，观察它是如何计算出来的。'), row, detail);
+  const matrices = [0, 1, 2].map(index => {
+    const grid = el('div', '', { class: 'matrix' });
+    if (index) row.append(el('b', index === 1 ? '×' : '='));
+    row.append(grid);
+    return grid;
+  });
+  function select(i, j) {
+    const terms = p[i].map((v, k) => v + ' × ' + p[k][j]);
+    formula.textContent = terms.join(' + ') + ' = ' + matrices[2].children[2 * i + j].textContent;
+    meaning.textContent = '今天是' + names[i] + '，后天是' + names[j] + '的概率';
+    matrices.forEach((grid, m) => {
+      Array.from(grid.children).forEach((cell, n) => {
+        const active = [Math.floor(n / 2) === i, n % 2 === j, n === 2 * i + j][m];
+        cell.classList.toggle('chosen', active);
+        if (m === 2) cell.setAttribute('aria-pressed', active);
+      });
+    });
+  }
+  p.forEach((line, i) => line.forEach((v, j) => {
+    const result = line.reduce((sum, a, k) => sum + a * p[k][j], 0).toFixed(2);
+    matrices[0].append(el('span', String(v)));
+    matrices[1].append(el('span', String(v)));
+    matrices[2].append(btn(result, () => select(i, j), {
+      'aria-label': names[i] + '两步后为' + names[j] + '，概率' + result
+    }));
+  }));
+  select(0, 1);
+}
+
+const demos = new Map(Object.entries({ golden, descent, lsq, weather, weatherSquare, markov, queue }));
 const demo = demos.get(new URLSearchParams(location.search).get('demo'));
 if (demo) {
   demo();

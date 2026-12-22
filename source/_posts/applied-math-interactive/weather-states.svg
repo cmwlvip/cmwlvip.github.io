@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 248" role="img" aria-labelledby="desc">
+<title id="desc">晴转晴 0.8，晴转雨 0.2，雨转晴 0.4，雨转雨 0.6</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#64748b"/></marker></defs>
+<rect width="480" height="248" rx="14" fill="#fff"/>
+<g fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)">
+<path d="M84 112 C21 20 219 20 156 112"/>
+<path d="M324 112 C261 20 459 20 396 112"/>
+<path d="M162 120 Q240 65 318 120"/>
+<path d="M318 180 Q240 235 162 180"/>
+</g>
+<circle cx="120" cy="150" r="51" fill="#fff6db" stroke="#d88b00" stroke-width="2"/>
+<circle cx="360" cy="150" r="51" fill="#e6efff" stroke="#3981fa" stroke-width="2"/>
+<g text-anchor="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="18" fill="#202428">
+<text x="120" y="29">0.8</text><text x="360" y="29">0.6</text>
+<text x="240" y="83">0.2</text><text x="240" y="235">0.4</text>
+<text x="120" y="173">晴天</text><text x="360" y="173">雨天</text>
+<g font-family="Segoe UI Emoji,Apple Color Emoji,sans-serif" font-size="27">
+<text x="120" y="143">☀️</text><text x="360" y="143">🌧️</text></g></g></svg>
