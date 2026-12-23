@@ -157,3 +157,27 @@ svg.plot .grid { stroke: var(--border); stroke-width: .7; stroke-dasharray: 3 3;
 .chain input[type=range] { width:100%; margin:8px 0 0; cursor:pointer; }
 .chain-ticks { padding:0 5px; margin-bottom:10px; }
 .chain label { display:block; margin-top:8px; }
+
+.machine { background:var(--panel); border-radius:16px; }
+.machine .controls:not(:empty) {display:grid;grid-template-columns:1fr auto;gap:10px}
+.machine .controls label {display:contents}
+.machine .controls input {grid-column:1/-1;width:100%;margin:0;height:22px;cursor:pointer}
+.machine .controls strong {grid-column:2;text-align:right;font-weight:normal}
+.machine .controls strong:first-of-type {grid-row:1}
+.machine .controls strong:last-of-type {grid-row:3}
+.machine svg {display:block;width:100%;max-width:690px;margin:14px auto}
+.flow-eq {display:flex;justify-content:center;gap:12px;text-align:center;font-variant-numeric:tabular-nums}
+.flow-eq small {display:block;border-top:1px solid var(--border);color:var(--muted);padding-top:4px}
+.machine p:not([role]) {text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+.bank {display:flex;align-items:center;justify-content:space-evenly;margin:15px 0;gap:6px;text-align:center}
+.bank b {padding:12px;border-radius:10px;background:var(--selected);color:var(--a)}
+.bank {justify-content:flex-start;flex-wrap:wrap}
+.bank span {display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.bank i {display:inline-block;background:var(--c);border-radius:8px 8px 3px 3px;width:15px;height:14px;margin-top:12px;position:relative}
+.bank i:before {content:"";position:absolute;border-radius:50%;background:inherit;width:10px;height:10px;top:-11px;left:2px}
+.finite-bars { margin: .6rem 0 1rem; font-variant-numeric: tabular-nums; }
+.finite-bars > div { display:grid; grid-template-columns: 6em 1fr 5em; align-items:center; padding:.24rem 0; font-size:.92rem; color:var(--a); }
+.finite-bars > div:last-child { color:var(--e); }
+.finite-bars span:nth-child(2) { background:var(--selected); border-radius:5px; }
+.finite-bars b { display:block; height:14px; background:currentColor; border-radius:5px; }
+.finite-bars strong { text-align:right; }

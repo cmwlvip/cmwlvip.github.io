@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 222" role="img" aria-labelledby="title desc">
+  <title id="title">单窗口排队的平均人数与平均时间</title>
+  <desc id="desc">系统平均人数等于平均排队人数加窗口忙碌概率。平均停留时间等于平均等待时间加平均服务时间。</desc>
+  <defs>
+    <rect id="card" width="182" height="94" rx="12"/>
+  </defs>
+  <g stroke-width="1">
+    <g fill="#f3f6fa" stroke="#dce4ee">
+      <use href="#card" x="9" y="9"/><use href="#card" x="9" y="119"/>
+    </g>
+    <g fill="#edf5ff" stroke="#c9dff9">
+      <use href="#card" x="239" y="9"/><use href="#card" x="239" y="119"/>
+    </g>
+    <g fill="#eaf9f3" stroke="#bee8d8">
+      <use href="#card" x="469" y="9"/><use href="#card" x="469" y="119"/>
+    </g>
+  </g>
+  <g text-anchor="middle">
+    <g font-family="Arial, sans-serif" font-size="28" fill="#71829a">
+      <text x="215" y="65">=</text><text x="445" y="65">+</text>
+      <text x="215" y="175">=</text><text x="445" y="175">+</text>
+    </g>
+    <g font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="17" fill="#304760">
+      <text x="100" y="39">系统平均人数</text>
+      <text x="330" y="39">平均排队人数</text>
+      <text x="560" y="39">平均服务中人数</text>
+      <text x="100" y="149">平均停留时间</text>
+      <text x="330" y="149">平均等待时间</text>
+      <text x="560" y="149">平均服务时间</text>
+    </g>
+    <g font-family="Cambria Math, Times New Roman, serif" font-size="30" font-style="italic">
+      <g fill="#203852">
+        <text x="100" y="81">L</text>
+        <text x="100" y="191">W</text>
+      </g>
+      <g fill="#235db2">
+        <text x="330" y="81">L<tspan dy="6" font-size="18">Q</tspan></text>
+        <text x="330" y="191">W<tspan dy="6" font-size="18">Q</tspan></text>
+      </g>
+      <g fill="#08745f">
+        <text x="560" y="81" font-style="normal">1 − <tspan font-style="italic">π</tspan><tspan dy="6" font-size="18">0</tspan></text>
+        <text x="560" y="174" font-size="22" font-style="normal">1</text>
+        <path d="M546 179h28" stroke="#08745f" stroke-width="1.5"/>
+        <text x="560" y="199" font-size="24">μ</text>
+      </g>
+    </g>
+  </g>
+</svg>

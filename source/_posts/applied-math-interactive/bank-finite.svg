@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="240" viewBox="0 0 720 240" role="img" aria-labelledby="title">
+<title id="title">容量为 3 的单窗口排队状态图，状态 3 已满员，蓝色向右为到达，橙色向左为离开</title>
+<rect width="720" height="240" rx="14" fill="#f7faff"/>
+<defs><marker id="tip0" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#215fc9"/></marker><marker id="tip1" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#b74f0a"/></marker></defs>
+<g font-family="Arial,Microsoft YaHei,sans-serif" text-anchor="middle" font-size="21">
+<text x="360" y="27" fill="#215fc9">顾客到达 → 每小时 4 人</text>
+<text x="360" y="228" fill="#b74f0a">← 服务完成　每小时 6 人</text>
+<g transform="translate(100 120)">
+<circle r="33" fill="white" stroke="#63768a" stroke-width="2"/>
+<text y="10" font-size="29" fill="#183956">0</text>
+<path d="M29 -18 Q72 -84 116 -18" fill="none" stroke="#215fc9" stroke-width="3" marker-end="url(#tip0)"/>
+<path d="M116 18 Q72 84 29 18" fill="none" stroke="#b74f0a" stroke-width="3" marker-end="url(#tip1)"/>
+<text x="72" y="-60" fill="#215fc9">4</text><text x="72" y="76" fill="#b74f0a">6</text></g>
+<g transform="translate(245 120)">
+<circle r="33" fill="white" stroke="#63768a" stroke-width="2"/>
+<text y="10" font-size="29" fill="#183956">1</text>
+<path d="M29 -18 Q72 -84 116 -18" fill="none" stroke="#215fc9" stroke-width="3" marker-end="url(#tip0)"/>
+<path d="M116 18 Q72 84 29 18" fill="none" stroke="#b74f0a" stroke-width="3" marker-end="url(#tip1)"/>
+<text x="72" y="-60" fill="#215fc9">4</text><text x="72" y="76" fill="#b74f0a">6</text></g>
+<g transform="translate(390 120)">
+<circle r="33" fill="white" stroke="#63768a" stroke-width="2"/>
+<text y="10" font-size="29" fill="#183956">2</text>
+<path d="M29 -18 Q72 -84 116 -18" fill="none" stroke="#215fc9" stroke-width="3" marker-end="url(#tip0)"/>
+<path d="M116 18 Q72 84 29 18" fill="none" stroke="#b74f0a" stroke-width="3" marker-end="url(#tip1)"/>
+<text x="72" y="-60" fill="#215fc9">4</text><text x="72" y="76" fill="#b74f0a">6</text></g>
+<g transform="translate(535 120)">
+<circle r="33" fill="#ffebed" stroke="#bb304b" stroke-width="2"/>
+<text y="10" font-size="29" fill="#a02038">3</text>
+<text x="98" y="-6" fill="#a02038">已满员</text>
+<text x="98" y="22" font-size="17" fill="#754557">新顾客离开</text>
+</g></g></svg>

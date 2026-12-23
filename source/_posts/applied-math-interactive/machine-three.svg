@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" height="196" viewBox="0 0 690 196" role="img" aria-labelledby="title">
+<title id="title">三台机器维修模型：从状态 2 出发的两种跳转</title>
+<rect width="690" height="196" rx="16" fill="#f7f9fc"/>
+<g stroke-width="2.5">
+<circle cx="75" cy="102" r="44" fill="#fff2de" stroke="#bf5700"/>
+<circle cx="345" cy="102" r="44" fill="#eaf0f8" stroke="#415b78"/>
+<circle cx="615" cy="102" r="44" fill="#e5efff" stroke="#245edb"/>
+<path d="M300 102H137" stroke="#bf5700"/><path d="M390 102H553" stroke="#245edb"/>
+</g>
+<path d="M121 102L140 94V110Z" fill="#bf5700"/><path d="M569 102L550 94V110Z" fill="#245edb"/>
+<g text-anchor="middle" font-family="Arial,Microsoft YaHei,sans-serif" fill="#213956" font-size="19">
+<text x="345" y="37">当前状态</text>
+<g font-size="32" font-weight="bold"><text x="75" y="113">1</text><text x="345" y="113">2</text><text x="615" y="113">3</text></g>
+<g fill="#a64b00"><text x="210" y="82">A 或 B 故障</text><text x="210" y="132">速率 3 + 3 = 6</text></g>
+<g fill="#245edb"><text x="480" y="82">C 修好</text><text x="480" y="132">速率 2</text></g>
+<text x="75" y="177">1 台正常</text><text x="345" y="177">2 台正常</text><text x="615" y="177">3 台正常</text>
+</g></svg>

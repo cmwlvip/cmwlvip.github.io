@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="245" viewBox="0 0 760 245" role="img" aria-labelledby="title">
+<title id="title">单窗口排队，3 人等候、1 人办理业务，系统内共有 4 人</title>
+<defs>
+<marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#627893"/></marker>
+<style>
+text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;text-anchor:middle;font-size:19px;fill:#233957}
+.math,.math tspan{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:27px}
+.math .sub{font-size:17px}
+.math .op{font-style:normal}
+.arrow{fill:none;stroke:#627893;stroke-width:2.3;marker-end:url(#tip)}
+.green{fill:#08775d}.blue{fill:#235bb4}
+</style>
+</defs>
+<rect width="760" height="245" rx="18" fill="#f8fafd"/>
+<defs>
+<g id="person"><circle cy="-17" r="15"/><path d="M-22 27v-9a22 22 0 0 1 44 0v9q0 4-4 4h-36q-4 0-4-4"/></g>
+</defs>
+<rect x="147" y="52" width="272" height="129" rx="16" fill="#e9f2ff" stroke="#83a9e8" stroke-dasharray="6 5" stroke-width="1.7"/>
+<rect x="432" y="52" width="177" height="129" rx="16" fill="#def5ed" stroke="#9cd9c6"/>
+<g fill="#336ed3">
+<use href="#person" x="199" y="104"/><use href="#person" x="283" y="104"/><use href="#person" x="367" y="104"/>
+</g>
+<use href="#person" x="488" y="104" fill="#109574"/>
+<g transform="translate(526 72)">
+<rect width="60" height="66" rx="7" fill="#fff" stroke="#459c88" stroke-width="2"/>
+<rect x="7" y="7" width="46" height="31" rx="3" fill="#c4e9df"/>
+<path d="M-4 43H64" stroke="#327e72" stroke-width="6" stroke-linecap="round"/>
+<path d="M23 54H37" stroke="#77b9ab" stroke-width="3" stroke-linecap="round"/>
+</g>
+<text x="283" y="166" class="blue">排队等候 · 3 人</text>
+<text x="520" y="166" class="green">办理业务 · 1 人</text>
+<text x="74" y="88">顾客到达</text><text x="685" y="88">办完离开</text>
+<path class="arrow" d="M22 107H129"/><path class="arrow" d="M626 107H738"/>
+<text class="math blue" x="74" y="140">λ</text><text class="math green" x="685" y="140">μ</text>
+<path d="M147 191v9h462v-9" stroke="#94a9c1" stroke-width="1.6" fill="none"/>
+<text x="378" y="228" font-weight="bold">系统内共 4 人</text>
+<text x="378" y="33">银行单窗口</text>
+</svg>

@@ -45,11 +45,23 @@ function panel(title) {
   return { settings, controls, visual, status };
 }
 
+function setQueueNotation(node, text) {
+  const parts = text.split(/([LW])_Q/);
+  node.replaceChildren(...parts.map((part, i) => {
+    if (i % 2 === 0) return part;
+    const symbol = el('i', part);
+    symbol.append(el('sub', 'Q'));
+    return symbol;
+  }));
+}
+
 function metricGrid(items) {
   const grid = el('div', '', { class: 'metrics' });
   for (const [name, val, cls = ''] of items) {
     const card = el('div', '', { class: 'metric' + (cls ? ' ' + cls : '') });
-    card.append(el('span', name), el('strong', val));
+    const label = el('span');
+    setQueueNotation(label, name);
+    card.append(label, el('strong', val));
     grid.append(card);
   }
   return grid;
@@ -535,30 +547,212 @@ function markov() {
 }
 
 /* ---------------- 5. M/M/1 Queueing Lab ---------------- */
+function rateInputs(view, names, defaults, update) {
+  const inputs = defaults.map(v => el('input','',{type:'range',min:1,max:12,value:v}));
+  const outputs = names.map(() => el('strong'));
+  function read() {
+    const rates = inputs.map(input => Number(input.value));
+    rates.forEach((v,i) => outputs[i].textContent = v + ' / 小时');
+    update(...rates);
+  }
+  inputs.forEach((input,i) => {
+    input.oninput = read;
+    view.settings.append(lbl(names[i],input),outputs[i]);
+  });
+  return read;
+}
+
+function machine() {
+  const view = panel('机器的长期占比与流量平衡');
+  root.className = 'machine';
+  const chart = s('svg', {viewBox:'0 0 560 284',role:'img'});
+  const defs = s('defs');
+  const marker = s('marker',{id:'tip',markerWidth:6,markerHeight:6,refX:5.7,refY:3,orient:'auto'});
+  marker.append(s('path',{d:'M0 0L6 3 0 6Z',fill:'var(--muted)'}));
+  defs.append(marker);
+  chart.append(defs);
+  function label(x,y,size,text='',weight=400) {
+    const node=s('text',{x,y,'font-size':size,'font-weight':weight,'text-anchor':'middle',fill:'var(--ink)'},text);
+    chart.append(node);
+    return node;
+  }
+  for(const d of ['M167 109 Q280 18 393 109','M393 175 Q280 266 167 175']){
+    chart.append(s('path',{d,fill:'none',stroke:'var(--muted)','stroke-width':3.6,'marker-end':'url(#tip)'}));
+  }
+  const shares = [100,460].map((cx,i)=>{
+    const color=i?'#ed8b24':'#397cf6';
+    chart.append(s('circle',{cx,cy:142,r:75,stroke:color,'stroke-width':2,fill:color,'fill-opacity':.12}));
+    label(cx,126,24,i?'故障':'正常');
+    return label(cx,168,30,'',700);
+  });
+  const out=label(280,33,22), into=label(280,267,22);
+  const equation=el('div','',{class:'flow-eq'});
+  const times=el('p');
+  view.visual.append(chart,equation,times);
+  const read=rateInputs(view,['故障速率 λ','修复速率 μ'],[2,3],(a,b)=>{
+    const x=b/(a+b), y=a/(a+b);
+    const flow=(a*x).toFixed(3);
+    shares[0].textContent=(100*x).toFixed(1)+'%';
+    shares[1].textContent=(100*y).toFixed(1)+'%';
+    out.textContent='流出 '+flow;
+    into.textContent='流入 '+flow;
+    chart.setAttribute('aria-label','正常 '+shares[0].textContent+'，故障 '+shares[1].textContent+'，每小时流入与流出均为 '+flow);
+    equation.replaceChildren();
+    for(const [p,rate,desc] of [[x,a,'流出 · 发生故障'],[y,b,'流入 · 完成修复']]){
+      const term=el('div');
+      term.append(el('b',p.toFixed(3)+' × '+rate),el('small',desc));
+      if(equation.childElementCount) equation.append(el('span',Number(x.toFixed(3))*a===Number(y.toFixed(3))*b?'=':'≈'));
+      equation.append(term);
+    }
+    times.textContent='平均运行 '+fmt(60/a,2)+' 分钟，平均维修 '+fmt(60/b,2)+' 分钟';
+    view.status.textContent='稳态下，平均每小时发生故障和完成修复各 '+flow+' 次。';
+  });
+  read();
+}
+
+function events() {
+  const view=panel('银行单窗口 · 每次推进到下一个事件');
+  let lam,mu,timer,history;
+  const play=btn('自动运行',()=> {
+    if(timer) stop();
+    else { timer=setInterval(next,900); play.textContent='暂停'; }
+  });
+  function stop(){
+    clearInterval(timer);
+    timer=null;
+    play.textContent='自动运行';
+  }
+  function reset(){
+    stop();
+    history=[{t:0,n:0}];
+    draw('开始营业，窗口空闲。');
+  }
+  function next(){
+    const {t,n}=history.at(-1);
+    const rate=lam+(n ? mu : 0);
+    const dt=-Math.log1p(-Math.random())*60/rate;
+    const arrival=Math.random()<lam/rate;
+    history.push({t:t+dt,n:n+(arrival?1:-1)});
+    if(history.length>31)history.shift();
+    draw('经过 '+fmt(dt,2)+' 分钟，'+(arrival?'一位顾客到达':'一位顾客办完离开')+'，系统人数 '+n+' → '+history.at(-1).n+'。');
+  }
+  function draw(message){
+    const {t,n}=history.at(-1);
+    const waiting=Math.max(0,n-1);
+    const scene=el('div','',{class:'bank'});
+    scene.append(el('b',n?'窗口 · 服务中':'窗口 · 空闲'));
+    const line=el('span',waiting?'':'无人等候');
+    for(let i=0;i<Math.min(10,waiting);i++)line.append(el('i'));
+    if(waiting>10)line.append('另有 '+(waiting-10)+' 人');
+    scene.append(line);
+    const max=Math.max(4,...history.map(v=>v.n));
+    const begin=history[0].t, end=t+Math.max(1,(t-begin)*.05);
+    const x=v=>38+424*(v-begin)/(end-begin), y=v=>119-96*v/max;
+    const chart=s('svg',{viewBox:'0 0 500 155',class:'plot',role:'img','aria-label':'最近 30 次事件的系统人数，横轴为营业时间（分钟）'});
+    for(const v of [0,Math.floor(max/2),max]){
+      chart.append(s('line',{x1:38,x2:462,y1:y(v),y2:y(v),class:'grid'}),s('text',{x:31,y:y(v)+5,'text-anchor':'end'},v+''));
+    }
+    let path='M38 '+y(history[0].n);
+    for(const point of history.slice(1))path+=' H'+x(point.t)+' V'+y(point.n);
+    chart.append(s('path',{d:path,fill:'none',stroke:'var(--a)','stroke-width':3}),
+      s('circle',{cx:x(t),cy:y(n),r:5,fill:'var(--e)'}),
+      s('text',{x:38,y:14},'系统人数 · 最近 30 次事件'),
+      s('text',{x:38,y:145},fmt(begin,1)),s('text',{x:250,y:145,'text-anchor':'middle'},'营业时间（分钟）'),
+      s('text',{x:462,y:145,'text-anchor':'end'},fmt(t,2)));
+    view.visual.replaceChildren(scene,metricGrid([['营业时间',fmt(t,2)+' 分钟'],['系统人数',n+' 人'],['服务中',n?'1 人':'0 人'],['排队等候',waiting+' 人']]),chart);
+    view.status.textContent=message+' 下一事件平均还需 '+fmt(60/(lam+(n?mu:0)),2)+' 分钟。';
+  }
+  const read=rateInputs(view,['到达率 λ','服务率 μ'],[4,6],(a,b)=>{lam=a;mu=b;reset()});
+  view.controls.append(btn('下一事件',next),play,btn('重置',reset));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  window.addEventListener('pagehide',stop);
+  read();
+}
+
+function finiteMetrics(lambda, mu, capacity) {
+  const rho = lambda / mu;
+  const weights = Array.from({ length: capacity + 1 }, (_, n) => rho ** n);
+  const sum = weights.reduce((a, b) => a + b, 0);
+  const probabilities = weights.map(w => w / sum);
+  const admitted = 1 - probabilities[capacity];
+  const rate = lambda * admitted;
+  const L = probabilities.reduce((a, p, n) => a + n * p, 0);
+  const Lq = L - (1 - probabilities[0]);
+  return { rho, probabilities, admitted, rate, L, Lq, wait: 60 * Lq / rate, stay: 60 * L / rate };
+}
+
+function finiteQueue() {
+  const view = panel('有限容量排队 · 银行窗口');
+  const fields = [['到达率 λ', 4, 12], ['服务率 μ', 6, 12], ['容量 N', 3, 10]];
+  const sliders = fields.map(([name, value, max]) => {
+    const slider = el('input', '', { type: 'range', min: 1, max, value });
+    const label = lbl(name, slider);
+    label.append(el('strong'));
+    slider.addEventListener('input', render);
+    view.controls.append(label);
+    return slider;
+  });
+  view.settings.append(el('span', '速率单位为人/小时，容量含正在办理业务的顾客。'), btn('重置', () => {
+    sliders.forEach((slider, i) => { slider.value = fields[i][1]; });
+    render();
+  }));
+  function render() {
+    const [lambda, mu, capacity] = sliders.map(slider => {
+      slider.nextElementSibling.textContent = slider.value;
+      return Number(slider.value);
+    });
+    const m = finiteMetrics(lambda, mu, capacity);
+    const pct = p => p > 0 && p < 0.00005 ? '<0.01%' : fmt(100 * p, 2) + '%';
+    const chart = el('div', '', { class: 'finite-bars' });
+    m.probabilities.forEach((p, n) => {
+      const row = el('div');
+      const track = el('span');
+      const bar = el('b');
+      bar.style.width = (100 * p) + '%';
+      track.append(bar);
+      row.append(el('span', n + ' 人' + (n === capacity ? ' · 满员' : '')), track, el('strong', pct(p)));
+      chart.append(row);
+    });
+    view.visual.replaceChildren(el('strong', '稳态下银行内的人数分布'), chart, metricGrid([
+      ['成功进入', pct(m.admitted)], ['被拒绝', pct(1 - m.admitted)], ['有效到达率', fmt(m.rate, 2) + ' 人/时'],
+      ['排队人数 L_Q', fmt(m.Lq, 2)], ['等待时间 W_Q', fmt(m.wait, 2) + ' 分'], ['停留时间 W', fmt(m.stay, 2) + ' 分']
+    ]));
+    view.status.textContent = 'ρ = ' + fmt(m.rho, 3) + '。' + (lambda === mu
+      ? '每种人数出现的概率相同，共有 ' + (capacity + 1) + ' 种状态。'
+      : lambda > mu ? '人数越多，稳态概率越大。满员后新顾客无法进入，系统仍有稳态。'
+        : '每增加一人，稳态概率就变为前一项的 ' + pct(m.rho) + '。');
+  }
+  render();
+}
+
 function queue() {
   const view = panel('M/M/1 排队论稳态指标实时调参面板');
-  let lam = 25, mu = 30, unit = '小时';
-
-  const lamSlider = el('input', '', { type: 'range', min: '1', max: '58', step: '0.5', value: '25' });
-  const muSlider = el('input', '', { type: 'range', min: '2', max: '60', step: '0.5', value: '30' });
-  const lamOut = el('strong', '25');
-  const muOut = el('strong', '30');
-
+  const presets = [
+    ['银行窗口', 4, 6, '小时'],
+    ['学林街馒头店', 25, 30, '小时'],
+    ['有限容量例题（无限容量近似）', 2, 2.5, '分钟']
+  ];
+  let lam, mu, unit;
+  const lamSlider = el('input', '', { type: 'range', min: '1' });
+  const muSlider = el('input', '', { type: 'range', min: '2' });
+  const lamOut = el('strong');
+  const muOut = el('strong');
   lamSlider.addEventListener('input', () => { lam = Number(lamSlider.value); render(); });
   muSlider.addEventListener('input', () => { mu = Number(muSlider.value); render(); });
 
-  const preset1 = btn('学林街馒头店 (λ=25, μ=30 /时)', () => {
-    lam = 25; mu = 30; unit = '小时';
-    lamSlider.max = 58; muSlider.max = 60; lamSlider.step = 0.5; muSlider.step = 0.5;
-    lamSlider.value = lam; muSlider.value = mu; render();
-  });
-  const preset2 = btn('有限容量近似 (λ=2, μ=2.5 /分)', () => {
-    lam = 2; mu = 2.5; unit = '分钟';
-    lamSlider.max = 5; muSlider.max = 5; lamSlider.step = 0.1; muSlider.step = 0.1;
-    lamSlider.value = lam; muSlider.value = mu; render();
-  });
+  function applyPreset(index) {
+    [, lam, mu, unit] = presets[index];
+    const minutes = unit === '分钟';
+    lamSlider.max = minutes ? 5 : 58;
+    muSlider.max = minutes ? 5 : 60;
+    lamSlider.step = muSlider.step = minutes ? 0.1 : 0.5;
+    lamSlider.value = lam;
+    muSlider.value = mu;
+    render();
+  }
 
-  view.settings.append(preset1, preset2);
+  const scene = sel(presets.map(([name], i) => [i, name]), applyPreset);
+  view.settings.append(lbl('选择场景 ', scene));
   view.controls.append(lbl('到达率 λ ', lamSlider), lamOut, lbl('服务率 μ ', muSlider), muOut);
 
   function render() {
@@ -580,12 +774,12 @@ function queue() {
     chart.append(s('line', { x1: padL, y1: padT, x2: padL, y2: Hsvg - padB, class: 'axis' }));
 
     const sx = r => padL + Math.min(1, r) * (Wsvg - padL - padR);
-    const maxL = 15;
+    const maxL = stable ? Math.max(15, L * 1.15) : 15;
     const sy = v => padT + (1 - Math.min(maxL, v) / maxL) * (Hsvg - padT - padB);
 
     let dPath = '';
-    for (let i = 0; i <= 94; i++) {
-      const r = i / 100;
+    for (let i = 0; i <= 100; i++) {
+      const r = maxL / (1 + maxL) * i / 100;
       const lv = r / (1 - r);
       dPath += (i ? 'L' : 'M') + sx(r).toFixed(1) + ' ' + sy(lv).toFixed(1) + ' ';
     }
@@ -597,25 +791,25 @@ function queue() {
       const cx = sx(rho), cy = sy(L);
       chart.append(s('line', { x1: cx, y1: cy, x2: cx, y2: Hsvg - padB, stroke: 'var(--e)', 'stroke-dasharray': '3 3' }));
       chart.append(s('circle', { cx, cy, r: 5.5, fill: 'var(--e)' }));
-      chart.append(s('text', { x: Math.min(Wsvg - 90, cx + 8), y: Math.max(padT + 14, cy - 6), 'font-size': 11.5, fill: 'var(--e)', 'font-weight': 700 },
+      chart.append(s('text', { x: Math.min(Wsvg - 144, cx + 8), y: Math.max(padT + 14, cy - 6), 'font-size': 11.5, fill: 'var(--e)', 'font-weight': 700 },
         `ρ=${rho.toFixed(3)}, L=${L.toFixed(2)}`));
     }
 
     const cards = metricGrid([
       ['负载因子 ρ', rho.toFixed(3), stable ? (rho > 0.85 ? 'warn' : 'ok') : 'warn'],
-      ['空闲概率 p₀', stable ? p0.toFixed(3) : '0（爆队）', stable ? 'ok' : 'warn'],
+      ['空闲概率 π₀', stable ? p0.toFixed(3) : '无稳态', stable ? 'ok' : 'warn'],
       ['系统人数 L', fmt(L, 3)],
       ['排队人数 L_Q', fmt(Lq, 3)],
       [`系统时间 W (${unit})`, fmt(W, 4)],
       [`等待时间 W_Q (${unit})`, fmt(Wq, 4)]
     ]);
 
-    view.visual.replaceChildren(chart, cards);
-    view.status.textContent = stable
+    view.visual.replaceChildren(chart, ...(stable ? [cards] : []));
+    setQueueNotation(view.status, stable
       ? `系统稳态成立（ρ = ${rho.toFixed(3)} < 1）。验证 Little 公式：λ·W = ${(lam * W).toFixed(3)} = L，λ·W_Q = ${(lam * Wq).toFixed(3)} = L_Q。`
-      : '警告：ρ ≥ 1（到达率不小于服务率），队伍将无限增长，不存在稳态分布！';
+      : '警告：ρ ≥ 1（到达率不小于服务率），无限容量系统不存在稳态分布。');
   }
-  render();
+  applyPreset(scene.value);
 }
 
 /* ---------------- Frame Theme & Height Sync ---------------- */
@@ -764,7 +958,7 @@ function weatherSquare() {
   select(0, 1);
 }
 
-const demos = new Map(Object.entries({ golden, descent, lsq, weather, weatherSquare, markov, queue }));
+const demos = new Map(Object.entries({ golden, descent, lsq, weather, weatherSquare, markov, machine, events, queue, finiteQueue }));
 const demo = demos.get(new URLSearchParams(location.search).get('demo'));
 if (demo) {
   demo();
