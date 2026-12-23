@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="202" viewBox="0 0 620 202" role="img" aria-labelledby="title">
+<title id="title">正常状态 0 以每小时 2 的速率发生故障，故障状态 1 以每小时 3 的速率修复</title>
+<rect width="620" height="202" rx="14" fill="#f7f9fc"/>
+<g stroke-width="2.5">
+<circle cx="100" cy="101" r="63" fill="#e0f3ee" stroke="#138068"/>
+<circle cx="520" cy="101" r="63" fill="#fde9ed" stroke="#bf3957"/>
+</g>
+<g fill="none" stroke-width="3">
+<path d="M158 74Q310 34 452 72" stroke="#bf3957"/>
+<path d="M462 128Q310 168 168 130" stroke="#138068"/>
+</g>
+<path d="M460 74L440 78L445 61Z" fill="#bf3957"/>
+<path d="M160 128L180 124L175 141Z" fill="#138068"/>
+<g text-anchor="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="20">
+<g fill="#a32946"><text x="310" y="36">发生故障 · 2 次/小时</text><text x="520" y="98" font-size="26" font-weight="bold">故障</text><text x="520" y="126">状态 1</text></g>
+<g fill="#096751"><text x="310" y="181">维修完成 · 3 次/小时</text><text x="100" y="98" font-size="26" font-weight="bold">正常</text><text x="100" y="126">状态 0</text></g>
+</g></svg>
