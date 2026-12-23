@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="532" viewBox="0 0 760 532" role="img" aria-labelledby="title">
+<title id="title">有限容量单窗口，平均排队人数等于系统平均人数减去窗口忙碌概率，人数除以有效到达率得到时间</title>
+<defs>
+<marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#627893"/></marker>
+<style>
+text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;text-anchor:middle;font-size:19px;fill:#233957}
+.math,.math tspan{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:27px}
+.math .sub{font-size:17px}
+.math .op{font-style:normal}
+.arrow{fill:none;stroke:#627893;stroke-width:2.3;marker-end:url(#tip)}
+.green{fill:#08775d}.blue{fill:#235bb4}
+.changed{fill:#ac460c}
+</style>
+</defs>
+<rect width="760" height="532" rx="18" fill="#f8fafd"/>
+<rect x="175" y="14" width="410" height="88" rx="15" fill="#eeeafa" stroke="#cfc6ef"/>
+<text x="380" y="44" font-weight="bold">有限容量稳态分布（0 ≤ n ≤ N）</text>
+<text class="math" x="380" y="80">π<tspan class="sub" dy="6">n</tspan><tspan class="op" dy="-6"> = </tspan>π<tspan class="sub" dy="6">0</tspan><tspan dy="-6">ρ</tspan><tspan class="sub" dy="-10">n</tspan></text>
+<path class="arrow" d="M380 102V137H163V170"/>
+<text x="260" y="128">取数学期望</text>
+<rect x="28" y="174" width="270" height="122" rx="15" fill="#edf1f8" stroke="#c6d3e5"/>
+<text x="163" y="206" font-weight="bold" class="">系统平均人数</text>
+<rect x="462" y="174" width="270" height="122" rx="15" fill="#eaf3ff" stroke="#accbf5"/>
+<text x="597" y="206" font-weight="bold" class="blue">平均排队人数</text>
+<rect x="28" y="392" width="270" height="122" rx="15" fill="#edf1f8" stroke="#c6d3e5"/>
+<text x="163" y="424" font-weight="bold" class="">平均逗留时间</text>
+<rect x="462" y="392" width="270" height="122" rx="15" fill="#eaf3ff" stroke="#accbf5"/>
+<text x="597" y="424" font-weight="bold" class="blue">平均等待时间</text>
+<text class="math" x="106" y="259">L =</text>
+<text class="math changed" x="159" y="259">∑</text>
+<text class="math changed" x="159" y="231"><tspan class="sub">N</tspan></text>
+<text class="math changed" x="159" y="283"><tspan class="sub">n = 0</tspan></text>
+<text class="math" x="211" y="259">nπ<tspan class="sub" dy="6">n</tspan></text>
+<text class="math" x="597" y="259">L<tspan class="sub" dy="6">Q</tspan><tspan class="op" dy="-6"> = </tspan>L − (1 − π<tspan class="sub" dy="6">0</tspan><tspan class="op" dy="-6">)</tspan></text>
+<text class="math" x="137" y="477">W =</text><text class="math" x="201" y="461">L</text><path d="M180 469h42" stroke="#233957" stroke-width="1.6"/><text class="math changed" x="201" y="494">λ<tspan class="sub" dy="6">e</tspan></text>
+<text class="math" x="563" y="477">W<tspan class="sub" dy="6">Q</tspan><tspan class="op" dy="-6"> = </tspan></text><text class="math" x="639" y="455">L<tspan class="sub" dy="6">Q</tspan></text><path d="M612 469h54" stroke="#233957" stroke-width="1.6"/><text class="math changed" x="639" y="494">λ<tspan class="sub" dy="6">e</tspan></text>
+<path class="arrow" d="M298 249H458"/><path class="arrow" d="M298 467H458"/>
+<path class="arrow" d="M163 296V388"/><path class="arrow" d="M597 296V388"/>
+<text x="380" y="216" class="green">扣除服务人数</text>
+<text x="380" y="428" class="green">扣除服务时间</text>
+<rect x="320" y="229" width="120" height="40" rx="10" fill="#ffead5"/>
+<text class="math changed" x="380" y="256">− (1 − π<tspan class="sub" dy="6">0</tspan><tspan class="op" dy="-6">)</tspan></text>
+<rect x="345" y="435" width="70" height="67" rx="10" fill="#dcf5eb"/>
+<text class="math" x="364" y="474">−</text><text class="math" x="393" y="459"><tspan class="op">1</tspan></text><path d="M380 467h26" stroke="#233957" stroke-width="1.6"/><text class="math" x="393" y="492">μ</text>
+<text class="math" x="211" y="350">÷ λ<tspan class="sub" dy="6">e</tspan></text><text class="math" x="645" y="350">÷ λ<tspan class="sub" dy="6">e</tspan></text>
+<rect x="267" y="307" width="226" height="74" rx="13" fill="#ffead5"/>
+<text x="380" y="332" class="changed">有效到达率</text>
+<text x="380" y="364" class="math changed">λ<tspan class="sub" dy="6">e</tspan><tspan class="op" dy="-6"> = </tspan>λ(1 − π<tspan class="sub" dy="6">N</tspan><tspan class="op" dy="-6">)</tspan></text>
+</svg>
