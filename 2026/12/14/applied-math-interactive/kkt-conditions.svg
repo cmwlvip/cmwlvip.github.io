@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="464" viewBox="0 0 680 464">
+<style>
+:root{--ink:#213448;--bg:#edf3f9;--ok:#edf9f3;--line:#8196ab}
+@media(prefers-color-scheme:dark){:root{--ink:#e1ebf6;--bg:#243445;--ok:#173a34;--line:#9cb5cb}}
+rect{fill:var(--bg);stroke:var(--line);stroke-width:2}
+.check{fill:var(--ok);stroke:#54aa89}
+text{text-anchor:middle;fill:var(--ink);font:22px system-ui,sans-serif}
+.math{font:italic 24px Georgia,serif}
+</style>
+<path d="M165 91 V111 H515 V91 M340 111 V132 M340 215 V235 M165 256 V235 H515 V256 M340 235 V351 M165 371 V351 H515 V371" fill="none" stroke="var(--line)" stroke-width="3"/>
+<g transform="translate(165 8)"><rect x="-154" width="308" height="83" rx="12" class="input"/><text y="32">目标函数</text><text class="math" y="65">min f(x)</text></g>
+<g transform="translate(515 8)"><rect x="-154" width="308" height="83" rx="12" class="input"/><text y="32">不等式约束</text><text class="math" y="65">g(x) ≥ 0</text></g>
+<g transform="translate(340 132)"><rect x="-154" width="308" height="83" rx="12" class="input"/><text y="32">引入拉格朗日乘子</text><text class="math" y="65">L = f(x) − λg(x)</text></g>
+<g transform="translate(165 256)"><rect x="-154" width="308" height="83" rx="12" class="check"/><text y="32">原始可行性</text><text class="math" y="65">g(x) ≥ 0</text></g>
+<g transform="translate(515 256)"><rect x="-154" width="308" height="83" rx="12" class="check"/><text y="32">对偶可行性</text><text class="math" y="65">λ ≥ 0</text></g>
+<g transform="translate(165 371)"><rect x="-154" width="308" height="83" rx="12" class="check"/><text y="32">平稳性</text><text class="math" y="65">∇f(x) − λ∇g(x) = 0</text></g>
+<g transform="translate(515 371)"><rect x="-154" width="308" height="83" rx="12" class="check"/><text y="32">互补松弛</text><text class="math" y="65">λg(x) = 0</text></g>
+</svg>

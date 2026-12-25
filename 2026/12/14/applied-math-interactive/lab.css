@@ -1,3 +1,9 @@
+.contour-layout { display:grid; align-items:center; gap:12px; }
+.contour-key { padding:14px; background:var(--panel); border:1px solid var(--border); border-radius:10px; }
+.contour-key strong { display:block; font-size:1.09rem; text-align:center; }
+@media(min-width:680px) {
+  .contour-layout:has(.contour-key:not([hidden])) { grid-template-columns:minmax(0,1fr) 245px; }
+}
 :root {
   color-scheme: light;
   --surface: #f7f9fb;
