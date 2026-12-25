@@ -958,7 +958,154 @@ function weatherSquare() {
   select(0, 1);
 }
 
-const demos = new Map(Object.entries({ golden, descent, lsq, weather, weatherSquare, markov, machine, events, queue, finiteQueue }));
+function kkt() {
+  const view = panel('谷底还能走到吗？');
+  const side = sel([['1','下界 x ≥ b'],['-1','上界 x ≤ b']],draw);
+  const slider = el('input','',{type:'range',min:0,max:4,step:0.1,value:3});
+  const value = el('output');
+  slider.addEventListener('input',draw);
+  view.settings.append(lbl('约束',side),lbl('边界 b',slider),value);
+  for(const b of [3,2,1]) view.controls.append(btn('b = '+b,()=>{slider.value=b;draw();}));
+  const plot = s('svg',{viewBox:'0 0 420 232',role:'img',style:'display:block;width:100%;max-width:560px;margin:auto;fill:var(--ink);font-size:16px'});
+  const result = el('p');
+  view.visual.append(plot,result);
+  function draw(){
+    const b = Number(slider.value), sign = Number(side.value);
+    const x = sign===1 ? Math.max(2,b) : Math.min(2,b);
+    const slope = 2*(x-2), lambda = sign*slope;
+    const fmt = n => Number(n.toFixed(2));
+    const X = t => 50+80*t, Y = t => 193-35*(t-2)**2;
+    const boundary = X(b);
+    value.textContent = b.toFixed(1);
+    plot.setAttribute('aria-label','抛物线的谷底在 2，边界在 '+b+'，最优点在 '+x);
+    plot.replaceChildren(
+      s('rect',{x:sign===1?boundary:20,y:34,width:sign===1?400-boundary:boundary-20,height:159,fill:'var(--b)',opacity:.13}),
+      s('path',{d:'M20 193 H400',stroke:'var(--muted)'}),
+      s('path',{d:'M50 53 Q210 333 370 53',stroke:'var(--accent)','stroke-width':3,fill:'none'}),
+      s('path',{d:'M'+boundary+' 33 V193',stroke:'var(--c)','stroke-width':2,'stroke-dasharray':'5 4'}),
+      s('text',{x:boundary,y:22,'text-anchor':'middle'},'b = '+b),
+      s('circle',{cx:X(2),cy:Y(2),r:10,fill:'none',stroke:'var(--accent)','stroke-width':2}),
+      s('circle',{cx:X(x),cy:Y(x),r:7,fill:'var(--e)',stroke:'var(--panel)','stroke-width':2}));
+    for(let i=0;i<=4;i++) plot.append(s('text',{x:X(i),y:220,'text-anchor':'middle'},i));
+    plot.append(s('text',{x:398,y:220},'x'));
+    result.textContent = '最优点 x* = '+x+'　导数 f′(x*) = '+fmt(slope)+'　乘子 λ = '+fmt(lambda);
+    const gap = fmt(sign*(x-b));
+    view.status.textContent = (gap>0?'谷底在可行域内部，边界没有挡住它。':lambda===0?'边界恰好经过谷底，乘子仍为零。':'谷底在可行域外，最优点落在边界上。')+
+      '互补松弛：λ × '+(sign===1?'(x* − b)':'(b − x*)')+' = '+fmt(lambda)+' × '+gap+' = 0。';
+  }
+  view.visual.prepend(el('div','阴影为可行域 · 空心圈为谷底 · 实心球为最优点',{class:'muted'}));
+  draw();
+}
+
+function contours() {
+  const view = panel('等高线第一次碰到可行域时，函数值是多少？');
+  const slider = el('input','',{type:'range',min:0,max:4.5,step:0.05,value:3});
+  const readout = el('strong');
+  view.settings.append(lbl('半径 r',slider),readout);
+  const plot = s('svg',{viewBox:'0 0 530 440',role:'img',
+    style:'display:block;width:100%;max-width:530px;margin:auto;touch-action:pan-y;fill:var(--ink);font-size:21px'});
+  const ink = 'var(--ink)', green = 'var(--b)', red = 'var(--e)';
+  const dot = (cx,cy,r,fill) => s('circle',{cx,cy,r,fill,stroke:'var(--panel)','stroke-width':2});
+  const caption = (x,y,str) => s('text',{x,y,'text-anchor':'middle',style:'paint-order:stroke;stroke:var(--surface);stroke-width:5;stroke-linejoin:round'},str);
+  const ring = s('circle',{cx:316,cy:220,fill:'none','stroke-width':3});
+  const contact = s('circle',{cx:178,cy:220,r:18,fill:'none',stroke:green,'stroke-width':4});
+  const arc = s('path',{fill:'none',stroke:green,'stroke-width':7});
+  const intersections = s('g');
+  const handle = dot(0,220,10,red);
+  const target = s('circle',{cx:316,cy:220,fill:'none',stroke:'transparent','stroke-width':36,
+    style:'cursor:grab;touch-action:none'});
+  const gradients = s('g');
+  gradients.append(s('path',{d:'M108 150 L38 220 L108 290',fill:'none',stroke:ink,'stroke-width':2,'stroke-dasharray':'6 5'}));
+  function vector(angle,length,color,x,y,name){
+    const shaft = s('g',{transform:'translate(178 220) rotate('+angle+')',fill:color});
+    shaft.append(s('path',{d:'M0 -3 H'+(length-17)+' V-10 L'+length+' 0 l-17 10 V3 H0Z'}));
+    const label = caption(x,y,name);
+    label.style.fill = color;
+    label.style.fontWeight = '700';
+    gradients.append(shaft,label);
+  }
+  vector(-135,Math.hypot(70,70),green,127,126,'3∇g₂');
+  vector(135,Math.hypot(70,70),'var(--d)',127,330,'3∇g₁');
+  vector(180,140,red,105,207,'∇f');
+  const labels = s('g');
+  labels.append(caption(63,227,'可行域'),caption(178,187,'约束最小值点'),caption(178,263,'(0, 0)'),
+    caption(329,187,'无约束极小点'),caption(316,263,'(3, 0)'));
+  gradients.append(caption(55,317,'可行域'),caption(72,38,'g₁ = 0'),caption(72,415,'g₂ = 0'),
+    caption(316,175,'无约束极小点'),caption(316,258,'(3, 0)'),
+    s('path',{d:'M178 240 V399 H205',stroke:ink,fill:'none','stroke-width':1.6}),
+    caption(320,406,'约束最小值点 (0, 0)'));
+  plot.append(s('path',{d:'M10 52 L178 220 L10 388 Z',fill:'var(--selected)'}),
+    s('path',{d:'M10 52 L178 220 L10 388',stroke:'var(--a)','stroke-width':3,fill:'none'}),
+    s('path',{d:'M178 220 H316',stroke:ink,'stroke-dasharray':'6 5'}),
+    ring,arc,intersections,gradients,labels,contact,dot(178,220,9,green),dot(316,220,8,ink),handle,target);
+  const layout = el('div','',{class:'contour-layout'});
+  const card = el('aside','',{class:'contour-key'});
+  const equation = el('strong');
+  for(const [term,color] of [['∇f','e'],[' = '],['3∇g₁','d'],[' + '],['3∇g₂','b']]){
+    const part = el('span',term);
+    if(color) part.style.color = 'var(--'+color+')';
+    equation.append(part);
+  }
+  card.append(el('strong','KKT 平衡直觉'),el('p','1. 平稳性 · 沿虚线补成平行四边形，两条斜箭头的和就是向左的红箭头。'),equation,
+    el('p','竖直分量一上一下抵消，水平分量相加，恰好抵消向右的下降趋势 −∇f。'),
+    el('p','2. 对偶可行性 · 两个乘子均非负，λ₁ = λ₂ = 3。'),
+    el('p','3. 互补松弛 · 两条边界都经过最优点，g₁ = g₂ = 0，因此 λⱼgⱼ = 0。未接触的约束对应乘子必为零。'));
+  const hint = el('aside','',{class:'contour-key'});
+  const legend = el('div');
+  const levelText = el('span');
+  legend.append(el('strong','■ 蓝色区域',{style:'color:var(--a)'}),' 是固定的可行域。',el('br'),
+    el('strong','○ 红圈',{style:'color:var(--e)'}),levelText);
+  view.visual.append(legend);
+  layout.append(plot,card,hint);
+  view.visual.append(layout);
+  function draw(){
+    const r = Number(slider.value), radius = 46*r, level = Number((r*r).toFixed(4));
+    ring.setAttribute('r',radius);
+    target.setAttribute('r',Math.max(10,radius));
+    handle.setAttribute('cx',316+radius);
+    ring.setAttribute('stroke',red);
+    levelText.textContent = r===0 ? ' 是等高线。半径为 0 时，它缩成圆心，f = 0。' :
+      ' 是等高线。整圈上每一点的函数值都相等，f = '+level+'。'+(r>3?'绿色弧段也属于这一圈。':'');
+    contact.style.display = r===3?'':'none';
+    gradients.style.display = r===3?'':'none';
+    labels.style.display = r===3?'none':'';
+    card.hidden = r!==3;
+    hint.hidden = r===3;
+    hint.textContent = r<3?'向外拖动圆周。圆心到可行域的最短距离是 3，达到这个半径时会显示三个梯度箭头。':'向内拖动圆周。绿色圆弧会逐渐缩短，直到只剩首次接触的那一点。';
+    handle.setAttribute('fill',r===3?green:red);
+    handle.style.display = r<0.45?'none':'';
+    intersections.replaceChildren();
+    arc.removeAttribute('d');
+    if(r>3){
+      const offset = 23*(Math.sqrt(2*r*r-9)-3);
+      const x = 178-offset;
+      arc.setAttribute('d','M'+x+' '+(220-offset)+' A'+radius+' '+radius+' 0 0 0 '+x+' '+(220+offset));
+      intersections.append(dot(x,220-offset,6,green),dot(x,220+offset,6,green));
+    }
+    readout.textContent = 'r = '+r+'　f = '+level;
+    view.status.textContent = r===3?'首次接触！只有 (0, 0) 同时在圆上和可行域内，最小值为 9。':
+      r<3?'还没碰到可行域。当前函数值小于 9，没有可行点能取到这个值。':
+      '绿色圆弧都在可行域内。弧上每一点的函数值都是 '+level+'，已经超过最小值 9。';
+    view.status.style.color = r===3?green:'';
+    view.status.style.fontWeight = r===3?'700':'';
+    plot.setAttribute('aria-label',readout.textContent+'。'+view.status.textContent);
+  }
+  function setRadius(r){slider.value=String(r);draw();}
+  for(const [r,title] of [[2,'尚未接触'],[3,'首次接触'],[4,'进入可行域']]){
+    view.controls.append(btn(title,()=>setRadius(r)));
+  }
+  slider.addEventListener('input',draw);
+  target.addEventListener('pointerdown',e=>target.setPointerCapture(e.pointerId));
+  target.addEventListener('pointermove',e=>{
+    if(!target.hasPointerCapture(e.pointerId)) return;
+    const p = new DOMPoint(e.clientX,e.clientY).matrixTransform(plot.getScreenCTM().inverse());
+    const r = Math.hypot(p.x-316,p.y-220)/46;
+    setRadius(Math.abs(r-3)<0.13?3:r);
+  });
+  draw();
+}
+
+const demos = new Map(Object.entries({ golden, descent, lsq, kkt, contours, weather, weatherSquare, markov, machine, events, queue, finiteQueue }));
 const demo = demos.get(new URLSearchParams(location.search).get('demo'));
 if (demo) {
   demo();

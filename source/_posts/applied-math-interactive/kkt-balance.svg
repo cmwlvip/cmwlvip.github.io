@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="188" viewBox="0 0 620 188">
+<style>
+:root{--ink:#23354a;--good:#198553;--bad:#c53635;--area:#eaf7ef;--blue:#3274bf}
+@media(prefers-color-scheme:dark){:root{--ink:#edf5ff;--good:#63d99c;--bad:#ff8986;--area:#193e33;--blue:#8cc6ff}}
+text{font:600 19px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+</style>
+<g transform="translate(0 0)">
+<rect x="2" y="2" width="300" height="184" rx="12" fill="none" stroke="#8b9bad" stroke-opacity=".55"/>
+<path d="M105 14 H290 V140 H105Z" fill="var(--area)"/>
+<path d="M105 14 V140" stroke="#d6821c" stroke-width="5"/>
+<circle cx="131" cy="79" r="24" fill="#697c96"/>
+<path d="M131 79 H32" stroke="var(--blue)" stroke-width="6"/><path d="M32 68 l-17 11 17 11Z" fill="var(--blue)"/>
+<text x="152" y="169">下降方向向左</text></g>
+<g transform="translate(316 0)">
+<rect x="2" y="2" width="300" height="184" rx="12" fill="none" stroke="#8b9bad" stroke-opacity=".55"/>
+<path d="M105 14 H290 V140 H105Z" fill="var(--area)"/>
+<path d="M105 14 V140" stroke="#d6821c" stroke-width="5"/>
+<circle cx="131" cy="79" r="24" fill="#697c96"/>
+<path d="M131 79 H32" stroke="var(--blue)" stroke-width="6"/><path d="M32 68 l-17 11 17 11Z" fill="var(--blue)"/><path d="M131 79 H230" stroke="var(--good)" stroke-width="6"/><path d="M230 68 l17 11 -17 11Z" fill="var(--good)"/>
+<text x="152" y="169">两股作用平衡</text></g>
+</svg>
