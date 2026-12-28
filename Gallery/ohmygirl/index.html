@@ -7,7 +7,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.huangshiqing.website/img/avatar002.jpg">
 <meta property="article:published_time" content="2022-11-05T17:20:00.000Z">
-<meta property="article:modified_time" content="2026-12-25T11:03:07.254Z">
+<meta property="article:modified_time" content="2026-12-28T13:45:48.461Z">
 <meta property="article:author" content="Shiqing Huang">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://www.huangshiqing.website/img/avatar002.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/img/favicon01.png"><link rel="canonical" href="https://www.huangshiqing.website/Gallery/ohmygirl/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
@@ -363,7 +363,40 @@
   } else {
     window.loadOtherComment = loadWaline
   }
-})()</script></div><script id="canvas_nest" defer="defer" color="0,0,255" opacity="0.7" zIndex="-1" count="99" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-nest.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+})()</script></div><script>
+  // Butterfly 5.5.3 caches heading offsets until the window is resized.
+  (() => {
+    if (!window.ResizeObserver) return
+
+    let timer
+    const observer = new ResizeObserver(() => {
+      clearTimeout(timer)
+      // Let MathJax and other layout changes settle beyond Butterfly's 200 ms throttle.
+      timer = setTimeout(() => {
+        window.dispatchEvent(new Event('resize'))
+        window.dispatchEvent(new Event('scroll'))
+      }, 250)
+    })
+
+    const stop = () => {
+      clearTimeout(timer)
+      observer.disconnect()
+    }
+
+    const observeArticle = () => {
+      stop()
+      const article = document.getElementById('article-container')
+      if (article && document.querySelector('#card-toc .toc-link')) {
+        observer.observe(article)
+      }
+    }
+
+    observeArticle()
+    document.addEventListener('pjax:send', stop)
+    document.addEventListener('pjax:complete', observeArticle)
+  })()
+</script>
+<script id="canvas_nest" defer="defer" color="0,0,255" opacity="0.7" zIndex="-1" count="99" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-nest.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
 POWERMODE.shake = true;
 POWERMODE.mobile = true;
 document.body.addEventListener('input', POWERMODE);

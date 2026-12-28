@@ -1105,7 +1105,73 @@ function contours() {
   draw();
 }
 
-const demos = new Map(Object.entries({ golden, descent, lsq, kkt, contours, weather, weatherSquare, markov, machine, events, queue, finiteQueue }));
+function penaltyPlot(inside) {
+  const view = panel(inside ? '内点法 · 从右侧靠近 3' : '外点法 · 从左侧靠近 3');
+  const slider = el('input','',{type:'range',min:inside?-6:-1,max:inside?1:3,step:0.1,value:0});
+  const param = el('output');
+  const plot = s('svg',{viewBox:'0 0 420 238',role:'img',style:'display:block;width:100%;max-width:570px;margin:auto;fill:var(--ink);font-size:15px'});
+  view.settings.append(lbl(inside?'障碍因子 r':'罚因子 M',slider),param);
+  for(const power of (inside?[1,0,-2,-4,-6]:[-1,0,1,2,3])){
+    view.controls.append(btn(String(10**power),()=>{slider.value=power;draw();}));
+  }
+  view.visual.append(plot,el('div','虚线为原函数 · 实线为新函数 · 阴影为可行域',{class:'muted'}));
+  function draw(){
+    const k = 10**Number(slider.value);
+    param.textContent = Number(k.toPrecision(5));
+    slider.setAttribute('aria-valuetext',param.textContent);
+    let x = 3-1/(1+k);
+    if(inside){
+      // d = x - 3 solves 2(1+d)d² = r; r ≤ 10 brackets d in (0,2).
+      let lo=0, hi=2;
+      for(let i=0;i<50;i++){
+        const d=(lo+hi)/2;
+        if(2*(1+d)*d*d<k) lo=d;
+        else hi=d;
+      }
+      x=3+(lo+hi)/2;
+    }
+    const f = t => (t-2)**2;
+    const F = t => f(t)+(inside?k/(t-3):k*Math.max(0,3-t)**2);
+    const top = inside && k>1 ? 16 : 6;
+    const X = t => 36+91*(t-1), Y = y => 208-182*y/top;
+    const nodes = [s('rect',{x:X(3),y:26,width:182,height:182,fill:'var(--b)',opacity:.1})];
+    for(let i=0;i<=4;i++){
+      const y=top*i/4;
+      nodes.push(s('path',{d:'M36 '+Y(y)+' H400',stroke:'var(--border)',opacity:.6}),
+        s('text',{x:30,y:Y(y)+5,'text-anchor':'end'},y),
+        s('text',{x:X(i+1),y:229,'text-anchor':'middle'},i+1));
+    }
+    nodes.push(s('path',{d:'M218 25 V208',stroke:'var(--muted)','stroke-dasharray':'3 4'}),
+      s('text',{x:218,y:17,'text-anchor':'middle'},'边界 x = 3'));
+    function curve(fn,augmented){
+      const points=[];
+      for(let i=0;i<=800;i++){
+        const t=1+i/200;
+        if(!augmented || !inside || t>3) points.push(t);
+      }
+      if(inside && augmented) {
+        for(let d=1e-9;d<.01;d*=1.1) points.push(3+d);
+        points.sort((a,b)=>a-b);
+      }
+      return s('polyline',{points:points.map(t=>X(t)+','+Y(Math.min(top+1,fn(t)))).join(' '),
+        'clip-path':'url(#penalty-window)',stroke:augmented?'var(--a)':'var(--muted)',
+        'stroke-width':augmented?3:2,'stroke-dasharray':augmented?'none':'6 5',fill:'none'});
+    }
+    const clip=s('clipPath',{id:'penalty-window'});
+    clip.append(s('rect',{x:36,y:26,width:364,height:182}));
+    nodes.push(clip,curve(f,false),curve(F,true),
+      s('circle',{cx:218,cy:Y(1),r:8,fill:'none',stroke:'var(--b)','stroke-width':2}),
+      s('circle',{cx:X(x),cy:Y(F(x)),r:5,fill:'var(--e)'}));
+    plot.replaceChildren(...nodes);
+    const result='实心点 x = '+x.toFixed(6)+'　'+(inside?'距边界':'越界')+' '+Math.abs(x-3).toFixed(6)+'。空心圈为原问题最优点 (3, 1)。';
+    plot.setAttribute('aria-label',result);
+    view.status.textContent=result;
+  }
+  slider.addEventListener('input',draw);
+  draw();
+}
+
+const demos = new Map(Object.entries({ golden, descent, lsq, kkt, contours, penalty:()=>penaltyPlot(false), barrier:()=>penaltyPlot(true), weather, weatherSquare, markov, machine, events, queue, finiteQueue }));
 const demo = demos.get(new URLSearchParams(location.search).get('demo'));
 if (demo) {
   demo();
