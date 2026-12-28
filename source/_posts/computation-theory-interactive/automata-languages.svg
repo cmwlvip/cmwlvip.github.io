@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="268" viewBox="0 0 600 268">
+  <title>从有穷自动机到图灵机，识别能力逐步增强</title>
+  <g font-family="Microsoft YaHei, sans-serif" text-anchor="middle" fill="#475569">
+    <path d="M49 42V218" stroke="#8293a8" stroke-width="2"/>
+    <path d="M42 216h14l-7 12z" fill="#8293a8"/>
+    <text x="24" y="134" font-size="17" writing-mode="tb">识别能力增强</text>
+    <g transform="translate(0 8)">
+      <rect x="74" y="1" width="518" height="72" rx="12" fill="#eff6ff" stroke="#2563ad" stroke-opacity=".42"/>
+      <text x="190" y="32" font-size="21" font-weight="bold" fill="#2563ad">有穷自动机</text>
+      <text x="190" y="57" font-size="17">只记当前状态</text>
+      <path d="M296 37h55m-8-7 8 7-8 7" fill="none" stroke="#2563ad" stroke-width="2"/>
+      <text x="467" y="44" font-size="21" fill="#203047">正则语言</text>
+    </g>
+    <g transform="translate(0 97)">
+      <rect x="74" y="1" width="518" height="72" rx="12" fill="#edf9f5" stroke="#08786b" stroke-opacity=".42"/>
+      <text x="190" y="32" font-size="21" font-weight="bold" fill="#08786b">下推自动机</text>
+      <text x="190" y="57" font-size="17">增加一个栈</text>
+      <path d="M296 37h55m-8-7 8 7-8 7" fill="none" stroke="#08786b" stroke-width="2"/>
+      <text x="467" y="44" font-size="21" fill="#203047">上下文无关语言</text>
+    </g>
+    <g transform="translate(0 186)">
+      <rect x="74" y="1" width="518" height="72" rx="12" fill="#f6f2ff" stroke="#7351ad" stroke-opacity=".42"/>
+      <text x="190" y="32" font-size="21" font-weight="bold" fill="#7351ad">图灵机</text>
+      <text x="190" y="57" font-size="17">使用可读写的纸带</text>
+      <path d="M296 37h55m-8-7 8 7-8 7" fill="none" stroke="#7351ad" stroke-width="2"/>
+      <text x="467" y="44" font-size="21" fill="#203047">图灵可识别语言</text>
+    </g>
+  </g>
+</svg>

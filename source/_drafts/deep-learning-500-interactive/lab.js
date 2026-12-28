@@ -125,10 +125,10 @@ function roc() {
       const y = 1 - normCdf(t, cfg.muP, cfg.sdP);
       pts.push([x, y]);
     }
-    let auc = 0;
-    for (let i = 1; i < pts.length; i++) {
-      auc += (pts[i][0] - pts[i - 1][0]) * (pts[i][1] + pts[i - 1][1]) / 2;
-    }
+    pts.unshift([0, 0]);
+    pts.push([1, 1]);
+    // For independent Gaussian scores, AUC = P(positive > negative).
+    const auc = normCdf(cfg.muP - cfg.muN, 0, Math.hypot(cfg.sdP, cfg.sdN));
 
     const svg = s('svg', { class: 'plot', viewBox: '0 0 660 220' });
 
@@ -180,7 +180,7 @@ function roc() {
       ['查全率 Recall', (tpr * 100).toFixed(1) + '%', tpr < 0.35 ? 'warn' : 'ok'],
       ['F1-Score', f1.toFixed(3)],
       ['AUC（阈值无关）', auc.toFixed(3), 'ok'],
-      ['TP / FP / FN', `${Math.round(tp)} / ${Math.round(fp)} / ${Math.round(fn)}`]
+      ['TP / FP / FN / TN', `${Math.round(tp)} / ${Math.round(fp)} / ${Math.round(fn)} / ${Math.round(tn)}`]
     ]);
 
     view.visual.replaceChildren(svg, cards);
@@ -198,7 +198,7 @@ function activation() {
   const view = panel('激活函数、导数饱和区与深层梯度消失模拟器');
   const fns = {
     sigmoid: { name: 'Sigmoid：1/(1+e⁻ᶻ)', f: z => 1 / (1 + Math.exp(-z)), df: z => { const p = 1 / (1 + Math.exp(-z)); return p * (1 - p); }, maxD: 0.25 },
-    tanh: { name: 'Tanh：零均值双曲正切', f: z => Math.tanh(z), df: z => 1 - Math.tanh(z) ** 2, maxD: 1.0 },
+    tanh: { name: 'Tanh：双曲正切', f: z => Math.tanh(z), df: z => 1 - Math.tanh(z) ** 2, maxD: 1.0 },
     relu: { name: 'ReLU：max(0, z)', f: z => Math.max(0, z), df: z => (z > 0 ? 1 : 0), maxD: 1.0 },
     lrelu: { name: 'LeakyReLU (α=0.1)', f: z => (z > 0 ? z : 0.1 * z), df: z => (z > 0 ? 1 : 0.1), maxD: 1.0 }
   };
@@ -275,9 +275,9 @@ function activation() {
 
     view.visual.replaceChildren(svg, cards);
     if (curFn === 'sigmoid') {
-      view.status.textContent = `Sigmoid 导数最大值仅 0.25（在 z=0 处），即使不进饱和区，经过 ${depth} 层连乘后梯度也已衰减至 ${chainGrad.toExponential(2)}，深层几乎无法更新权重！`;
+      view.status.textContent = `Sigmoid 导数最大值仅 0.25（在 z=0 处），即使不进饱和区，经过 ${depth} 层连乘后梯度也已衰减至 ${chainGrad.toExponential(2)}，这里只连乘激活导数，未计权重。`;
     } else if (curFn === 'relu' && zVal <= 0) {
-      view.status.textContent = '触发 Dying ReLU！z ≤ 0 时导数恒为 0，神经元梯度彻底截断；改用 LeakyReLU 可在负半轴保留 0.1 的微小梯度。';
+      view.status.textContent = '此样本的 ReLU 梯度为 0（零点约定取 0）。若所有样本长期如此，才可能出现死神经元。改用 LeakyReLU 可在负半轴保留 0.1 的微小梯度。';
     } else {
       view.status.textContent = `${cfg.name} 在 z = ${zVal.toFixed(1)} 处导数为 ${fmt(dv, 3)}，经过 ${depth} 层反向传播后梯度保留比例为 ${chainGrad < 1e-4 && chainGrad > 0 ? chainGrad.toExponential(2) : fmt(chainGrad, 4)}。`;
     }
@@ -304,6 +304,10 @@ function conv() {
   const [inCi, vCi] = mkRange(3, 256, 1, Cin, v => { Cin = v; });
   const [inCo, vCo] = mkRange(16, 512, 16, Cout, v => { Cout = v; });
 
+  let mid = 64;
+  const [middle, midValue] = mkRange(8, 512, 8, mid, v => { mid = v; });
+  const middleLabel = lbl('堆叠中间通道', middle);
+  view.settings.append(middleLabel, midValue);
   const setPreset = (pI, pK, pS, pP, pCi, pCo) => {
     I = pI; K = pK; S = pS; P = pP; Cin = pCi; Cout = pCo;
     inI.value = I; vI.textContent = I; inK.value = K; vK.textContent = K;
@@ -313,6 +317,10 @@ function conv() {
   };
 
   view.settings.append(
+    btn('5×5 与两层 3×3', () => {
+      middle.value = midValue.textContent = mid = 64;
+      setPreset(28, 5, 1, 2, 64, 64);
+    }),
     btn('VGG 3×3 SAME', () => setPreset(32, 3, 1, 1, 64, 128)),
     btn('AlexNet 首层 11×11/4', () => setPreset(224, 11, 4, 2, 3, 96)),
     btn('GoogLeNet 5×5 对比', () => setPreset(28, 5, 1, 2, 192, 32)),
@@ -334,38 +342,38 @@ function conv() {
     const savePct = stdParams > 0 ? (1 - dwParams / stdParams) * 100 : 0;
     // Equivalent stacked 3x3 if K=5 (2 layers) or K=7 (3 layers)
     const stackCount = K === 5 ? 2 : K === 7 ? 3 : 0;
-    const stackParams = stackCount ? stackCount * 9 * Cin * Cout : 0;
-
-    const svg = s('svg', { class: 'plot', viewBox: '0 0 660 190' });
-    svg.append(s('text', { x: 330, y: 20, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 600 }, `参数量横向对比（K=${K}×${K}, C_in=${Cin}, C_out=${Cout}）`));
+    middleLabel.hidden = midValue.hidden = !stackCount;
+    const stackParams = stackCount ? 9 * mid * (Cin + Cout + (stackCount - 2) * mid) : 0;
 
     const bars = [
       ['标准卷积 (K×K×C_in×C_out)', stdParams, 'var(--a)'],
       ['深度可分离卷积 (K²C_in + C_inC_out)', dwParams, 'var(--b)']
     ];
     if (stackCount) {
-      bars.push([`堆叠 ${stackCount} 层 3×3（同感受野）`, stackParams, 'var(--c)']);
+      bars.push([`堆叠 ${stackCount} 层 3×3（中间 ${mid} 通道）`, stackParams, 'var(--c)']);
     }
 
     const maxP = Math.max(...bars.map(b => b[1]), 1);
-    bars.forEach(([name, val, col], idx) => {
-      const y = 44 + idx * 46;
-      const w = Math.max(6, (val / maxP) * 360);
-      svg.append(s('text', { x: 20, y: y + 12, 'font-size': 11.5 }, name));
-      svg.append(s('rect', { x: 245, y: y - 2, width: w, height: 22, rx: 4, fill: col, opacity: 0.85 }));
-      svg.append(s('text', { x: 252 + w, y: y + 13, 'font-size': 11.5, 'font-weight': 700 }, fmtInt(val)));
-    });
+    const comparison = el('div', '', {class:'comparison'});
+    for (const [name, val, color] of bars) {
+      const row = el('div');
+      const bar = el('div', '', {class:'bar'});
+      bar.style.width = 100 * val / maxP + '%';
+      bar.style.backgroundColor = color;
+      row.append(el('span', name), el('strong', val.toLocaleString()), bar);
+      comparison.append(row);
+    }
 
     const cards = metricGrid([
       ['输出尺寸 O×O', valid ? `${O} × ${O}` : '核大于输入！', valid ? 'ok' : 'warn'],
       ['标准卷积参数', fmtInt(stdParams)],
       ['深度可分离参数', fmtInt(dwParams), 'ok'],
-      ['可分离省参比例', K === 1 ? '0%（1×1等价）' : savePct.toFixed(1) + '%', savePct > 50 ? 'ok' : '']
+      ['可分离省参比例', savePct.toFixed(1) + '%', savePct > 50 ? 'ok' : '']
     ]);
 
-    view.visual.replaceChildren(svg, cards);
+    view.visual.replaceChildren(comparison, cards);
     view.status.textContent = valid
-      ? `输出公式 ⌊(${I} - ${K} + 2×${P}) / ${S}⌋ + 1 = ${O}${!Number.isInteger(rawOut) ? '（未整除，右侧/底部边缘将被截断）' : '（恰好整除）'}。标准卷积参数 ${stdParams.toLocaleString()}，深度可分离卷积仅需 ${dwParams.toLocaleString()}。`
+      ? `输出公式 ⌊(${I} - ${K} + 2×${P}) / ${S}⌋ + 1 = ${O}${!Number.isInteger(rawOut) ? '（未整除，右侧/底部边缘将被截断）' : '（恰好整除）'}。标准卷积参数 ${stdParams.toLocaleString()}，深度可分离卷积为 ${dwParams.toLocaleString()}。${stackCount ? "堆叠权重数 " + stackParams + "（中间通道固定，步长均取 1 时比较感受野）。" : "改选 5 或 7 查看堆叠对照。"}`
       : '错误：输入加填充（I + 2P）小于卷积核尺寸 K，无法完成卷积，请增大填充 P 或缩小核 K。';
   }
   render();
@@ -448,7 +456,7 @@ function lr() {
 
     const cards = metricGrid(defs.map(([key, name]) => [name, sched(key, cp).toFixed(5)]));
     view.visual.replaceChildren(leg, svg, cards);
-    view.status.textContent = `在训练进度 ${curStep}% 处：余弦退火平滑下降、末期精细收敛；余弦热重启（SGDR）周期性抬升学习率，有助于跳出尖锐局部极小或鞍点；Warmup 可防止训练初期大梯度把未稳定的权重冲飞。`;
+    view.status.textContent = `当前进度 ${curStep}%。比较此刻各条曲线的学习率。热重启抬高步长，预热则让初期步长逐渐上升。曲线描述的是学习率，不代表实际损失。`;
   }
   render();
 }
@@ -490,11 +498,129 @@ function connectFrame() {
   });
 }
 
-const demos = new Map(Object.entries({ roc, activation, conv, lr }));
+// Small numeric experiments. All controls update from the same state.
+function experiment(title, fields, draw) {
+  const v = panel(title);
+  const values = {};
+  function refresh() {
+    v.visual.replaceChildren();
+    draw(v, values);
+  }
+  for (const [key, label, init, min, max, step] of fields) {
+    values[key] = init;
+    const out = el('output', init);
+    const slider = el('input', '', {type:'range', min, max, step, value:init, 'aria-label':label});
+    slider.oninput = () => {
+      values[key] = +slider.value;
+      out.textContent = slider.value;
+      refresh();
+    };
+    v.settings.append(lbl(label, slider), out);
+  }
+  refresh();
+}
+
+function descent() {
+  experiment('沿着斜率走 12 步', [['eta','学习率',0.6,0,2.5,0.1]], (v,{eta}) => {
+    const ws = [0];
+    for (let i=0; i<12; i++) ws.push(ws[i]-eta*(ws[i]-3));
+    const limit = Math.max(...ws.map(w=>Math.abs(w-3)));
+    const svg = s('svg',{class:'plot',viewBox:'0 0 380 158'});
+    const points = ws.map((w,i)=>[40+27*i,75-(w-3)*57/limit]);
+    svg.append(s('path',{d:'M36 75H375',class:'grid'}),s('text',{x:5,y:79,'font-size':11},'w=3'),
+      s('polyline',{points:points.join(' '),fill:'none',stroke:'var(--a)','stroke-width':2}));
+    points.forEach(([cx,cy],i)=>svg.append(s('circle',{cx,cy,r:3,fill:'var(--a)'}),
+      s('text',{x:cx,y:149,'text-anchor':'middle','font-size':10},i)));
+    v.visual.append(svg, metricGrid([['第一步',fmt(ws[1])],['第 12 步',fmt(ws[12])],['最终损失',fmt((ws[12]-3)**2/2,8)]]));
+    v.status.textContent = '横轴为步数，纵轴为 w（自动缩放）。每步误差乘以 '+fmt(1-eta)+'。'+
+      (eta===0?'停在原地。':eta===2?'等幅振荡。':eta>2?'误差绝对值越来越大。':eta>1?'交替越过目标，逐步靠近。':'从同一侧靠近目标。');
+  });
+}
+
+function xor() {
+  experiment('四个点能分开吗？',[['n','隐藏单元',1,1,2,1],['relu','ReLU 开关',1,0,1,1]],(v,{n,relu})=>{
+    const f = z => relu ? Math.max(0,z) : z;
+    const score = (x,y)=> f(x-y)+(n===2?f(y-x):0);
+    const svg = s('svg',{class:'plot',viewBox:'0 0 340 186'});
+    const samples = [[0,0],[1,0],[0,1],[1,1]];
+    const region = !relu && n===2 ? '' : 'M130 170H250V50Z'+(n===2?' M90 130V10H210Z':'');
+    // The plot covers [-.5, 1.5] on both axes.
+    svg.append(s('rect',{x:90,y:10,width:160,height:160,fill:'var(--selected)'}),
+      s('path',{d:region,fill:'var(--b)',opacity:.36}));
+    let correct=0;
+    for(const [x,y] of samples){
+      const ok = +(score(x,y)>.5)===(x^y);
+      correct+=+ok;
+      svg.append(s('circle',{cx:130+80*x,cy:130-80*y,r:11,fill:ok?'var(--a)':'var(--e)'}),
+        s('text',{x:x?265:12,y:134-80*y,'font-size':12},'('+x+','+y+') → '+(x^y)));
+    }
+    v.visual.append(svg);
+    v.status.textContent = '正确 '+correct+'/4。绿色区域预测 1，红点表示错分。固定权重，计算 '+(relu?'ReLU':'恒等')+'(x−y)'+(n===2?' 加上反向差值经同一函数得到的结果':'')+'，大于 0.5 判为 1。';
+  });
+}
+
+function backward() {
+  experiment('从损失追到权重',[['w','权重 w',0.5,-1,2,0.1],['step','反传进度',0,0,3,1]],(v,{w,step})=>{
+    const z=2*w, a=Math.tanh(z), d=a-1, g=d*(1-a*a);
+    const rows=[['① dL/da = a−1',d],['② dL/dz = (dL/da)(1−a²)',g],['③ dL/dw = (dL/dz) × 2',2*g]];
+    v.visual.append(metricGrid([['z = 2w',fmt(z)],['a = tanh(z)',fmt(a)],['L = (a−1)²/2',fmt(d*d/2)]]));
+    rows.forEach(([label,val],i)=>v.visual.append(el('p',label+' = '+(i<step?fmt(val,6):'？'),{class:'trace'})));
+    v.status.textContent = step<3?'从右往左算。拖动进度，逐项检查局部导数。':'学习率 0.1 时，新权重为 '+fmt(w-.2*g,6)+'。增大 w，观察饱和区的梯度。';
+  });
+}
+
+function windowLab() {
+  experiment('寻找竖直边缘',[['row','起始行',1,0,2,1],['col','起始列',0,0,2,1]],(v,{row,col})=>{
+    const svg=s('svg',{class:'plot',viewBox:'0 0 360 165'});
+    function cell(x,y,size,val,on){
+      svg.append(s('rect',{x,y,width:size-2,height:size-2,rx:3,fill:on?'var(--selected)':'var(--surface)',stroke:on?'var(--a)':'var(--border)'}),
+        s('text',{x:x+size/2-1,y:y+size/2+4,'text-anchor':'middle','font-size':12},val));
+    }
+    const pixel=(i,j)=>+(j>=2 && i!==4);
+    for(let i=0;i<5;i++)for(let j=0;j<5;j++)
+      cell(8+26*j,24+26*i,26,pixel(i,j),i>=row&&i<row+3&&j>=col&&j<col+3);
+    let sum=0;
+    for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+      cell(155+28*j,50+28*i,28,j-1,false);
+      let val=0;
+      for(let k=0;k<3;k++) val+=pixel(i+k,j+2)-pixel(i+k,j);
+      if(i===row&&j===col)sum=val;
+      cell(264+28*j,50+28*i,28,val,i===row&&j===col);
+    }
+    ['输入','卷积核','特征图'].forEach((t,i)=>svg.append(s('text',{x:[50,172,284][i],y:16,'font-size':12},t)));
+    v.visual.append(svg);
+    v.status.textContent='当前位置输出 '+sum+' = 窗口右列之和 − 左列之和。横向移动，找出响应为零的位置。';
+  });
+}
+
+function attention() {
+  experiment('从分数到上下文',[['q','查询位置',2,1,4,1],['mask','因果遮罩',0,0,1,1]],(v,{q,mask})=>{
+    const tokens=['我','爱','读','书'];
+    const X=[[1,0],[0,1],[1,1],[2,0]];
+    const scores=X.map(([a,b],i)=>mask&&i>=q?-Infinity:(a*X[q-1][0]+b*X[q-1][1])/Math.sqrt(2));
+    const exp=scores.map(x=>Math.exp(x-Math.max(...scores)));
+    const weights=exp.map(x=>x/exp.reduce((a,b)=>a+b));
+    const out=[0,1].map(k=>weights.reduce((sum,w,i)=>sum+w*X[i][k],0));
+    for(let i=0;i<4;i++){
+      const line=el('div','',{class:'weight'});
+      const bar=el('div');
+      bar.style.width=weights[i]*100+'%';
+      line.append(el('b',tokens[i]),bar,el('span',scores[i]===-Infinity?'已屏蔽':(weights[i]*100).toFixed(1)+'%'));
+      v.visual.append(line);
+    }
+    v.status.textContent='查询「'+tokens[q-1]+'」，输出向量 ['+out.map(x=>fmt(x,3)).join(', ')+']。遮罩在归一化前生效，其余权重重新分配。';
+  });
+}
+
+const demos = new Map(Object.entries({ roc, activation, conv, lr, descent, xor, backward, windowLab, attention }));
 const demo = demos.get(new URLSearchParams(location.search).get('demo'));
 if (demo) {
-  demo();
+  const mount = () => {
+    demo();
+    root.querySelector('.controls').append(btn('重置', mount));
+  };
+  mount();
   connectFrame();
 } else {
-  root.textContent = '请从《深度学习 500 问交互笔记》文章中打开对应互动实验。';
+  root.textContent = '请从《深度学习从入门到实战》文章中打开对应互动实验。';
 }

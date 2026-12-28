@@ -1192,6 +1192,40 @@ inject:
   head:
     # - <link rel="stylesheet" href="/xxx.css">
   bottom:
+    - |
+      <script>
+        // Butterfly 5.5.3 caches heading offsets until the window is resized.
+        (() => {
+          if (!window.ResizeObserver) return
+
+          let timer
+          const observer = new ResizeObserver(() => {
+            clearTimeout(timer)
+            // Let MathJax and other layout changes settle beyond Butterfly's 200 ms throttle.
+            timer = setTimeout(() => {
+              window.dispatchEvent(new Event('resize'))
+              window.dispatchEvent(new Event('scroll'))
+            }, 250)
+          })
+
+          const stop = () => {
+            clearTimeout(timer)
+            observer.disconnect()
+          }
+
+          const observeArticle = () => {
+            stop()
+            const article = document.getElementById('article-container')
+            if (article && document.querySelector('#card-toc .toc-link')) {
+              observer.observe(article)
+            }
+          }
+
+          observeArticle()
+          document.addEventListener('pjax:send', stop)
+          document.addEventListener('pjax:complete', observeArticle)
+        })()
+      </script>
     # - <div class="aplayer no-destroy" data-id="60198" data-server="netease" data-type="playlist" data-fixed="true" data-mini="true" data-autoplay="false" > </div>
     # - <div class="aplayer no-destroy" data-id="8332009741" data-server="tencent" data-type="playlist" data-fixed="true" data-mini="true" data-autoplay="false" > </div>
     # - 官方示例{% meting "60198" "netease" "playlist" %}

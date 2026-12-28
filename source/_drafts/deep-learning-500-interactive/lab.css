@@ -105,3 +105,22 @@ svg.plot .axis { stroke: var(--muted); stroke-width: 1.2; }
 svg.plot .grid { stroke: var(--border); stroke-width: .7; stroke-dasharray: 3 3; opacity: .65; }
 .legend { display: flex; flex-wrap: wrap; gap: .8rem; font-size: .83rem; color: var(--muted); margin: .25rem 0; }
 .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+.controls [hidden] { display:none; }
+.controls label { flex-wrap:wrap; max-width:100%; }
+.controls output { min-width:2em; font-variant-numeric:tabular-nums; }
+.trace, .weight { background:var(--panel); padding:.5em .8em; border-radius:5px; font-variant-numeric:tabular-nums; }
+.weight { display:grid; grid-template-columns:2em 1fr 5em; align-items:center; margin:.35em 0; }
+.weight div { background:var(--a); height:1em; border-radius:3px; }
+.weight span { text-align:right; }
+@media(max-width:500px) {
+  .controls label { font-size:.82rem; }
+  svg.plot[viewBox^="0 0 6"] { min-width:520px; }
+  #lab > div:not(.controls) { overflow-x:auto; }
+}
+.comparison { padding:.45rem .8rem; background:var(--panel); border-radius:6px; }
+.comparison > div { display:grid; grid-template-columns:1fr auto; gap:.25rem .5rem; margin:.6rem 0; font-size:.9em; }
+.comparison strong { font-variant-numeric:tabular-nums; }
+.comparison .bar { grid-column:1 / -1; height:.65rem; border-radius:4px; }
+@media(max-width:500px) {
+  #lab > div:has(svg.plot[viewBox^="0 0 6"])::before { content:"左右滑动查看完整图表 →"; color:var(--muted); font-size:.82em; }
+}
