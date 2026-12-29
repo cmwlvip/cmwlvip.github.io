@@ -1105,6 +1105,93 @@ function contours() {
   draw();
 }
 
+function surface() {
+  const view = panel('同一个点，沿两个方向看');
+  const models = [
+    ['严格凸的碗面','x₁² + 2x₂²',(x,y)=>x*x+2*y*y,3,'t²','2t²','两个方向都向上弯，本例只有原点取到最小值。'],
+    ['凸但非严格凸','(x₁ − x₂)² + 2x₁ + 3x₂',(x,y)=>(x-y)**2+2*x+3*y,6,'t² + 2t','5t','橙线是斜直线，沿它向负方向走，函数值没有下界。'],
+    ['含交叉项的鞍面','3x₁² − 6x₁x₂ + x₂²',(x,y)=>3*x*x-6*x*y+y*y,10,'3t²','−2t²','橙线沿对角线向下弯，原点是鞍点。']
+  ];
+  const choice = sel(models.map(([name],i)=>[i,name]),draw);
+  const angle = el('input','',{type:'range',min:0,max:360,value:36});
+  const degrees = el('output');
+  const graph = el('canvas','',{role:'img',style:'width:100%;max-width:610px;display:block;margin:auto;touch-action:pan-y;cursor:grab'});
+  const caption = el('strong');
+  const legend = el('div','',{class:'controls',style:'max-width:610px;margin:auto'});
+  view.settings.append(choice);
+  view.controls.append(lbl('旋转',angle),degrees,btn('复位',()=>{angle.value=36;draw();}));
+  view.visual.append(caption,graph,legend);
+  function draw(){
+    const i=Number(choice.value);
+    const [,formula,f,scale,blue,orange,description]=models[i];
+    const diag=i!==0;
+    caption.textContent='z = '+formula;
+    degrees.textContent=angle.value+'°';
+    const a=angle.value*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+    const depth=(x,y)=>s*x+c*y;
+    const project=(x,y)=>[240+145*(c*x-s*y),152+65*depth(x,y)-112*f(x,y)/scale];
+    const cells=[];
+    const n=32;
+    for(let u=0;u<n;u++) for(let v=0;v<n;v++){
+      const x=2*u/n-1,y=2*v/n-1,h=2/n;
+      cells.push({d:depth(x+h/2,y+h/2),z:f(x+h/2,y+h/2)/scale,
+        points:[project(x,y),project(x+h,y),project(x+h,y+h),project(x,y+h)]});
+    }
+    cells.sort((a,b)=>a.d-b.d);
+    const ys=cells.flatMap(cell=>cell.points.map(p=>p[1]));
+    const offset=14-Math.min(...ys), height=Math.ceil(Math.max(...ys)+offset+20);
+    graph.width=1440;graph.height=3*(height+107);
+    const ctx=graph.getContext('2d');
+    ctx.scale(3,3);
+    function line(points,color,width,fill){
+      ctx.beginPath();
+      for(const p of points)ctx.lineTo(...p);
+      if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill();}
+      ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+    }
+    ctx.save();ctx.translate(0,offset);
+    for(const cell of cells){
+      const fill='hsl('+(191+24*cell.z)+' 57% '+(69+13*cell.z)+'%)';
+      line(cell.points,'#20496377',.65,fill);
+    }
+    const colors=['#164cc6','#ff9900'];
+    const sections=[t=>[t,0],t=>[diag?t:0,t]];
+    const samples=sections.map(fn=>Array.from({length:101},(_,j)=>fn(j/50-1)));
+    samples.forEach((row,k)=>{
+      const points=row.map(p=>project(...p));
+      line(points,'#fff',7);line(points,colors[k],k?4.5:3.5);
+    });
+    function dot(x,y){
+      ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle='#d51e47';ctx.fill();
+      ctx.strokeStyle='white';ctx.lineWidth=1.4;ctx.stroke();
+    }
+    dot(...project(0,0));ctx.restore();
+    const max=Math.max(...samples.flat().map(p=>Math.abs(f(...p))));
+    samples.forEach((row,k)=>{
+      const x=120+240*k,y=height+52;
+      ctx.fillStyle='#eff5fa';ctx.beginPath();ctx.roundRect(x-111,y-50,222,100,10);ctx.fill();
+      line([[x-100,y],[x+100,y]],'#8a9caf',1);
+      line([[x,y-46],[x,y+46]],'#8a9caf',1);
+      line(row.map((p,j)=>[x+1.9*(j-50),y-40*f(...p)/max]),colors[k],k?4:3);
+      dot(x,y);
+    });
+    const labels=['蓝线 (t, 0) → '+blue,'橙线 '+(diag?'(t, t)':'(0, t)')+' → '+orange];
+    legend.replaceChildren(...labels.map((t,j)=>el('strong',t,{style:'flex:1;min-width:125px;text-align:center;color:var(--'+(j?'c':'a')+')'})));
+    graph.setAttribute('aria-label',formula+'，红点为原点。'+labels.join('，'));
+    view.status.textContent=(i===1?'∇f(0,0) = (2,3)ᵀ。':'∇f(0,0) = (0,0)ᵀ。')+description;
+  }
+  let drag;
+  graph.onpointerdown=e=>{graph.setPointerCapture(e.pointerId);drag=[e.clientX,+angle.value];};
+  graph.onpointermove=e=>{
+    if(!drag)return;
+    angle.value=(drag[1]+360+(e.clientX-drag[0])*180/graph.clientWidth)%360;
+    draw();
+  };
+  graph.onlostpointercapture=()=>{drag=null;};
+  angle.oninput=draw;
+  draw();
+}
+
 function penaltyPlot(inside) {
   const view = panel(inside ? '内点法 · 从右侧靠近 3' : '外点法 · 从左侧靠近 3');
   const slider = el('input','',{type:'range',min:inside?-6:-1,max:inside?1:3,step:0.1,value:0});
@@ -1171,7 +1258,7 @@ function penaltyPlot(inside) {
   draw();
 }
 
-const demos = new Map(Object.entries({ golden, descent, lsq, kkt, contours, penalty:()=>penaltyPlot(false), barrier:()=>penaltyPlot(true), weather, weatherSquare, markov, machine, events, queue, finiteQueue }));
+const demos = new Map(Object.entries({ surface, golden, descent, lsq, kkt, contours, penalty:()=>penaltyPlot(false), barrier:()=>penaltyPlot(true), weather, weatherSquare, markov, machine, events, queue, finiteQueue }));
 const demo = demos.get(new URLSearchParams(location.search).get('demo'));
 if (demo) {
   demo();
