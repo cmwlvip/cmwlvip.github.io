@@ -11,7 +11,7 @@ toc_style_simple: false
 top_img: /img/top_img003.jpg
 mathjax: true
 date: 2026-12-14 20:18:00
-updated: 2026-12-29 21:53:05
+updated: 2026-12-30 21:21:05
 sticky:
 cover:
 ---
@@ -85,6 +85,52 @@ $$
 $$
 \nabla f(x) = Hx + b, \qquad \nabla^2 f(x) = H.
 $$
+
+**梯度、雅可比矩阵和海森矩阵，究竟在对谁求导？**
+
+假设有 5 个函数 `$f_1,\ldots,f_5$`，每个函数都用到同样的 3 个变量 `$x_1,x_2,x_3$`。先只看第一个函数。
+
+**① 梯度（Gradient）**。对 `$f_1$` 的三个变量分别求一次偏导，按本文约定竖着写成一列。把这三个偏导简记为 `$a,b,c$`：
+
+$$
+\nabla f_1=
+\begin{bmatrix}a\\b\\c\end{bmatrix}
+\quad\Longrightarrow\quad
+(\nabla f_1)^T=\begin{bmatrix}a&b&c\end{bmatrix}.
+$$
+
+**② 雅可比矩阵（Jacobian）**。如果想同时知道 5 个函数怎样随输入变化，就把每个函数的梯度转成一行，依次叠起来。第一行仍是刚才的 `$a,b,c$`。
+
+<img class="math-figure" src="applied-math-interactive/jacobian-rows.svg" alt="五个三元函数的梯度转置后逐行组成雅可比矩阵，每一列对应一个输入变量">
+
+读这张图时，**行看函数，列看变量**。例如第 2 行第 3 列的 `$f$` 代表 `$\dfrac{\partial f_2}{\partial x_3}$`。若有 `$m$` 个输出、`$n$` 个输入，就得到 `$m\times n$` 的矩阵。只有一个输出时，雅可比矩阵就是梯度的转置。
+
+**③ 海森矩阵（Hesse）**。回到 `$f_1$`，这次把它的三个一阶偏导 `$a,b,c$` 当成三个新函数，再分别对三个变量求导。这样得到的每一项都是 `$f_1$` 的二阶偏导，矩阵大小为 `$3\times3$`。
+
+$$
+\nabla^2 f_1=J_{\nabla f_1}=
+\begin{bmatrix}
+\dfrac{\partial a}{\partial x_1} & \dfrac{\partial a}{\partial x_2} & \dfrac{\partial a}{\partial x_3}\\
+\dfrac{\partial b}{\partial x_1} & \dfrac{\partial b}{\partial x_2} & \dfrac{\partial b}{\partial x_3}\\
+\dfrac{\partial c}{\partial x_1} & \dfrac{\partial c}{\partial x_2} & \dfrac{\partial c}{\partial x_3}
+\end{bmatrix}.
+$$
+
+所以，**海森矩阵就是梯度的雅可比矩阵**。两张矩阵都有 3 列，是因为输入变量没变。行数从 5 变成 3，是因为求导的对象从 5 个原函数换成了一个梯度的 3 个分量。
+
+**同一个导数，换个记号怎么认？**
+
+就像一元函数的导数可以写成 `$f'(x)$` 或 `$\dfrac{\mathrm df}{\mathrm dx}$`，多元函数的导数也有几种常见记法。下表中，`$f$` 是标量函数，`$F$` 有 `$m$` 个输出，输入 `$x$` 有 `$n$` 个分量。
+
+| 求导结果 | 常见记号 | 在第 `$k$` 个迭代点取值 |
+| --- | --- | --- |
+| 梯度（`$n\times 1$`） | `$\nabla f(x)$`、`$\operatorname{grad} f(x)$`、`$g(x)$` | `$g_k=\nabla f(x^{(k)})$` |
+| 雅可比矩阵（`$m\times n$`） | `$J_F(x)$`、`$DF(x)$`、`$F'(x)$`、`$\dfrac{\partial F}{\partial x}$` | `$J_k=J_F(x^{(k)})$` |
+| 海森矩阵（`$n\times n$`） | `$\nabla^2 f(x)$`、`$G(x)$`、`$H_f(x)$`、`$\operatorname{Hess} f(x)$`、`$J_{\nabla f}(x)$` | `$G_k=\nabla^2 f(x^{(k)})$` |
+
+**小写 `$g_k$` 是一阶导组成的列向量，大写 `$G_k$` 是二阶导组成的方阵。** 下标 `$k$` 只说明在哪个点代入。比如 `$x^{(2)}$` 处的梯度写作 `$g_2$`，它仍然是一阶导。
+
+这里约定梯度竖着写、雅可比矩阵按行排列。因此当输出只有一个时，`$Df(x)=(\nabla f(x))^T$`。前面二次型里的对称矩阵 `$H$` 恰好就是它的海森矩阵，与迭代点无关，所以每一步都有 `$G_k=H$`。
 
 ### 凸集、凸函数与凹凸性判别
 
@@ -447,6 +493,15 @@ $$
 > **Step 3 的精确线搜索到底在算什么？**
 > 方向 `$d^{(k)}$` 定好后，沿该方向走 `$\alpha$` 步的落脚点就是「起点 + 步长 × 方向」：`$x^{(k)} + \alpha d^{(k)}$`。把它代回原函数 `$f$`，高维问题瞬间降维成只含单个变量 `$\alpha$` 的**一元函数 `$\varphi(\alpha) = f(x^{(k)} + \alpha d^{(k)})$`**（表示走 `$\alpha$` 步时的海拔高度）。对凸的一元函数，直接令 `$\varphi'(\alpha) = 0$` 即可锁定唯一最优步长（一般非凸函数需在 `$\alpha > 0$` 的驻点中检验极小值；高次方程手算难解时，则借助上一章的 0.618 法或数值求根）。
 
+读表时，把牛顿法中的简写展开，就能看出这一步用到了哪些导数：
+
+$$
+\underbrace{\nabla^2 f(x^{(k)})}_{G_k}\,d^{(k)}
+=-\underbrace{\nabla f(x^{(k)})}_{g_k}.
+$$
+
+在当前点 `$x^{(k)}$` 算出海森矩阵和梯度后，方程里只剩搜索方向 `$d^{(k)}$` 未知。
+
 不同算法的全部区别，几乎都集中在 **Step 2 怎么选方向** 和 **Step 3 怎么选步长**：
 
 | 算法 | Step 2：搜索方向 `$d^{(k)}$` | Step 3：步长 `$\alpha_k$` | 核心特点与优缺点 |
@@ -636,9 +691,50 @@ $$
 S(\theta) = \frac{1}{2}\|A\theta - y\|_2^2 = \frac{1}{2}(A\theta - y)^T(A\theta - y).
 $$
 
+**`$\|A\theta-y\|_2^2$` 是什么意思？** 它表示残差向量的二范数的平方，也就是把每个点的残差分别平方，再加起来。
+
+把每个点的「预测值减去观测值」排成一列，就得到残差向量 `$r=A\theta-y$`。假设两个点的残差分别是 3 和 `$-4$`，把它们当成平面上的坐标，勾股定理就能算出这个向量的长度：
+
+$$
+\|r\|_2=\sqrt{3^2+(-4)^2}=5,\qquad
+\|r\|_2^2=5^2=25.
+$$
+
+下标 `$2$` 表示用**二范数（欧几里得长度）**，右上角的 `$2$` 表示把长度再平方。推广到 `$m$` 个点，根号与平方抵消，剩下的正是残差平方和：
+
+$$
+\|r\|_2^2=r^Tr
+=\begin{bmatrix}r_1&\cdots&r_m\end{bmatrix}
+\begin{bmatrix}r_1\\ \vdots\\ r_m\end{bmatrix}
+=\sum_{i=1}^m r_i^2.
+$$
+
 **为什么要乘 `$\frac12$`？** 记第 `$i$` 个预测值与观测值之差为 `$r_i$`，则误差平方和为 `$Q=\sum_{i=1}^m r_i^2$`。把所有候选模型的 `$Q$` 都减半，大小顺序不变，求出的最优参数也相同。取 `$S=\dfrac{Q}{2}$` 只是为了求导时恰好消去平方项带来的 `$2$`，即 `$\frac{d}{dr}(\frac12 r^2)=r$`。若题目要求计算**误差平方和**，应报 `$Q=2S$`。
 
-对 `$\theta$` 求梯度并令其为 `$0$`（`$\nabla S(\theta) = A^T A \theta - A^T y = 0$`），立刻得到最小二乘最核心的**正规方程（法方程）**：
+**对参数求导，为什么会多出一个 `$A^T$`？**
+
+数据 `$A,y$` 固定，改变的是参数向量 `$\theta$`。先只动第 `$j$` 个参数。第 `$i$` 个残差里，`$\theta_j$` 前面的系数就是 `$A_{ij}$`，所以
+
+$$
+r_i=\sum_k A_{ik}\theta_k-y_i,\qquad
+\dfrac{\partial r_i}{\partial\theta_j}=A_{ij}.
+$$
+
+对每一项用链式法则。外层的平方求导后留下 `$r_i$`，再乘以内层对参数的偏导：
+
+$$
+\dfrac{\partial S}{\partial\theta_j}
+=\sum_{i=1}^m r_i\dfrac{\partial r_i}{\partial\theta_j}
+=\sum_{i=1}^m A_{ij}r_i.
+$$
+
+最后这个和，恰好是 **`$A$` 的第 `$j$` 列与残差向量的内积**。要用矩阵乘法一次算出所有偏导，就把每一列转成一行，得到
+
+$$
+\nabla_\theta S=A^Tr=A^T(A\theta-y).
+$$
+
+令梯度为零，移项就得到**正规方程（法方程）**：
 
 $$
 A^T A \theta = A^T y \quad \Longrightarrow \quad \hat{\theta} = (A^T A)^{-1} A^T y \quad (\text{当 } A \text{ 列满秩时}).
@@ -660,6 +756,39 @@ m a + \left(\sum x_i\right) b = \sum y_i, \\
 \left(\sum x_i\right) a + \left(\sum x_i^2\right) b = \sum x_i y_i.
 \end{cases}
 $$
+
+**这两行方程和矩阵公式怎么对上？** 直线的截距 `$a$` 在每一行的系数都是 1，斜率 `$b$` 的系数依次是 `$x_1,\ldots,x_m$`。因此
+
+$$
+A=\begin{bmatrix}1&x_1\\ \vdots&\vdots\\1&x_m\end{bmatrix},
+\qquad \theta=\begin{bmatrix}a\\b\end{bmatrix},
+\qquad y=\begin{bmatrix}y_1\\ \vdots\\y_m\end{bmatrix}.
+$$
+
+把 `$A$` 的两列分别与这两列做内积，就得到左边的四个数。再分别与 `$y$` 做内积，就得到右边的两个数：
+
+$$
+\underbrace{\begin{bmatrix}
+m & \sum_i x_i\\
+\sum_i x_i & \sum_i x_i^2
+\end{bmatrix}}_{A^TA}
+\begin{bmatrix}a\\b\end{bmatrix}
+=
+\underbrace{\begin{bmatrix}
+\sum_i y_i\\
+\sum_i x_i y_i
+\end{bmatrix}}_{A^Ty}.
+$$
+
+例如左上角的 `$m$` 来自 `$1^2+\cdots+1^2$`。右下角是先把每个 `$x_i$` 平方再求和，注意区分 `$\sum_i x_i^2$` 和 `$(\sum_i x_i)^2$`。
+
+用后面例 1 的四个点试一试。先点 `$A^TA$` 右下角的 30，再点 `$A^Ty$` 下方的 77。两次用的都是 `$A^T$` 的第二行，看看与它相乘的那一列换成了什么。
+
+<div class="math-lab" data-title="点击正规方程中的元素，查看对应行列和内积">
+
+{% iframe /2026/12/14/applied-math-interactive/lab.html?demo=normalProduct 100% 390 %}
+
+</div>
 
 **快速列方程**：第一式将各组残差直接求和，第二式先将每组残差乘以 `$x_i$` 再求和，两者都等于零。因此，除了数据组数 `$m$`，只需在原数据表右侧添上 `$x_i^2$` 和 `$x_i y_i$` 两列，再分别求出四列的和即可。
 
@@ -731,7 +860,7 @@ $$
 
 **Jacobi 矩阵、高斯-牛顿法与 Levenberg–Marquardt（LM）算法**
 
-- **Jacobi 矩阵 `$J(x)$`**：把 `$m$` 个残差函数的梯度横着叠在一起（第 `$i$` 行就是 `$\nabla f_i(x)^T$`），刻画整个残差向量的一阶变化率。
+- **雅可比矩阵（Jacobi 矩阵）`$J(x)$`**：沿用第一章「行看函数，列看变量」的读法，第 `$i$` 行就是残差函数的梯度转置 `$(\nabla f_i(x))^T$`。若用 3 个参数拟合 5 个观测值，就有 5 个残差，故 `$J$` 是 `$5\times3$` 矩阵，`$J^TJ$` 是 `$3\times3$` 矩阵。
 - **高斯-牛顿法（Gauss–Newton）**：在残差 `$r_i$` 或其二阶导 `$\nabla^2 r_i$` 很小的关键假设下，略去 `$\sum r_i \nabla^2 r_i$` 项，直接用 **`$J_k^T J_k$`** 近似 Hesse 矩阵（省去二阶求导且天然半正定）。
 - **Levenberg–Marquardt（LM）算法**：为防止 `$J_k^T J_k$` 奇异或步子迈得过大，引入随迭代动态调整的**阻尼因子 `$\mu > 0$`**，求解 `$(J_k^T J_k + \mu I) d_k = -J_k^T r_k$`——**当 `$\mu$` 很大时**，`$\mu I$` 占主导，算法近似于**最速下降法**（稳健，适合远离极小值的初始阶段）；**当 `$\mu$` 很小时**，`$J_k^T J_k$` 占主导，算法近似于**高斯-牛顿法**（收敛快，适合接近极小值时）。
 
