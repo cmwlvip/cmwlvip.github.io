@@ -4,6 +4,20 @@
 @media(min-width:680px) {
   .contour-layout:has(.contour-key:not([hidden])) { grid-template-columns:minmax(0,1fr) 245px; }
 }
+.np-line { display:flex; align-items:center; justify-content:center; gap:clamp(6px,3vw,28px); font-variant-numeric:tabular-nums }
+.np-overview { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:1rem clamp(1rem,6vw,4rem); margin-top:.6rem }
+.np-equations { display:grid; grid-template-columns:auto auto auto; gap:.15rem .65rem; align-items:baseline; font-variant-numeric:tabular-nums }
+.np-equations strong { grid-column:1/-1; text-align:center; margin-bottom:.25rem }
+.np-equations span:nth-child(3n) { color:var(--muted) }
+.np-equations span:nth-child(3n+1) { color:var(--accent); font:1.1rem Georgia,serif }
+.np-overview + p { text-align:center; margin:.7rem 0 .25rem }
+.np-group { text-align:center }
+.np-grid { display:grid; gap:3px; padding:4px 6px; border-inline:2px solid var(--muted); margin-top:4px }
+.np-grid span { width:clamp(26px,8vw,42px); line-height:1.9; border-radius:4px }
+.np-grid button { min-width:44px; padding:.32rem; font-weight:600 }
+.np-grid button[aria-pressed=true] { background:var(--accent); color:var(--panel); outline:1px solid var(--accent) }
+.np-grid .np-row,.np-grid .np-col { font-weight:bold; color:var(--a); background:var(--selected); box-shadow:inset 0 -2px var(--a) }
+.np-grid .np-col { color:var(--b); background:color-mix(in srgb,var(--b) 15%,var(--panel)); box-shadow:inset 3px 0 var(--b) }
 :root {
   color-scheme: light;
   --surface: #f7f9fb;

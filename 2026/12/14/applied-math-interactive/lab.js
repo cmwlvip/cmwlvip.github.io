@@ -323,12 +323,64 @@ function descent() {
 }
 
 /* ---------------- 3. Least Squares Fitting ---------------- */
+const linePoints = [[1, 2], [2, 5], [3, 7], [4, 11]];
+
+function normalProduct() {
+  const view = panel('点选结果中的任意一个数');
+  const A = linePoints.map(([x]) => [1,x]);
+  const AT = [0,1].map(j => A.map(row => row[j]));
+  const y = linePoints.map(([,v]) => [v]);
+  const equations = el('div','',{class:'np-equations'});
+  equations.append(el('strong','代入 y = a + bx'));
+  for(const [x,y] of linePoints){
+    equations.append(el('span','('+x+', '+y+')'),el('span','→'),
+      el('span','a + '+(x===1?'':x)+'b ≈ '+y));
+  }
+  const results = el('div','',{class:'np-line'});
+  const factors = el('div','',{class:'np-line'});
+  const hint = el('p');
+  const overview = el('div','',{class:'np-overview'});
+  overview.append(equations,results);
+  view.visual.append(overview,hint,factors);
+  function matrix(name,rows,make) {
+    const group = el('div','',{class:'np-group'});
+    const grid = el('div','',{class:'np-grid'});
+    grid.style.gridTemplateColumns='repeat('+rows[0].length+',1fr)';
+    rows.forEach((row,i)=>row.forEach((v,j)=>grid.append(make(v,i,j))));
+    group.append(el('strong',name),grid);
+    return group;
+  }
+  const entries=[];
+  for(const [name,right] of [['A',A],['y',y]]) {
+    const product='Aᵀ'+name;
+    results.append(matrix(product,AT.map(row=>right[0].map((_,j)=>
+      row.reduce((sum,v,k)=>sum+v*right[k][j],0))), (total,i,j)=>{
+      const control=btn(String(total),()=>show(control,name,right,i,j,total),{
+        'aria-label':product+' 第'+(i+1)+'行第'+(j+1)+'列，值为'+total
+      });
+      entries.push(control);
+      return control;
+    }));
+  }
+  function show(control,name,right,i,j,total){
+    entries.forEach(b=>b.setAttribute('aria-pressed',String(b===control)));
+    hint.textContent='取 Aᵀ 的第 '+(i+1)+' 行 × '+name+' 的第 '+(j+1)+' 列';
+    factors.replaceChildren(
+      matrix('Aᵀ',AT,(v,r)=>el('span',v,{class:r===i?'np-row':''})),
+      el('strong','×'),
+      matrix(name,right,(v,r,c)=>el('span',v,{class:c===j?'np-col':''})));
+    const terms=AT[i].map((v,k)=>v+' × '+right[k][j]);
+    view.status.textContent=terms.join(' + ')+' = '+total;
+  }
+  entries[3].click();
+}
+
 function lsq() {
   const view = panel('最小二乘拟合与残差平方和实验室');
   const datasets = {
     linear: {
       name: '例 1：一元直线拟合 y = a + bx',
-      pts: [[1, 2], [2, 5], [3, 7], [4, 11]],
+      pts: linePoints,
       optA: -1, optB: 2.9, aRange: [-3, 1], bRange: [1.5, 4.0], isExp: false
     },
     exp: {
@@ -1258,7 +1310,7 @@ function penaltyPlot(inside) {
   draw();
 }
 
-const demos = new Map(Object.entries({ surface, golden, descent, lsq, kkt, contours, penalty:()=>penaltyPlot(false), barrier:()=>penaltyPlot(true), weather, weatherSquare, markov, machine, events, queue, finiteQueue }));
+const demos = new Map(Object.entries({ surface, golden, descent, lsq, normalProduct, kkt, contours, penalty:()=>penaltyPlot(false), barrier:()=>penaltyPlot(true), weather, weatherSquare, markov, machine, events, queue, finiteQueue }));
 const demo = demos.get(new URLSearchParams(location.search).get('demo'));
 if (demo) {
   demo();
