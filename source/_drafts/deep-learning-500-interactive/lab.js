@@ -612,7 +612,334 @@ function attention() {
   });
 }
 
-const demos = new Map(Object.entries({ roc, activation, conv, lr, descent, xor, backward, windowLab, attention }));
+function matrix() {
+  const view = panel('二维矩阵变换、正定判别与奇异值分解（SVD）实验室');
+  const presets = {
+    spd: { name: '实对称正定 [[1.8, 0.7], [0.7, 1.2]]', a: 1.8, b: 0.7, c: 0.7, d: 1.2 },
+    indef: { name: '实对称不定（鞍面） [[1.5, 0.8], [0.8, -1.0]]', a: 1.5, b: 0.8, c: 0.8, d: -1.0 },
+    shear: { name: '非对称剪切 [[1.6, 1.0], [0.0, 0.9]]', a: 1.6, b: 1.0, c: 0.0, d: 0.9 },
+    lowrank: { name: '秩亏退化（低秩 r=1） [[1.2, 0.9], [0.8, 0.6]]', a: 1.2, b: 0.9, c: 0.8, d: 0.6 }
+  };
+  let st = { a: 1.8, b: 0.7, c: 0.7, d: 1.2 };
+  const inputs = {};
+
+  const pSel = sel(Object.entries(presets).map(([k, v]) => [k, v.name]), k => {
+    const p = presets[k];
+    st = { a: p.a, b: p.b, c: p.c, d: p.d };
+    for (const key of ['a', 'b', 'c', 'd']) {
+      inputs[key].slider.value = String(st[key]);
+      inputs[key].out.textContent = st[key].toFixed(1);
+    }
+    render();
+  });
+  view.settings.append(lbl('预设矩阵：', pSel));
+
+  for (const [key, name] of [['a', 'a₁₁'], ['b', 'a₁₂'], ['c', 'a₂₁'], ['d', 'a₂₂']]) {
+    const slider = el('input', '', { type: 'range', min: '-2.2', max: '2.2', step: '0.1', value: String(st[key]) });
+    const out = el('output', st[key].toFixed(1));
+    slider.addEventListener('input', () => {
+      st[key] = Number(slider.value);
+      out.textContent = st[key].toFixed(1);
+      render();
+    });
+    inputs[key] = { slider, out };
+    view.controls.append(lbl(`${name}：`, slider), out);
+  }
+
+  function render() {
+    const { a, b, c, d } = st;
+    const m11 = a * a + c * c, m12 = a * b + c * d, m22 = b * b + d * d;
+    const tr = m11 + m22;
+    const disc = Math.sqrt(Math.max(0, (m11 - m22) ** 2 + 4 * m12 * m12));
+    const lam1 = (tr + disc) / 2, lam2 = Math.max(0, (tr - disc) / 2);
+    const sig1 = Math.sqrt(lam1), sig2 = Math.sqrt(lam2);
+    const theta = 0.5 * Math.atan2(2 * m12, m11 - m22);
+    const v1 = [Math.cos(theta), Math.sin(theta)], v2 = [-Math.sin(theta), Math.cos(theta)];
+    const av1 = [a * v1[0] + b * v1[1], c * v1[0] + d * v1[1]];
+    const av2 = [a * v2[0] + b * v2[1], c * v2[0] + d * v2[1]];
+
+    const frob = Math.sqrt(tr), nuc = sig1 + sig2;
+    const D1 = a, D2 = a * d - b * c;
+    const isSym = Math.abs(b - c) < 1e-6;
+    let pdText = '非对称（看 AᵀA 半正定）', pdCls = '';
+    if (isSym) {
+      if (D1 > 1e-6 && D2 > 1e-6) { pdText = '实对称正定'; pdCls = 'ok'; }
+      else if (D1 >= -1e-6 && d >= -1e-6 && D2 >= -1e-6) { pdText = '实对称半正定'; pdCls = ''; }
+      else if (D1 < -1e-6 && D2 > 1e-6) { pdText = '实对称负定'; pdCls = 'warn'; }
+      else { pdText = '实对称不定（鞍面）'; pdCls = 'warn'; }
+    }
+
+    const scale = 34 / Math.max(1.2, sig1 * 0.55);
+    const svg = s('svg', { class: 'plot', viewBox: '0 0 640 215' });
+    // Left circle (input space), Right ellipse (output space Ax)
+    const cx1 = 155, cy = 110, r0 = 56, cx2 = 465;
+    svg.append(
+      s('line', { class: 'axis', x1: cx1 - 95, y1: cy, x2: cx1 + 95, y2: cy }),
+      s('line', { class: 'axis', x1: cx1, y1: cy - 84, x2: cx1, y2: cy + 84 }),
+      s('circle', { cx: cx1, cy, r: r0, fill: 'var(--selected)', opacity: 0.55, stroke: 'var(--muted)', 'stroke-dasharray': '4 3' }),
+      s('line', { x1: cx1, y1: cy, x2: cx1 + r0 * v1[0], y2: cy - r0 * v1[1], stroke: 'var(--a)', 'stroke-width': 2.4 }),
+      s('line', { x1: cx1, y1: cy, x2: cx1 + r0 * v2[0], y2: cy - r0 * v2[1], stroke: 'var(--b)', 'stroke-width': 2.4 }),
+      s('text', { x: cx1, y: 20, 'text-anchor': 'middle', 'font-size': 12 }, '输入单位圆 ‖x‖₂ = 1（正交右奇异向量 v₁, v₂）'),
+      s('text', { x: 308, y: cy + 4, 'text-anchor': 'middle', 'font-size': 15 }, 'x ↦ Ax →')
+    );
+
+    let ellD = '';
+    for (let i = 0; i <= 96; i++) {
+      const ang = (i / 96) * Math.PI * 2;
+      const ux = Math.cos(ang), uy = Math.sin(ang);
+      const yx = a * ux + b * uy, yy = c * ux + d * uy;
+      ellD += (i === 0 ? 'M' : 'L') + (cx2 + scale * yx).toFixed(1) + ',' + (cy - scale * yy).toFixed(1);
+    }
+    svg.append(
+      s('line', { class: 'axis', x1: cx2 - 125, y1: cy, x2: cx2 + 125, y2: cy }),
+      s('line', { class: 'axis', x1: cx2, y1: cy - 84, x2: cx2, y2: cy + 84 }),
+      s('path', { d: ellD + 'Z', fill: 'var(--selected)', opacity: 0.65, stroke: 'var(--accent)', 'stroke-width': 2 }),
+      s('line', { x1: cx2, y1: cy, x2: cx2 + scale * av1[0], y2: cy - scale * av1[1], stroke: 'var(--a)', 'stroke-width': 2.6 }),
+      s('line', { x1: cx2, y1: cy, x2: cx2 + scale * av2[0], y2: cy - scale * av2[1], stroke: 'var(--b)', 'stroke-width': 2.6 }),
+      s('text', { x: cx2, y: 20, 'text-anchor': 'middle', 'font-size': 12 }, '输出椭圆 {Ax}（半轴 σ₁u₁ 蓝、σ₂u₂ 绿）')
+    );
+
+    const cards = metricGrid([
+      ['谱范数 ‖A‖₂ = σ₁', fmt(sig1, 4)],
+      ['次奇异值 σ₂', fmt(sig2, 4)],
+      ['F 范数 √(σ₁²+σ₂²)', fmt(frob, 4)],
+      ['核范数 σ₁+σ₂', fmt(nuc, 4)],
+      ['顺序主子式 D₁, D₂', `${fmt(D1, 2)}, ${fmt(D2, 2)}`],
+      ['正定性判定', pdText, pdCls]
+    ]);
+    view.visual.replaceChildren(svg, cards);
+    view.status.textContent = `验证关系：λ(AᵀA) = [${fmt(lam1, 3)}, ${fmt(lam2, 3)}]，开方即得奇异值 σ₁ = ${fmt(sig1, 4)}、σ₂ = ${fmt(sig2, 4)}。谱范数取最大拉伸倍数 σ₁，F 范数等于奇异值平方和开根，核范数为奇异值之和。`;
+  }
+  render();
+}
+
+function prob() {
+  const view = panel('常见连续概率分布：密度 p(x)、区间积分与负对数似然 −ln p(x)');
+  let dist = 'gauss', mode = 'pdf', mu = 0.0, scale = 0.35, width = 0.5;
+
+  const distSel = sel([
+    ['gauss', '高斯分布 N(μ, σ²)'],
+    ['laplace', 'Laplace 分布 Laplace(μ, γ)'],
+    ['exp', '指数分布 Exp(λ = 1/s，定义于 x ≥ 0)']
+  ], v => { dist = v; render(); });
+  const modeSel = sel([
+    ['pdf', '概率密度 p(x) 与区间积分面积'],
+    ['nll', '负对数似然 −ln p(x)（对应训练损失形状）']
+  ], v => { mode = v; render(); });
+
+  const muIn = el('input', '', { type: 'range', min: '-1.2', max: '1.2', step: '0.1', value: '0.0' });
+  const muOut = el('output', '0.0');
+  const scIn = el('input', '', { type: 'range', min: '0.15', max: '1.5', step: '0.05', value: '0.35' });
+  const scOut = el('output', '0.35');
+  const wIn = el('input', '', { type: 'range', min: '0.1', max: '1.8', step: '0.1', value: '0.5' });
+  const wOut = el('output', '0.5');
+
+  muIn.oninput = () => { mu = +muIn.value; muOut.textContent = mu.toFixed(1); render(); };
+  scIn.oninput = () => { scale = +scIn.value; scOut.textContent = scale.toFixed(2); render(); };
+  wIn.oninput = () => { width = +wIn.value; wOut.textContent = width.toFixed(1); render(); };
+
+  view.settings.append(lbl('分布类型：', distSel), lbl('观察视角：', modeSel));
+  view.controls.append(lbl('中心 μ：', muIn), muOut, lbl('尺度 σ/γ/s：', scIn), scOut, lbl('积分半宽 Δ：', wIn), wOut);
+
+  function pdfAt(d, x) {
+    if (d === 'gauss') return normPdf(x, mu, scale);
+    if (d === 'laplace') return Math.exp(-Math.abs(x - mu) / scale) / (2 * scale);
+    return x >= 0 ? (1 / scale) * Math.exp(-x / scale) : 0;
+  }
+  function cdfAt(d, x) {
+    if (d === 'gauss') return normCdf(x, mu, scale);
+    if (d === 'laplace') return x < mu ? 0.5 * Math.exp((x - mu) / scale) : 1 - 0.5 * Math.exp(-(x - mu) / scale);
+    return x >= 0 ? 1 - Math.exp(-x / scale) : 0;
+  }
+  function nllAt(d, x) {
+    if (d === 'gauss') return 0.5 * ((x - mu) / scale) ** 2 + Math.log(Math.sqrt(2 * Math.PI) * scale);
+    if (d === 'laplace') return Math.abs(x - mu) / scale + Math.log(2 * scale);
+    return x >= 0 ? x / scale + Math.log(scale) : null;
+  }
+
+  function render() {
+    const svg = s('svg', { class: 'plot', viewBox: '0 0 640 215' });
+    const xmin = -3.0, xmax = 3.0;
+    const xMap = x => 52 + ((x - xmin) / (xmax - xmin)) * 560;
+    const a = dist === 'exp' ? 0 : mu - width;
+    const b = dist === 'exp' ? width * 2 : mu + width;
+    const probArea = Math.max(0, cdfAt(dist, b) - cdfAt(dist, a));
+    const peak = dist === 'exp' ? 1 / scale : pdfAt(dist, mu);
+
+    if (mode === 'pdf') {
+      const ymax = Math.max(1.35, peak * 1.12);
+      const yMap = y => 182 - (y / ymax) * 148;
+      // Reference line p(x) = 1
+      svg.append(
+        s('line', { class: 'grid', x1: 52, y1: yMap(1), x2: 612, y2: yMap(1) }),
+        s('text', { x: 46, y: yMap(1) + 4, 'text-anchor': 'end', 'font-size': 10 }, '1.0'),
+        s('line', { class: 'axis', x1: 52, y1: 182, x2: 612, y2: 182 }),
+        s('line', { class: 'axis', x1: xMap(0), y1: 24, x2: xMap(0), y2: 182 })
+      );
+      // Shaded integral area
+      const sa = Math.max(xmin, a), sb = Math.min(xmax, b);
+      if (sb > sa) {
+        let areaD = `M${xMap(sa).toFixed(1)},182`;
+        for (let i = 0; i <= 80; i++) {
+          const xv = sa + (i / 80) * (sb - sa);
+          areaD += `L${xMap(xv).toFixed(1)},${yMap(pdfAt(dist, xv)).toFixed(1)}`;
+        }
+        areaD += `L${xMap(sb).toFixed(1)},182Z`;
+        svg.append(s('path', { d: areaD, fill: 'var(--a)', opacity: 0.24 }));
+      }
+      let pathD = '';
+      for (let i = 0; i <= 240; i++) {
+        const xv = xmin + (i / 240) * (xmax - xmin);
+        pathD += (i === 0 ? 'M' : 'L') + xMap(xv).toFixed(1) + ',' + yMap(pdfAt(dist, xv)).toFixed(1);
+      }
+      svg.append(s('path', { d: pathD, fill: 'none', stroke: 'var(--a)', 'stroke-width': 2.3 }));
+    } else {
+      // Compare Gaussian (MSE parabola) vs Laplace (MAE V-shape) vs selected
+      const ymin = -1.5, ymax = 8.5;
+      const yMap = y => 182 - ((Math.min(ymax, Math.max(ymin, y)) - ymin) / (ymax - ymin)) * 150;
+      svg.append(
+        s('line', { class: 'axis', x1: 52, y1: 182, x2: 612, y2: 182 }),
+        s('line', { class: 'axis', x1: xMap(0), y1: 24, x2: xMap(0), y2: 182 })
+      );
+      for (const [dKey, col, dash] of [['gauss', 'var(--a)', ''], ['laplace', 'var(--b)', '5 3'], ['exp', 'var(--c)', '2 2']]) {
+        let dStr = '', started = false;
+        for (let i = 0; i <= 240; i++) {
+          const xv = xmin + (i / 240) * (xmax - xmin);
+          const nv = nllAt(dKey, xv);
+          if (nv === null || nv > ymax) { started = false; continue; }
+          dStr += (!started ? 'M' : 'L') + xMap(xv).toFixed(1) + ',' + yMap(nv).toFixed(1);
+          started = true;
+        }
+        svg.append(s('path', {
+          d: dStr, fill: 'none', stroke: col,
+          'stroke-width': dKey === dist ? 2.6 : 1.5,
+          opacity: dKey === dist ? 1 : 0.55,
+          ...(dash && dKey !== dist ? { 'stroke-dasharray': dash } : {})
+        }));
+      }
+    }
+    for (let xv = -3; xv <= 3; xv++) {
+      svg.append(s('text', { x: xMap(xv), y: 199, 'text-anchor': 'middle', 'font-size': 10 }, String(xv)));
+    }
+
+    const cards = metricGrid([
+      ['峰值密度 max p(x)', fmt(peak, 3), peak > 1 ? 'warn' : ''],
+      ['积分区间 [a, b]', `[${fmt(a, 2)}, ${fmt(b, 2)}]`],
+      ['区间概率 P(a≤X≤b)', (probArea * 100).toFixed(2) + '%', 'ok'],
+      ['全轴总面积 ∫p(x)dx', '1.0000']
+    ]);
+    view.visual.replaceChildren(svg, cards);
+    view.status.textContent = mode === 'pdf'
+      ? (peak > 1
+        ? `注意：当前峰值密度为 ${fmt(peak, 3)} > 1！连续分布的 p(x) 是密度而非概率，单点概率恒为 0，整个实轴积分总面积仍严格等于 1。`
+        : `阴影面积即区间 [${fmt(a, 2)}, ${fmt(b, 2)}] 上的积分概率 ${(probArea * 100).toFixed(2)}%。试着把尺度调小到 0.20，观察峰值密度突破 1.0。`)
+      : '负对数似然 −ln p(x)：高斯分布化为二次抛物线（对应均方误差 MSE / L₂ 正则），Laplace 分布化为绝对值 V 形折线（对应平均绝对误差 MAE / L₁ 稀疏正则）。';
+  }
+  render();
+}
+
+function pca() {
+  const view = panel('无监督 PCA vs 有监督 LDA：二维点云一维投影方向实时对比');
+  // Two parallel elongated clusters: PCA picks along-cluster direction (~30 deg), LDA picks across-cluster direction (~125 deg)
+  const pts0 = [[-1.6,-0.3],[-1.1,-0.02],[-0.7,0.28],[-0.2,0.52],[0.3,0.82],[0.8,1.12],[-0.9,0.18],[0.05,0.72]];
+  const pts1 = [[-0.8,-1.15],[-0.3,-0.86],[0.15,-0.58],[0.6,-0.30],[1.1,-0.02],[1.55,0.26],[-0.05,-0.74],[0.85,-0.14]];
+  const all = [...pts0, ...pts1];
+  const meanOf = arr => [arr.reduce((s, p) => s + p[0], 0) / arr.length, arr.reduce((s, p) => s + p[1], 0) / arr.length];
+  const mu = meanOf(all), mu0 = meanOf(pts0), mu1 = meanOf(pts1);
+
+  // Compute exact PCA angle and exact 2-class LDA angle
+  let sxx = 0, sxy = 0, syy = 0;
+  for (const [x, y] of all) { sxx += (x - mu[0]) ** 2; sxy += (x - mu[0]) * (y - mu[1]); syy += (y - mu[1]) ** 2; }
+  const pcaDeg = ((0.5 * Math.atan2(2 * sxy, sxx - syy) * 180 / Math.PI) + 180) % 180;
+
+  let sw11 = 0, sw12 = 0, sw22 = 0;
+  for (const [arr, m] of [[pts0, mu0], [pts1, mu1]]) {
+    for (const [x, y] of arr) { sw11 += (x - m[0]) ** 2; sw12 += (x - m[0]) * (y - m[1]); sw22 += (y - m[1]) ** 2; }
+  }
+  const det = sw11 * sw22 - sw12 * sw12;
+  const dm = [mu0[0] - mu1[0], mu0[1] - mu1[1]];
+  const wLda = [(sw22 * dm[0] - sw12 * dm[1]) / det, (-sw12 * dm[0] + sw11 * dm[1]) / det];
+  const ldaDeg = ((Math.atan2(wLda[1], wLda[0]) * 180 / Math.PI) + 180) % 180;
+
+  let deg = Math.round(pcaDeg);
+  const slider = el('input', '', { type: 'range', min: '0', max: '179', step: '1', value: String(deg) });
+  const out = el('output', deg + '°');
+  const setDeg = d => { deg = Math.round(d) % 180; slider.value = String(deg); out.textContent = deg + '°'; render(); };
+  slider.oninput = () => setDeg(+slider.value);
+
+  view.settings.append(
+    btn(`跳至 PCA 主轴 (${Math.round(pcaDeg)}°)`, () => setDeg(pcaDeg)),
+    btn(`跳至 LDA 判别轴 (${Math.round(ldaDeg)}°)`, () => setDeg(ldaDeg)),
+    lbl('投影轴角度 θ：', slider), out
+  );
+
+  function render() {
+    const rad = deg * Math.PI / 180;
+    const wx = Math.cos(rad), wy = Math.sin(rad);
+    const proj0 = pts0.map(([x, y]) => (x - mu[0]) * wx + (y - mu[1]) * wy);
+    const proj1 = pts1.map(([x, y]) => (x - mu[0]) * wx + (y - mu[1]) * wy);
+    const projAll = [...proj0, ...proj1];
+
+    const totalVar = projAll.reduce((s, z) => s + z * z, 0) / projAll.length;
+    const m0 = proj0.reduce((s, z) => s + z, 0) / proj0.length;
+    const m1 = proj1.reduce((s, z) => s + z, 0) / proj1.length;
+    const sb = (m0 - m1) ** 2;
+    const sw = proj0.reduce((s, z) => s + (z - m0) ** 2, 0) + proj1.reduce((s, z) => s + (z - m1) ** 2, 0);
+    const fisher = sb / Math.max(sw, 1e-6);
+    const overlap = Math.min(Math.max(...proj0), Math.max(...proj1)) > Math.max(Math.min(...proj0), Math.min(...proj1));
+
+    const svg = s('svg', { class: 'plot', viewBox: '0 0 640 210' });
+    const cx = 168, cy = 106, sc = 46;
+    svg.append(
+      s('line', { class: 'axis', x1: cx - 125, y1: cy, x2: cx + 125, y2: cy }),
+      s('line', { class: 'axis', x1: cx, y1: cy - 82, x2: cx, y2: cy + 82 }),
+      s('line', { x1: cx - 115 * wx, y1: cy + 115 * wy, x2: cx + 115 * wx, y2: cy - 115 * wy, stroke: 'var(--accent)', 'stroke-width': 2.2 })
+    );
+    for (const [arr, col] of [[pts0, 'var(--a)'], [pts1, 'var(--e)']]) {
+      for (const [x, y] of arr) {
+        const dx = x - mu[0], dy = y - mu[1];
+        const z = dx * wx + dy * wy;
+        const px = cx + sc * dx, py = cy - sc * dy;
+        const qx = cx + sc * z * wx, qy = cy - sc * z * wy;
+        svg.append(
+          s('line', { x1: px, y1: py, x2: qx, y2: qy, stroke: col, opacity: 0.28, 'stroke-dasharray': '2 2' }),
+          s('circle', { cx: px, cy: py, r: 4.2, fill: col })
+        );
+      }
+    }
+    svg.append(s('text', { x: cx, y: 18, 'text-anchor': 'middle', 'font-size': 12 }, '二维中心化样本与正交投影脚点'));
+
+    // Right side: 1D projected strip for Class 0 vs Class 1
+    const rx = 470, rScale = 52;
+    svg.append(
+      s('text', { x: rx, y: 18, 'text-anchor': 'middle', 'font-size': 12 }, '投影后的一维坐标分布（蓝类 vs 红类）'),
+      s('line', { class: 'axis', x1: rx - 135, y1: 112, x2: rx + 135, y2: 112 }),
+      s('line', { x1: rx + rScale * m0, y1: 68, x2: rx + rScale * m0, y2: 152, stroke: 'var(--a)', 'stroke-width': 2, 'stroke-dasharray': '4 2' }),
+      s('line', { x1: rx + rScale * m1, y1: 68, x2: rx + rScale * m1, y2: 152, stroke: 'var(--e)', 'stroke-width': 2, 'stroke-dasharray': '4 2' })
+    );
+    proj0.forEach(z => svg.append(s('circle', { cx: rx + rScale * z, cy: 92, r: 4.8, fill: 'var(--a)', opacity: 0.85 })));
+    proj1.forEach(z => svg.append(s('circle', { cx: rx + rScale * z, cy: 132, r: 4.8, fill: 'var(--e)', opacity: 0.85 })));
+    svg.append(
+      s('text', { x: rx - 132, y: 96, 'font-size': 11, fill: 'var(--a)' }, '类别 0'),
+      s('text', { x: rx - 132, y: 136, 'font-size': 11, fill: 'var(--e)' }, '类别 1')
+    );
+
+    const cards = metricGrid([
+      ['PCA 目标：总投影方差', fmt(totalVar, 4)],
+      ['类中心投影距离² S_b', fmt(sb, 4)],
+      ['类内散度之和 S_w', fmt(sw, 4)],
+      ['LDA 目标：Fisher 比 S_b/S_w', fmt(fisher, 4), !overlap ? 'ok' : ''],
+      ['一维投影是否可分', overlap ? '两类区间交叠' : '完全线性分离', overlap ? 'warn' : 'ok']
+    ]);
+    view.visual.replaceChildren(svg, cards);
+    view.status.textContent = overlap
+      ? `当前角度 ${deg}°：总方差为 ${fmt(totalVar, 3)}，但蓝、红两类投影到直线上严重重叠（PCA 只追求方差最大，不看类别标签）。点击上方「跳至 LDA 判别轴」对比！`
+      : `当前角度 ${deg}°：Fisher 判别比 S_b/S_w = ${fmt(fisher, 3)}，两类中心拉开且各自类内紧凑，一维投影即可完全分开！`;
+  }
+  render();
+}
+
+const demos = new Map(Object.entries({ matrix, prob, pca, roc, activation, conv, lr, descent, xor, backward, windowLab, attention }));
 const demo = demos.get(new URLSearchParams(location.search).get('demo'));
 if (demo) {
   const mount = () => {
@@ -622,5 +949,5 @@ if (demo) {
   mount();
   connectFrame();
 } else {
-  root.textContent = '请从《深度学习从入门到实战》文章中打开对应互动实验。';
+  root.textContent = '请从《深度学习交互笔记》文章中打开对应互动实验。';
 }

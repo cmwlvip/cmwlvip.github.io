@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 245" width="780" height="245" role="img" aria-label="联合概率、边缘概率与条件独立性双向转化示意图">
+  <defs>
+    <marker id="arr-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#12688c"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#bd3458"/>
+    </marker>
+    <style>
+      .t { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #192a3a; }
+      .sub { font-family: "Microsoft YaHei", system-ui, sans-serif; fill: #4f6170; font-size: 11.5px; }
+      .ttl { font-weight: 700; font-size: 13.5px; }
+      .lbl { font-weight: 600; font-size: 12px; }
+    </style>
+  </defs>
+  <rect x="4" y="4" width="772" height="237" rx="10" fill="#f7f9fb" stroke="#bac8d4" stroke-width="1.4"/>
+
+  <!-- Left Panel: Joint vs Marginal vs Conditional -->
+  <rect x="18" y="18" width="356" height="209" rx="8" fill="#ffffff" stroke="#cbd6e0"/>
+  <text x="196" y="40" text-anchor="middle" class="t ttl">联合分布 P(X, Y) → 边缘与条件概率</text>
+
+  <!-- 2x2 Grid + Margins -->
+  <rect x="108" y="56" width="84" height="30" fill="#eef4f9" stroke="#bac8d4"/>
+  <rect x="192" y="56" width="84" height="30" fill="#eef4f9" stroke="#bac8d4"/>
+  <rect x="276" y="56" width="78" height="30" fill="#dceff5" stroke="#12688c"/>
+  <text x="150" y="76" text-anchor="middle" class="t lbl">Y = 0</text>
+  <text x="234" y="76" text-anchor="middle" class="t lbl">Y = 1</text>
+  <text x="315" y="76" text-anchor="middle" class="t lbl" fill="#0d5370">边缘 P(X)</text>
+
+  <rect x="34" y="86" width="74" height="40" fill="#eef4f9" stroke="#bac8d4"/>
+  <text x="71" y="111" text-anchor="middle" class="t lbl">X = 0</text>
+  <rect x="108" y="86" width="84" height="40" fill="#ffffff" stroke="#bac8d4"/>
+  <text x="150" y="111" text-anchor="middle" class="t sub">0.45</text>
+  <rect x="192" y="86" width="84" height="40" fill="#fff4e5" stroke="#b36b00" stroke-width="1.5"/>
+  <text x="234" y="111" text-anchor="middle" class="t lbl" fill="#8a5200">0.15</text>
+  <rect x="276" y="86" width="78" height="40" fill="#f5fafc" stroke="#12688c"/>
+  <text x="315" y="111" text-anchor="middle" class="t lbl">0.60</text>
+
+  <rect x="34" y="126" width="74" height="40" fill="#eef4f9" stroke="#bac8d4"/>
+  <text x="71" y="151" text-anchor="middle" class="t lbl">X = 1</text>
+  <rect x="108" y="126" width="84" height="40" fill="#ffffff" stroke="#bac8d4"/>
+  <text x="150" y="151" text-anchor="middle" class="t sub">0.10</text>
+  <rect x="192" y="126" width="84" height="40" fill="#fff4e5" stroke="#b36b00" stroke-width="1.5"/>
+  <text x="234" y="151" text-anchor="middle" class="t lbl" fill="#8a5200">0.30</text>
+  <rect x="276" y="126" width="78" height="40" fill="#f5fafc" stroke="#12688c"/>
+  <text x="315" y="151" text-anchor="middle" class="t lbl">0.40</text>
+
+  <rect x="34" y="166" width="74" height="32" fill="#dceff5" stroke="#12688c"/>
+  <text x="71" y="186" text-anchor="middle" class="t lbl" fill="#0d5370">边缘 P(Y)</text>
+  <rect x="108" y="166" width="84" height="32" fill="#f5fafc" stroke="#12688c"/>
+  <text x="150" y="186" text-anchor="middle" class="t lbl">0.55</text>
+  <rect x="192" y="166" width="84" height="32" fill="#fff4e5" stroke="#b36b00" stroke-width="1.5"/>
+  <text x="234" y="186" text-anchor="middle" class="t lbl" fill="#8a5200">0.45</text>
+  <rect x="276" y="166" width="78" height="32" fill="#e1f3e8" stroke="#247443"/>
+  <text x="315" y="186" text-anchor="middle" class="t lbl" fill="#1b5933">总和 1.00</text>
+
+  <text x="196" y="216" text-anchor="middle" class="sub">锁列归一化：P(X=1 | Y=1) = 0.30 / 0.45 = 2/3</text>
+
+  <!-- Right Panel: Conditional Independence Two Directions -->
+  <rect x="388" y="18" width="374" height="209" rx="8" fill="#ffffff" stroke="#cbd6e0"/>
+  <text x="575" y="40" text-anchor="middle" class="t ttl">给定条件 Z 对独立性的双向改变</text>
+
+  <!-- Case 1: Common Cause -->
+  <rect x="402" y="54" width="166" height="158" rx="7" fill="#f3fbf6" stroke="#247443"/>
+  <text x="485" y="74" text-anchor="middle" class="t lbl" fill="#1b5933">共因：给定 Z 变独立</text>
+  <circle cx="485" cy="103" r="17" fill="#dceff5" stroke="#12688c" stroke-width="1.6"/>
+  <text x="485" y="108" text-anchor="middle" class="t lbl">Z</text>
+  <circle cx="436" cy="158" r="17" fill="#ffffff" stroke="#247443" stroke-width="1.6"/>
+  <text x="436" y="163" text-anchor="middle" class="t lbl">Y</text>
+  <circle cx="534" cy="158" r="17" fill="#ffffff" stroke="#247443" stroke-width="1.6"/>
+  <text x="534" y="163" text-anchor="middle" class="t lbl">X</text>
+  <line x1="473" y1="116" x2="448" y2="143" stroke="#12688c" stroke-width="1.7" marker-end="url(#arr-d)"/>
+  <line x1="497" y1="116" x2="522" y2="143" stroke="#12688c" stroke-width="1.7" marker-end="url(#arr-d)"/>
+  <text x="485" y="191" text-anchor="middle" class="sub">Z 今日雨 → Y 地湿 / X 明日雨</text>
+  <text x="485" y="206" text-anchor="middle" class="t sub" fill="#1b5933">已知 Z 后：X ⊥ Y | Z</text>
+
+  <!-- Case 2: Common Effect / Collider -->
+  <rect x="582" y="54" width="166" height="158" rx="7" fill="#fdf4f6" stroke="#bd3458"/>
+  <text x="665" y="74" text-anchor="middle" class="t lbl" fill="#9c2343">共果：给定 Z 失去独立</text>
+  <circle cx="616" cy="103" r="17" fill="#ffffff" stroke="#bd3458" stroke-width="1.6"/>
+  <text x="616" y="108" text-anchor="middle" class="t lbl">X</text>
+  <circle cx="714" cy="103" r="17" fill="#ffffff" stroke="#bd3458" stroke-width="1.6"/>
+  <text x="714" y="108" text-anchor="middle" class="t lbl">Y</text>
+  <circle cx="665" cy="158" r="17" fill="#ffe6ec" stroke="#bd3458" stroke-width="1.6"/>
+  <text x="665" y="163" text-anchor="middle" class="t lbl">Z</text>
+  <line x1="628" y1="116" x2="653" y2="143" stroke="#bd3458" stroke-width="1.7" marker-end="url(#arr-r)"/>
+  <line x1="702" y1="116" x2="677" y2="143" stroke="#bd3458" stroke-width="1.7" marker-end="url(#arr-r)"/>
+  <text x="665" y="191" text-anchor="middle" class="sub">两独立硬币 X⊥Y, Z = X⊕Y</text>
+  <text x="665" y="206" text-anchor="middle" class="t sub" fill="#9c2343">已知 Z=1 后 X 与 Y 互斥</text>
+</svg>
